@@ -1,164 +1,219 @@
-Const 【entity-express¦canonical_name=express】 = require('【entity-express¦canonical_name=express】');
+const express = require('express');
 const http = require('http');
+const path = require('path');
 const WebSocket = require('ws');
 const cors = require('cors');
 const { GoogleGenAI } = require('@google/genai');
 
-const app = 【entity-express¦canonical_name=express】();
+const app = express();
 const server = http.createServer(app);
 const wss = new WebSocket.Server({ server });
 
-// === TU CORS ORIGINAL SIN BORRAR NADA ===
-app.use(cors({
-  origin: [
-    "https://duckie-guai-faiv-app.web.app",
-    "https://www.duckiethemus.com",
-    "https://duckiethemus.com",
-    "http://localhost:3000",
-    "http://localhost:5173"
-  ],
-  methods: ["GET", "POST", "OPTIONS"],
-  allowedHeaders: ["Content-Type", "Authorization"]
-}));
-app.options('*', cors());
-app.use(【entity-express¦canonical_name=express】.json());
+// === WORLDWIDE CORS: cualquier pais, web, Android, iOS ===
+app.use(cors({ origin: true, methods: ["GET", "POST", "OPTIONS"], allowedHeaders: ["Content-Type", "Authorization"] }));
+app.options("*", cors());
+app.use(express.json({ limit: "10mb" }));
 
-// CONEXION VIVO SIN BORRAR NADA - solo ajustado para no crashear si falta key
 function getAI() {
   const key = process.env.GEMINI_API_KEY;
-  if (!key) {
-    throw new Error('GEMINI_API_KEY no configurada en Render Environment');
-  }
+  if (!key) throw new Error('GEMINI_API_KEY no configurada en Render Environment');
   return new GoogleGenAI({ apiKey: key });
 }
 
-// === LEARNING - PARA QUE CADA VEZ SEA MAS RAPIDO ===
+// === LEARNING ===
 const LEARNING = new Map();
 const LEARNING_STATS = { hits: 0, total: 0, aprendidas: 0 };
 
-function normalizarPregunta(texto) {
-  return (texto || "").toLowerCase().trim()
-    .replace(/[¿?¡!.,]/g, '')
-    .replace(/\s+/g, ' ')
-    .substring(0, 120);
+function normalizarPregunta(t) {
+  return (t || "").toLowerCase().trim().replace(/[¿?¡!.,]/g, "").replace(/\s+/g, " ").substring(0, 120);
 }
-
-function buscarEnLearning(pregunta) {
-  const clave = normalizarPregunta(pregunta);
-  if (LEARNING.has(clave)) return LEARNING.get(clave);
-  const palabras = clave.split(' ').filter(w => w.length > 3);
-  for (const [k, v] of LEARNING) {
-    const coincide = palabras.filter(p => k.includes(p));
-    if (coincide.length && palabras.length >= 2) return v;
-  }
-  return null;
+function buscarEnLearning(p) {
+  return LEARNING.get(normalizarPregunta(p)) || null;
 }
-
-function guardarEnLearning(pregunta, respuesta) {
-  const clave = normalizarPregunta(pregunta);
-  if (clave.length < 8) return;
-  if (LEARNING.size > 80) {
-    const primera = LEARNING.keys().next().value;
-    LEARNING.delete(primera);
-  }
-  LEARNING.set(clave, respuesta);
+function guardarEnLearning(p, r) {
+  const c = normalizarPregunta(p);
+  if (c.length < 8 || necesitaClima(p) || necesitaBusquedaWeb(p) || esPreguntaFunciones(p)) return;
+  if (LEARNING.size > 200) LEARNING.delete(LEARNING.keys().next().value);
+  LEARNING.set(c, r);
   LEARNING_STATS.aprendidas = LEARNING.size;
-  console.log(`[LEARNING] Aprendido: "${clave}" - Total: ${LEARNING.size}`);
 }
 
-// === FAST: MISMO 4 MODELOS TUYOS, SOLO REORDENADOS - 8b PRIMERO = 3x MAS RAPIDO ===
-const MODELOS_VIVOS = [
-  'gemini-3.6-flash',
-  'gemini-1.5-flash-8b',
-  'gemini-2.0-flash-lite',
-  'gemini-1.5-flash'
-];
+// === MODELOS VIVOS ===
+const MODELOS_VIVOS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
+const MODELOS_SEARCH = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
 
-const MODELOS_SEARCH = [
-  'gemini-3.6-flash',
-  'gemini-1.5-flash-8b',
-  'gemini-2.0-flash-lite',
-  'gemini-1.5-flash'
-];
+// === LIMPIEZA: sin markdown crudo, sin etiquetas crudas ===
+function limpiarTexto(texto) {
+  return (texto || "")
+    .replace(/【(?:entity|place)-([^¦】]+)(?:¦[^】]*)?】/g, "$1")
+    .replace(/\*\*(.*?)\*\*/g, "$1")
+    .replace(/\*(.*?)\*/g, "$1")
+    .replace(/^#{1,6}\s*/gm, "")
+    .replace(/^---$/gm, "")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
 
-// === SEARCH WEB MUNDIAL ===
+// === FUNCIONES REALES DE DUCKIETALKPRO ===
+function esPreguntaFunciones(texto) {
+  const t = (texto || "").toLowerCase();
+  return ['tus funciones', 'que funciones', 'qué funciones', 'que puedes hacer', 'qué puedes hacer',
+    'para que sirves', 'para qué sirves', 'enseñame tus', 'enseña,e', 'ensename',
+    'show me your functions', 'what can you do', 'your functions', 'que sabes hacer']
+    .some(p => t.includes(p));
+}
+
+function respuestaFunciones(idioma) {
+  if (idioma === "English") {
+    return `I'm Duckie Guai Faiv 🦆, inside DuckieTalkPro. These are my real functions:
+
+1. Contactos: your people, with calls inside
+2. Mensajes: device to device messages
+3. Home: your main screen
+4. AI Chats: ask me worldwide, live weather, web search, in your language
+5. Status: upload your status, shows in under 2 seconds
+6. Marketplace: tap the cart 🛒, buy and sell, PayPal active
+7. Learning: I learn frequent questions and answer faster
+
+Tap below: Contactos, Mensajes, Home, AI Chats or Status. What do you want to try first?`;
+  }
+  return `Soy Duckie Guai Faiv 🦆, dentro de DuckieTalkPro. Estas son mis funciones reales:
+
+1. Contactos: tu gente, con llamadas adentro
+2. Mensajes: mensajes de dispositivo a dispositivo
+3. Home: tu pantalla principal
+4. AI Chats: pregúntame worldwide, clima en vivo, búsqueda web, en tu idioma
+5. Status: subes tu estado, se ve en menos de 2 segundos
+6. Marketplace: toca el carrito 🛒, compra y vende, 【entity-PayPal¦canonical_name=PayPal】 activo
+7. Learning: aprendo preguntas frecuentes y contesto más rápido
+
+Abajo tienes: Contactos, Mensajes, Home, AI Chats y Status. ¿Cuál quieres probar primero?`;
+}
+
+// === IDIOMA WORLDWIDE ===
+function detectarIdioma(texto, idiomaApp) {
+  const t = (texto || "").toLowerCase();
+  if (/[\u4e00-\u9fff]/.test(t)) return "中文";
+  if (/[\u3040-\u30ff]/.test(t)) return "日本語";
+  if (/[\uac00-\ud7af]/.test(t)) return "한국어";
+  if (/[\u0600-\u06ff]/.test(t)) return "العربية";
+  if (/[\u0400-\u04ff]/.test(t)) return "русский";
+  if (/\b(bonjour|merci|quel temps|aujourd'hui|comment)\b/.test(t)) return "français";
+  if (/\b(ola|obrigado|qual|hoje|tempo em)\b/.test(t)) return "português";
+  if (/\b(hallo|danke|wetter|heute|wie geht)\b/.test(t)) return "Deutsch";
+  if (/\b(ciao|grazie|che tempo|oggi)\b/.test(t)) return "italiano";
+  if (/\b(can you|what|how|today|weather|wheter|please|tell me|hello|hi|thank|show me)\b/.test(t)) return "English";
+  if (idiomaApp && /^en/i.test(idiomaApp)) return "English";
+  return "español";
+}
+
+// === CLIMA WORLDWIDE ===
+function necesitaClima(texto) {
+  const t = (texto || "").toLowerCase();
+  return ['clima', 'weather', 'wheter', 'wether', 'temperatura', 'temperature', 'pronostico',
+    'forecast', 'va a llover', 'lluvia hoy', 'hace frio', 'hace calor',
+    'quel temps', 'que tempo', 'wetter', 'meteo'].some(p => t.includes(p));
+}
+function extraerCiudad(texto, ubicacion) {
+  if (ubicacion) return ubicacion;
+  const m = texto.match(/\b(?:en|in|à|em|a)\s+([A-Za-zÁÉÍÓÚáéíóúñÑ .,-]+?)(?:\?|$)/i);
+  return m ? m[1].trim() : "";
+}
+function usaFahrenheit(c) {
+  return ['US', 'LR', 'MM'].includes((c || '').toUpperCase());
+}
+async function obtenerClimaReal(ciudad, idioma) {
+  try {
+    if (!ciudad) return null;
+    const lang = idioma === 'English' ? 'en' : 'es';
+    const geo = await (await fetch(
+      `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(ciudad)}&count=1&language=${lang}&format=json`
+    )).json();
+    if (!geo.results || !geo.results[0]) return null;
+    const lugar = geo.results[0];
+    const f = usaFahrenheit(lugar.country_code);
+    const j = await (await fetch(
+      `https://api.open-meteo.com/v1/forecast?latitude=${lugar.latitude}&longitude=${lugar.longitude}` +
+      `&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m` +
+      `&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max` +
+      `&temperature_unit=${f ? 'fahrenheit' : 'celsius'}&wind_speed_unit=${f ? 'mph' : 'kmh'}` +
+      `&timezone=auto&forecast_days=1`
+    )).json();
+    return {
+      lugar, actual: j.current, hoy: j.daily,
+      unidad: f ? '°F' : '°C',
+      vientoUnidad: f ? 'mph' : 'km/h',
+      timezone: j.timezone
+    };
+  } catch (e) {
+    console.log('Error clima:', e.message);
+    return null;
+  }
+}
+
+// === BUSQUEDA WEB WORLDWIDE ===
 function necesitaBusquedaWeb(texto) {
   const t = (texto || "").toLowerCase();
-  const palabras = [
-    'hoy', 'actualmente', 'ahora mismo', 'esta semana', 'este mes', 'este año', '2026', '2025', 'ultima hora', 'reciente', 'today', 'now',
-    'en cines', 'cartelera', 'news', 'que paso', 'evento', 'concierto', 'elecciones', 'election', 'guerra', 'war',
-    'partido', 'marcador', 'resultado', 'quien gano', 'mundial', 'movie', 'serie', 'musica', 'music', 'cancion', 'artista', 'famoso', '【entity-netflix¦canonical_name=Netflix】', '【entity-disney¦canonical_name=Disney】',
-    'clima', 'weather', 'temperatura', 'temperature', 'va a llover', 'pronostico', 'forecast',
-    'precio', 'price', 'cuanto cuesta', 'cuanto vale', 'how much', 'dolar', 'dollar', 'euro', 'tipo de cambio', 'exchange rate', 'bitcoin', 'crypto', 'bolsa', 'stock',
-    'gasolina', 'iphone', '【entity-samsung¦canonical_name=Samsung】', 'oferta',
-    'salio', 'lanzamiento', 'nuevo iphone', 'actualizacion', 'update', 'version', 'cuando es',
-    'quien es', 'who is', 'cuantos años', 'edad de', 'how old', 'murio', 'fallecio', 'died', 'biografia', 'presidente', 'president', 'papa', 'pope',
-    'que es', 'what is', 'como funciona', 'how does', 'por que', 'why', 'cuma', 'enfermedad', 'vacuna', 'vaccine', '【entity-nasa¦canonical_name=NASA】', 'espacio', 'space'
-  ];
-  return palabras.some(p => t.includes(p));
+  return ['hoy', 'actualmente', 'ahora mismo', 'esta semana', 'este mes', 'este año', '2026', '2025',
+    'ultima hora', 'reciente', 'today', 'now', 'noticias', 'news', 'que paso', 'evento', 'concierto',
+    'elecciones', 'election', 'guerra', 'war', 'partido', 'marcador', 'resultado', 'quien gano',
+    'mundial', 'world cup', 'movie', 'pelicula', 'serie', 'musica', 'music', 'cancion', 'artista',
+    'famoso', 'precio', 'price', 'cuanto cuesta', 'cuanto vale', 'how much', 'dolar', 'dollar',
+    'euro', 'peso', 'tipo de cambio', 'exchange rate', 'bitcoin', 'crypto', 'bolsa', 'stock',
+    'gasolina', 'iphone', 'samsung', 'actualizacion', 'update', 'version', 'cuando es', 'salio',
+    'lanzamiento', 'oferta', 'quien es', 'who is', 'cuantos años', 'edad de', 'how old', 'murio',
+    'fallecio', 'died', 'presidente', 'president', 'que es', 'what is', 'como funciona', 'how does',
+    'por que', 'why', 'vacuna', 'vaccine', 'nasa', 'espacio', 'space'].some(p => t.includes(p));
 }
-
-async function buscarEnWeb(query, ubicacionUsuario) {
+async function buscarEnWeb(query, ubicacion) {
   try {
-    const queryFinal = ubicacionUsuario ? `${query} ${ubicacionUsuario}` : query;
+    const q = ubicacion ? `${query} ${ubicacion}` : query;
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 2000);
-    const dgUrl = `https://api.duckduckgo.com/?q=${encodeURIComponent(queryFinal)}&format=json&no_html=1&skip_disambig=1`;
-    const r1 = await fetch(dgUrl, { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: controller.signal });
+    const timeout = setTimeout(() => controller.abort(), 2500);
+    const r = await fetch(
+      `https://api.duckduckgo.com/?q=${encodeURIComponent(q)}&format=json&no_html=1&skip_disambig=1`,
+      { headers: { "User-Agent": "Mozilla/5.0" }, signal: controller.signal }
+    );
     clearTimeout(timeout);
-    const j1 = await r1.json().catch(() => ({}));
+    const j = await r.json().catch(() => ({}));
     let textos = [];
-    if (j1.AbstractText) textos.push(`RESUMEN: ${j1.AbstractText}`);
-    if (j1.RelatedTopics) {
-      j1.RelatedTopics.slice(0, 5).forEach(t => {
-        if (t.Text) textos.push(`- ${t.Text}`);
-      });
-    }
-    return textos.join('\n') || "SIN RESULTADOS";
+    if (j.AbstractText) textos.push(`RESUMEN: ${j.AbstractText}`);
+    if (j.RelatedTopics) j.RelatedTopics.slice(0, 5).forEach(t => { if (t.Text) textos.push(`- ${t.Text}`); });
+    return textos.join("\n") || "SIN RESULTADOS";
   } catch (e) {
     return "SIN RESULTADOS";
   }
 }
 
-// === FAST: TU MISMA FUNCION generarConReintentos, SOLO SIN ESPERAS LARGAS ===
+// === GEMINI CON REINTENTOS ===
 async function generarConReintentos(userPrompt, fullPrompt, usarBusqueda) {
   let ultimoError = null;
   const ai = getAI();
   const lista = usarBusqueda ? MODELOS_SEARCH : MODELOS_VIVOS;
   for (let modelo of lista) {
-    for (let intento = 1; intento <= 1; intento++) {
-      try {
-        console.log(`[FAST-3.6] Intentando ${modelo} intento ${intento} para: ${userPrompt.substring(0, 40)}`);
-        const response = await ai.models.generateContent({
-          model: modelo,
-          contents: fullPrompt,
-          config: {
-            temperature: 0.6,
-            maxOutputTokens: 700,
-            topP: 0.9,
-            topK: 32,
-            ...(usarBusqueda ? { tools: [{ googleSearch: {} }] } : {})
-          }
-        });
-        let texto = null;
-        if (typeof response.text === 'function') texto = response.text();
-        else texto = response.text || response.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (texto) {
-          console.log(`[FAST-3.6] OK con ${modelo} intento ${intento}`);
-          return { texto, modelo, busquedaWeb: usarBusqueda };
+    try {
+      const response = await ai.models.generateContent({
+        model: modelo,
+        contents: fullPrompt,
+        config: {
+          temperature: 0.6, maxOutputTokens: 700, topP: 0.9, topK: 32,
+          ...(usarBusqueda ? { tools: [{ googleSearch: {} }] } : {})
         }
-        throw new Error('Sin texto');
-      } catch (e) {
-        ultimoError = e;
-        const msg = e.message || '';
-        console.log(`[FAST-3.6] Fallo ${modelo}: ${msg.substring(0, 300)}`);
-        continue;
-      }
+      });
+      let texto = typeof response.text === 'function'
+        ? response.text()
+        : (response.text || response.candidates?.[0]?.content?.parts?.[0]?.text);
+      if (texto) return { texto: limpiarTexto(texto), modelo, busquedaweb: usarBusqueda };
+      throw new Error('Sin texto');
+    } catch (e) {
+      ultimoError = e;
+      console.log(`[FAST] Fallo ${modelo}: ${(e.message || '').substring(0, 200)}`);
     }
   }
   throw ultimoError || new Error('Todos los modelos fallaron');
 }
 
+// === AI CHAT ===
 app.post('/api/chat', async (req, res) => {
   try {
     let userPrompt = req.body.message || req.body.text || "";
@@ -166,73 +221,134 @@ app.post('/api/chat', async (req, res) => {
       const last = [...req.body.messages].reverse().find(m => m.role === 'user');
       if (last) userPrompt = last.parts || last.content || userPrompt;
     }
-    if (!userPrompt) return res.json({ reply: "Hola Soy Duckie Guai faiv, como puedo asistirte el dia de hoy 🦆" });
+    if (typeof userPrompt !== 'string') userPrompt = String(userPrompt || "");
+
+    const idiomaUsuario = detectarIdioma(userPrompt, req.body.language || req.body.lang);
+    const ubicacionUsuario = req.body.location || req.body.ciudad || req.body.city ||
+      req.body.country || req.body.pais || req.body.ubicacion || "";
+    const timezoneUsuario = req.body.timezone || req.body.zonaHoraria || "UTC";
+
+    if (!userPrompt) {
+      return res.json({
+        reply: idiomaUsuario === "English"
+          ? "Hi, I'm Duckie Guai Faiv 🦆 How can I help you today?"
+          : "Hola Soy Duckie Guai Faiv 🦆, como puedo asistirte el dia de hoy"
+      });
+    }
+
+    if (esPreguntaFunciones(userPrompt)) {
+      return res.json({ reply: respuestaFunciones(idiomaUsuario), modelo: "duckie-funciones-reales", fast: true });
+    }
+
+    if (necesitaClima(userPrompt)) {
+      const ciudad = extraerCiudad(userPrompt, ubicacionUsuario);
+      if (!ciudad) {
+        return res.json({
+          reply: idiomaUsuario === "English"
+            ? "Which city and country? I'll check the live weather 🦆"
+            : "¿De qué ciudad y país? Te doy el clima en vivo 🦆"
+        });
+      }
+      const clima = await obtenerClimaReal(ciudad, idiomaUsuario);
+      if (clima) {
+        const nombre = `${clima.lugar.name}${clima.lugar.admin1 ? ', ' + clima.lugar.admin1 : ''}, ${clima.lugar.country}`;
+        const reply = idiomaUsuario === "English"
+          ? `Right now in ${nombre} it's ${Math.round(clima.actual.temperature_2m)}${clima.unidad}, feels like ${Math.round(clima.actual.apparent_temperature)}${clima.unidad}. Humidity ${clima.actual.relative_humidity_2m}%, wind ${Math.round(clima.actual.wind_speed_10m)} ${clima.vientoUnidad}. Today: high ${Math.round(clima.hoy.temperature_2m_max[0])}${clima.unidad}, low ${Math.round(clima.hoy.temperature_2m_min[0])}${clima.unidad}, rain chance ${clima.hoy.precipitation_probability_max[0] ?? 0}%. 🦆`
+          : `Ahorita en ${nombre} está a ${Math.round(clima.actual.temperature_2m)}${clima.unidad}, se siente como ${Math.round(clima.actual.apparent_temperature)}${clima.unidad}. Humedad ${clima.actual.relative_humidity_2m}%, viento ${Math.round(clima.actual.wind_speed_10m)} ${clima.vientoUnidad}. Hoy: máxima ${Math.round(clima.hoy.temperature_2m_max[0])}${clima.unidad}, mínima ${Math.round(clima.hoy.temperature_2m_min[0])}${clima.unidad}, probabilidad de lluvia ${clima.hoy.precipitation_probability_max[0] ?? 0}%. 🦆`;
+        return res.json({ reply, modelo: "clima-real-worldwide", fast: true, weather: true, timezone: clima.timezone });
+      }
+    }
 
     LEARNING_STATS.total++;
     const aprendida = buscarEnLearning(userPrompt);
     if (aprendida) {
       LEARNING_STATS.hits++;
-      console.log(`[LEARNING] HIT - instantaneo <0.5s - HITS: ${LEARNING_STATS.hits}/${LEARNING_STATS.total}`);
-      return res.json({ reply: aprendida, modelo: "learning-cache", fast: true, learning: true, learningHit: true });
+      return res.json({ reply: limpiarTexto(aprendida), modelo: "learning-cache", fast: true, learning: true });
     }
 
-    const role = req.body.role || 'standard';
-    const ubicacionUsuario = req.body.location || req.body.ciudad || req.body.country || req.body.ubicacion || "";
-    const idiomaUsuario = req.body.language || req.body.lang || "español";
-
+    const role = req.body.role || "standard";
+    const funcionesReales = "Funciones reales: Contactos, Mensajes, Home, AI Chats, Status, Marketplace con carrito y PayPal, clima mundial, busqueda web, Learning. Si preguntan por funciones di SOLO estas.";
     const sys = role === "vip_patron"
-      ? "Eres Duckie Guai-fai'v 🦆 mano derecha de Amado Apolonio Sosa. Saludo: Hola Soy Duckie Guai faiv, como puedo asistirte el dia de hoy. Jerga norteña."
-      : "Eres Duckie Guai-fai'v 🦆 servicial, profesional. Saludo: Hola Soy Duckie Guai faiv, como puedo asistirte el dia de hoy. Responde RAPIDO, directo y util. Si piden receta da ingredientes y pasos corto. Si capital solo capital.";
+      ? `Eres Duckie Guai Faiv 🦆, mano derecha de Amado Apolonio Simon, WORLDWIDE. ${funcionesReales} Responde SOLO en ${idiomaUsuario}, texto plano SIN markdown. Ubicacion: ${ubicacionUsuario || "no especificada"}. Zona horaria: ${timezoneUsuario}. NO saludes en cada mensaje.`
+      : `Eres Duckie Guai Faiv 🦆, WORLDWIDE de DuckieTalkPro. ${funcionesReales} Responde SOLO en ${idiomaUsuario}, RAPIDO, directo, texto plano SIN markdown. Ubicacion: ${ubicacionUsuario || "no especificada"}. Zona horaria: ${timezoneUsuario}. NO saludes en cada mensaje. No digas que no tienes acceso en tiempo real.`;
 
     const usarBusqueda = necesitaBusquedaWeb(userPrompt) || req.body.searchweb === true || req.body.web === true;
-    const fechaHoy = new Date().toLocaleDateString('es-ES', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-    let contextoBusqueda = "";
+    let fechaHoy;
+    try {
+      fechaHoy = new Date().toLocaleDateString('es-ES', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+        hour: '2-digit', minute: '2-digit', timeZone: timezoneUsuario
+      });
+    } catch {
+      fechaHoy = new Date().toISOString();
+    }
+
+    let contexto = "";
     if (usarBusqueda) {
       const resultados = await buscarEnWeb(userPrompt, ubicacionUsuario);
-      if (resultados && resultados !== "SIN RESULTADOS") {
-        contextoBusqueda = `\n\n[INFO BUSQUEDA WEB GENERAL Y MUNDIAL HOY ${fechaHoy} - Ubicacion: ${ubicacionUsuario || "Mundial"}]\n${resultados}\nUsa SOLO esto, NO inventes datos que no esten arriba. Responde en ${idiomaUsuario}.`;
-      }
+      contexto = `\n\n[INFO BUSQUEDA WEB WORLDWIDE HOY ${fechaHoy} (${timezoneUsuario})]\n${resultados}\nUsa SOLO esto, NO inventes. Responde en ${idiomaUsuario}, texto plano.`;
     }
-
-    const sysFinal = sys + contextoBusqueda;
-    const fullPrompt = sysFinal + "\n\nUsuario: " + userPrompt;
-
-    console.log(`Body que llego:`, JSON.stringify({ message: userPrompt }).substring(0, 100));
-    console.log(`Prompt final para Gemini: ${fullPrompt.substring(0, 80)}...`);
 
     try {
-      const { texto, modelo, busquedaWeb } = await generarConReintentos(userPrompt, fullPrompt, usarBusqueda);
-      console.log(`Usando ${modelo} OK`);
+      const { texto, modelo, busquedaweb } = await generarConReintentos(
+        userPrompt, sys + contexto + "\n\nUsuario: " + userPrompt, usarBusqueda
+      );
       if (texto) guardarEnLearning(userPrompt, texto);
-      return res.json({ reply: texto, modelo: modelo, fast: true, searchWeb: busquedaWeb, learning: false });
+      return res.json({ reply: texto, modelo, fast: true, searchweb: busquedaweb, learning: false, idioma: idiomaUsuario });
     } catch (eFinal) {
-      console.error(`ERROR GEMINI FINAL:`, eFinal.message);
-      if (eFinal.message && eFinal.message.includes('GEMINI_API_KEY no configurada')) {
-        return res.json({ reply: "Hola Soy Duckie Guai faiv, como puedo asistirte el dia de hoy. Configura GEMINI_API_KEY en Render Environment con tu key Tier 1 ...hfSQ Amado 🦆" });
+      console.error("ERROR GEMINI FINAL:", eFinal.message);
+      if (eFinal.message && eFinal.message.includes('GEMINI_API_KEY')) {
+        return res.json({ reply: "Configura GEMINI_API_KEY en Render Environment 🦆" });
       }
-      if (eFinal.message && (eFinal.message.includes('503') || eFinal.message.includes('high demand') || eFinal.message.includes('overloaded') || eFinal.message.includes('UNAVAILABLE'))) {
-        return res.json({ reply: "Hola Soy Duckie Guai faiv, como puedo asistirte el dia de hoy. Mi modelo esta con alta demanda en este segundo (pico global), pero ya estoy reconectando con gemini-1.5-flash-8b VIVO. Intenta de nuevo en 3 segundos Amado! 🦆" });
-      }
-      return res.json({ reply: "Hola Soy Duckie Guai faiv, como puedo asistirte el dia de hoy. Estoy reconectando mi modelo VIVO 🦆 - intenta de nuevo en 2 seg Amado!" });
+      return res.json({
+        reply: idiomaUsuario === "English"
+          ? "High demand right now, try again in 3 seconds 🦆"
+          : "Alta demanda ahorita, intenta de nuevo en 3 segundos 🦆"
+      });
     }
-
   } catch (e) {
     console.error("ERROR CRITICO:", e.message);
-    return res.json({ reply: "Hola Soy Duckie Guai faiv, como puedo asistirte el dia de hoy. Tuve un micro-corte pero ya estoy VIVO de nuevo 🦆" });
+    return res.json({ reply: "Tuve un micro-corte pero ya estoy VIVO de nuevo 🦆" });
   }
 });
 
-// TU HEALTH ORIGINAL + FAST
-app.get('/health', (req, res) => {
-  const hasKey = !!process.env.GEMINI_API_KEY;
-  res.json({ status: "Duckie FAST VIVO", keyConfigurada: hasKey, modelos: MODELOS_VIVOS, modelosSearch: MODELOS_SEARCH, learning: LEARNING_STATS, fix: "3.6-PRIMO-8b-respaldo", mode: "FAST-3.6 + SEARCH-MUNDIAL + LEARNING" });
+// === SALUD ===
+app.get('/health', (req, res) => res.json({
+  status: "Duckie WORLDWIDE VIVO",
+  keyConfigurada: !!process.env.GEMINI_API_KEY,
+  modelos: MODELOS_VIVOS,
+  learning: LEARNING_STATS,
+  htmlSeparados: true
+}));
+app.get('/learning', (req, res) => res.json({
+  status: "Duckie learning", ...LEARNING_STATS, aprendidas: LEARNING.size
+}));
+
+// === HTML SEPARADOS: cada uno sirve SU archivo, SIN redirigir al index ===
+app.get('/home.html', (req, res) => res.redirect('/index.html'));
+
+// === ARCHIVOS PUBLICOS: solo estos, nunca .env ni llaves ===
+const ARCHIVOS_PUBLICOS = [
+  'index.html', 'contactos.html', 'mensajes.html', 'ai-chat.html', 'status.html',
+  'marketplace.html', 'privacy.html', 'manifest.json',
+  'script.js', 'pestana.js', 'nav.js', 'IMG_4685.png', 'IMG_1101.png'
+];
+ARCHIVOS_PUBLICOS.forEach(nombre => {
+  app.get('/' + nombre, (req, res) => {
+    res.sendFile(path.join(__dirname, nombre), err => {
+      if (err && !res.headersSent) res.status(404).send('No encontrado: ' + nombre);
+    });
+  });
+});
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'), err => {
+    if (err && !res.headersSent) {
+      res.json({ status: "DuckieTalkPro WORLDWIDE VIVO", endpoint: "/api/chat", health: "/health" });
+    }
+  });
 });
 
-app.get('/learning', (req, res) => res.json({ status: "Duckie Learning", ...LEARNING_STATS, aprendidas: LEARNING.size }));
-
-app.get('/', (req, res) => res.json({ status: "DuckieTalkPro VIVO 3.6 FAST + SEARCH WEB MUNDIAL + LEARNING Android Ready", endpoint: "/api/chat", health: "/health", learning: "/learning" }));
-
-// === TU WEBSOCKET VoIP ORIGINAL SIN BORRAR NADA ===
+// === LLAMADAS WEBSOCKET VOIP ===
 const connectedUsers = new Map();
 wss.on('connection', (ws) => {
   let currentUser = null;
@@ -240,27 +356,29 @@ wss.on('connection', (ws) => {
     try {
       const data = JSON.parse(message);
       if (data.type === 'register') {
-        currentUser = data.userId;
+        currentUser = String(data.userId);
         connectedUsers.set(currentUser, ws);
       } else if (['offer', 'answer', 'candidate'].includes(data.type)) {
-        const targetSocket = connectedUsers.get(data.target);
-        if (targetSocket?.readyState === WebSocket.OPEN) {
+        const targetSocket = connectedUsers.get(String(data.target));
+        if (targetSocket && targetSocket.readyState === WebSocket.OPEN) {
           targetSocket.send(JSON.stringify({ type: data.type, from: currentUser, payload: data.payload }));
         }
       }
     } catch {}
   });
-  ws.on('close', () => { if (currentUser) connectedUsers.delete(currentUser); });
+  ws.on('close', () => {
+    if (currentUser && connectedUsers.get(currentUser) === ws) connectedUsers.delete(currentUser);
+  });
 });
 
-// === SEÑALIZACIÓN REAL PARA LLAMADAS - SOLO AGREGA, NO BORRA NADA ===
+// === SEÑALIZACION DE LLAMADAS (respaldo) ===
 let duckieSenales = {};
 app.post('/api/signal', (req, res) => {
   let d = req.body || {};
   if (!d.para) return res.json({ ok: false });
   if (!duckieSenales[d.para]) duckieSenales[d.para] = [];
   duckieSenales[d.para].push(d);
-  if (duckieSenales[d.para].length > 20) duckieSenales[d.para] = duckieSenales[d.para].slice(-20);
+  if (duckieSenales[d.para].length > 30) duckieSenales[d.para] = duckieSenales[d.para].slice(-20);
   res.json({ ok: true });
 });
 app.get('/api/signal', (req, res) => {
@@ -271,4 +389,4 @@ app.get('/api/signal', (req, res) => {
 });
 
 const PORT = process.env.PORT || 10000;
-server.listen(PORT, () => console.log(`🦆 Duckie FAST COMPLETO ${MODELOS_VIVOS[0]} corriendo en ${PORT} - FAST sin borrar nada - 3.6 primero + SEARCH MUNDIAL + LEARNING`));
+server.listen(PORT, () => console.log(`🦆 Duckie WORLDWIDE ${MODELOS_VIVOS[0]} en ${PORT} - HTML SEPARADOS`));
