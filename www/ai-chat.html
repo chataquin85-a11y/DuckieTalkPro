@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -65,76 +65,76 @@ input:checked+.slider:before{transform:translateX(22px)}
 <div id="app-container">
 <header class="app-header">
 <div style="display:flex;align-items:center;gap:8px">
-<button class="back-btn" onclick="window.location.href='index.html?v='+Date.now()">←</button>
-<button class="menu-btn" onclick="toggleMenu(true)">☰</button>
+<button class="back-btn" onclick="window.location.href='index.html?v='+Date.now()">â†</button>
+<button class="menu-btn" onclick="toggleMenu(true)">â˜°</button>
 <div class="brand-zone">
 <img src="./IMG_4685.png" class="brand-logo" alt="Logo" onerror="this.style.display='none'">
 <div class="brand-info"><span class="brand-title">DuckieTalkPro</span></div>
 </div>
 </div>
 <div style="display:flex;gap:8px;align-items:center">
-<button class="cart-top-btn" onclick="window.location.href='marketplace.html?v='+Date.now()">🛒<span class="cart-badge" id="cartBadge">0</span></button>
-<button class="menu-btn" onclick="toggleProSuite(true)">☰</button>
+<button class="cart-top-btn" onclick="window.location.href='marketplace.html?v='+Date.now()">ðŸ›’<span class="cart-badge" id="cartBadge">0</span></button>
+<button class="menu-btn" onclick="toggleProSuite(true)">â˜°</button>
 </div>
 </header>
 <main class="chat-box" id="chatBox">
-<div class="msg bot">Hola Amado 🦆 ¿Qué creamos hoy?</div>
+<div class="msg bot">Hola Amado ðŸ¦† Â¿QuÃ© creamos hoy?</div>
 </main>
 <footer class="input-panel">
 <button class="plus-btn" onclick="toggleAttachMenu()">+</button>
-<input type="text" id="userInput" class="text-input-field" placeholder="Pregúntale a Duckie..." onkeypress="checkEnter(event)">
-<button class="action-icon" onclick="toggleVoice()" id="audioBtn" style="opacity:0.4">🔊</button>
-<button class="action-icon" onclick="toggleGrabarVoz()" id="micBtn">🎙️</button>
-<button class="action-icon send-btn" onclick="sendTextMessage()">➤</button>
+<input type="text" id="userInput" class="text-input-field" placeholder="PregÃºntale a Duckie..." onkeypress="checkEnter(event)">
+<button class="action-icon" onclick="toggleVoice()" id="audioBtn" style="opacity:0.4">ðŸ”Š</button>
+<button class="action-icon" onclick="toggleGrabarVoz()" id="micBtn">ðŸŽ™ï¸</button>
+<button class="action-icon send-btn" onclick="sendTextMessage()">âž¤</button>
 </footer>
 <nav class="bottom-nav">
-<button class="nav-item" onclick="window.location.href='contactos.html?v='+Date.now()"><span class="ico">👥</span><span>Contactos</span></button>
-<button class="nav-item" onclick="window.location.href='contactos.html?v='+Date.now()"><span class="ico">📞</span><span>Llamadas</span></button>
-<button class="nav-item active" onclick="window.location.href='ai-chat.html?v='+Date.now()"><span class="ico">🧠</span><span>AI Chat</span></button>
-<button class="nav-item" onclick="window.location.href='mensajes.html?v='+Date.now()"><span class="ico">💬</span><span>Chats</span></button>
-<button class="nav-item" onclick="window.location.href='index.html?v='+Date.now()+'#status'"><span class="ico">📊</span><span>Status</span></button>
+<button class="nav-item" onclick="window.location.href='contactos.html?v='+Date.now()"><span class="ico">ðŸ‘¥</span><span>Contactos</span></button>
+<button class="nav-item" onclick="window.location.href='contactos.html?v='+Date.now()"><span class="ico">ðŸ“ž</span><span>Llamadas</span></button>
+<button class="nav-item active" onclick="window.location.href='ai-chat.html?v='+Date.now()"><span class="ico">ðŸ§ </span><span>AI Chat</span></button>
+<button class="nav-item" onclick="window.location.href='mensajes.html?v='+Date.now()"><span class="ico">ðŸ’¬</span><span>Chats</span></button>
+<button class="nav-item" onclick="window.location.href='index.html?v='+Date.now()+'#status'"><span class="ico">ðŸ“Š</span><span>Status</span></button>
 </nav>
 </div>
 <div id="attachMenu" class="attach-menu">
-<div class="attach-option" onclick="openCamera()"><span>📷</span> Cámara</div>
-<div class="attach-option" onclick="openFiles()"><span>📁</span> Files</div>
-<div class="attach-option" onclick="openPhotoLibrary()"><span>🖼️</span> Photo Library</div>
+<div class="attach-option" onclick="openCamera()"><span>ðŸ“·</span> CÃ¡mara</div>
+<div class="attach-option" onclick="openFiles()"><span>ðŸ“</span> Files</div>
+<div class="attach-option" onclick="openPhotoLibrary()"><span>ðŸ–¼ï¸</span> Photo Library</div>
 </div>
 
-<!-- MENÚ IZQUIERDO - REAL -->
+<!-- MENÃš IZQUIERDO - REAL -->
 <div id="overlayMenu" class="overlay" onclick="toggleMenu(false)"></div>
 <div id="menuPanel" class="side-panel left">
-<div style="display:flex;justify-content:space-between;align-items:center"><span style="color:#2ecc71;font-weight:800">Menú Izquierdo</span><button class="menu-btn" onclick="toggleMenu(false)">✕</button></div>
-<button class="panel-btn" onclick="window.location.href='index.html?v='+Date.now()"><span>←</span> Volver a Menú principal</button>
-<button class="panel-btn" onclick="newChatVivo();toggleMenu(false)"><span>🧠</span> New Chat Real</button>
-<button class="panel-btn" onclick="openFeature('chats');toggleMenu(false)"><span>💭</span> Chats</button>
-<button class="panel-btn" onclick="openFeature('shedule');toggleMenu(false)"><span>📅</span> Shedule</button>
-<button class="panel-btn" onclick="openFeature('library');toggleMenu(false)"><span>📚</span> Library</button>
-<button class="panel-btn" onclick="openFeature('projects');toggleMenu(false)"><span>📁</span> Projects</button>
-<button class="panel-btn" onclick="openFeature('create-image');toggleMenu(false)"><span>🎨</span> Create an Image</button>
-<button class="panel-btn" onclick="openFeature('search-web');toggleMenu(false)"><span>🌐</span> Search web</button>
-<button class="panel-btn" onclick="openFeature('create-video');toggleMenu(false)"><span>🎬</span> Create a Video</button>
-<button class="panel-btn" onclick="openFeature('learning');toggleMenu(false)"><span>🎓</span> Learning</button>
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="color:#2ecc71;font-weight:800">MenÃº Izquierdo</span><button class="menu-btn" onclick="toggleMenu(false)">âœ•</button></div>
+<button class="panel-btn" onclick="window.location.href='index.html?v='+Date.now()"><span>â†</span> Volver a MenÃº principal</button>
+<button class="panel-btn" onclick="newChatVivo();toggleMenu(false)"><span>ðŸ§ </span> New Chat Real</button>
+<button class="panel-btn" onclick="openFeature('chats');toggleMenu(false)"><span>ðŸ’­</span> Chats</button>
+<button class="panel-btn" onclick="openFeature('shedule');toggleMenu(false)"><span>ðŸ“…</span> Shedule</button>
+<button class="panel-btn" onclick="openFeature('library');toggleMenu(false)"><span>ðŸ“š</span> Library</button>
+<button class="panel-btn" onclick="openFeature('projects');toggleMenu(false)"><span>ðŸ“</span> Projects</button>
+<button class="panel-btn" onclick="openFeature('create-image');toggleMenu(false)"><span>ðŸŽ¨</span> Create an Image</button>
+<button class="panel-btn" onclick="openFeature('search-web');toggleMenu(false)"><span>ðŸŒ</span> Search web</button>
+<button class="panel-btn" onclick="openFeature('create-video');toggleMenu(false)"><span>ðŸŽ¬</span> Create a Video</button>
+<button class="panel-btn" onclick="openFeature('learning');toggleMenu(false)"><span>ðŸŽ“</span> Learning</button>
 </div>
 
-<!-- MENÚ DERECHO - REAL -->
+<!-- MENÃš DERECHO - REAL -->
 <div id="overlayPro" class="overlay" onclick="toggleProSuite(false)"></div>
 <div id="proPanel" class="side-panel right">
-<div style="display:flex;justify-content:space-between;align-items:center"><span style="color:#2ecc71;font-weight:800">Menú Derecho</span><button class="menu-btn" onclick="toggleProSuite(false)">✕</button></div>
-<button class="panel-btn" onclick="newChatVivo();toggleProSuite(false)"><span>💬</span> New Chat Real</button>
-<button class="panel-btn" onclick="openFeature('chats');toggleProSuite(false)"><span>💭</span> Chats</button>
-<button class="panel-btn" onclick="openFeature('shedule');toggleProSuite(false)"><span>📅</span> Shedule</button>
-<button class="panel-btn" onclick="openFeature('library');toggleProSuite(false)"><span>📚</span> Library</button>
-<button class="panel-btn" onclick="openFeature('projects');toggleProSuite(false)"><span>📁</span> Projects</button>
-<button class="panel-btn" onclick="openFeature('create-image');toggleProSuite(false)"><span>🎨</span> Create an Image</button>
-<button class="panel-btn" onclick="openFeature('search-web');toggleProSuite(false)"><span>🌐</span> Search web</button>
-<button class="panel-btn" onclick="openFeature('create-video');toggleProSuite(false)"><span>🎬</span> Create a Video</button>
-<button class="panel-btn" onclick="openFeature('learning');toggleProSuite(false)"><span>🎓</span> Learning</button>
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="color:#2ecc71;font-weight:800">MenÃº Derecho</span><button class="menu-btn" onclick="toggleProSuite(false)">âœ•</button></div>
+<button class="panel-btn" onclick="newChatVivo();toggleProSuite(false)"><span>ðŸ’¬</span> New Chat Real</button>
+<button class="panel-btn" onclick="openFeature('chats');toggleProSuite(false)"><span>ðŸ’­</span> Chats</button>
+<button class="panel-btn" onclick="openFeature('shedule');toggleProSuite(false)"><span>ðŸ“…</span> Shedule</button>
+<button class="panel-btn" onclick="openFeature('library');toggleProSuite(false)"><span>ðŸ“š</span> Library</button>
+<button class="panel-btn" onclick="openFeature('projects');toggleProSuite(false)"><span>ðŸ“</span> Projects</button>
+<button class="panel-btn" onclick="openFeature('create-image');toggleProSuite(false)"><span>ðŸŽ¨</span> Create an Image</button>
+<button class="panel-btn" onclick="openFeature('search-web');toggleProSuite(false)"><span>ðŸŒ</span> Search web</button>
+<button class="panel-btn" onclick="openFeature('create-video');toggleProSuite(false)"><span>ðŸŽ¬</span> Create a Video</button>
+<button class="panel-btn" onclick="openFeature('learning');toggleProSuite(false)"><span>ðŸŽ“</span> Learning</button>
 <div style="height:1px;background:#2a6040;margin:6px 0"></div>
-<button class="panel-btn" onclick="cambiarTemaReal(event)"><span>🌗 Modo claro / obscuro</span><label class="switch"><input type="checkbox" id="themeSwitch"><span class="slider"></span></label></button>
-<button class="panel-btn" onclick="cambiarNotifReal(event)"><span>🔔 Notificaciones</span><label class="switch"><input type="checkbox" id="notifSwitch" checked><span class="slider"></span></label></button>
-<button class="panel-btn" onclick="verColorReal()"><span>🎨 Cambiar Color chat</span><span>›</span></button>
-<button class="panel-btn" onclick="verCuentaReal()"><span>👑 Your Account</span><span>›</span></button>
+<button class="panel-btn" onclick="cambiarTemaReal(event)"><span>ðŸŒ— Modo claro / obscuro</span><label class="switch"><input type="checkbox" id="themeSwitch"><span class="slider"></span></label></button>
+<button class="panel-btn" onclick="cambiarNotifReal(event)"><span>ðŸ”” Notificaciones</span><label class="switch"><input type="checkbox" id="notifSwitch" checked><span class="slider"></span></label></button>
+<button class="panel-btn" onclick="verColorReal()"><span>ðŸŽ¨ Cambiar Color chat</span><span>â€º</span></button>
+<button class="panel-btn" onclick="verCuentaReal()"><span>ðŸ‘‘ Your Account</span><span>â€º</span></button>
 </div>
 
 <div class="overlay" id="modalOverlay" onclick="cerrarModal()"></div>
@@ -176,7 +176,7 @@ function toggleAttachMenu(){var m=document.getElementById('attachMenu');m.classL
 function openCamera(){toggleAttachMenu();document.getElementById('fileInput').setAttribute('capture','environment');document.getElementById('fileInput').click()}
 function openFiles(){toggleAttachMenu();document.getElementById('fileInput').removeAttribute('capture');document.getElementById('fileInput').click()}
 function openPhotoLibrary(){toggleAttachMenu();document.getElementById('fileInput').removeAttribute('capture');document.getElementById('fileInput').click()}
-function handleFileSelect(e){var f=e.target.files[0];e.target.value='';if(!f)return;var box=document.getElementById('chatBox');var d=document.createElement('div');d.className='msg user';d.textContent='📎 '+f.name;box.appendChild(d);box.scrollTop=box.scrollHeight;library.push({titulo:f.name,fecha:new Date().toLocaleString()});guardarTodo();}
+function handleFileSelect(e){var f=e.target.files[0];e.target.value='';if(!f)return;var box=document.getElementById('chatBox');var d=document.createElement('div');d.className='msg user';d.textContent='ðŸ“Ž '+f.name;box.appendChild(d);box.scrollTop=box.scrollHeight;library.push({titulo:f.name,fecha:new Date().toLocaleString()});guardarTodo();}
 function checkEnter(e){if(e.key==='Enter')sendTextMessage()}
 function toggleVoice(){voiceOn=!voiceOn;localStorage.setItem('duckieVoz',voiceOn?'on':'off');var b=document.getElementById('audioBtn');if(b)b.style.opacity=voiceOn?'1':'0.4';if(voiceOn)speak('Audio activado');else if('speechSynthesis' in window)speechSynthesis.cancel()}
 function speak(txt){if(!voiceOn)return;if('speechSynthesis' in window){speechSynthesis.cancel();var limpio=String(txt).replace(/<[^>]*>/g,'').replace(/[*#`_]/g,'');var u=new SpeechSynthesisUtterance(limpio);u.lang='es-MX';speechSynthesis.speak(u)}}
@@ -189,7 +189,7 @@ var inp=document.getElementById('userInput');
 if(grabadora&&grabadora.state==='recording'){grabadora.stop();return;}
 try{
 streamVoz=await navigator.mediaDevices.getUserMedia({audio:true});
-}catch(e){abrirModal('🎙️ Micrófono','Permite el micrófono para grabar tu nota de voz.');return;}
+}catch(e){abrirModal('ðŸŽ™ï¸ MicrÃ³fono','Permite el micrÃ³fono para grabar tu nota de voz.');return;}
 pedazosAudio=[];textoVoz='';
 grabadora=new MediaRecorder(streamVoz);
 grabadora.ondataavailable=function(e){if(e.data&&e.data.size)pedazosAudio.push(e.data);};
@@ -197,16 +197,16 @@ grabadora.onstop=function(){
 clearTimeout(timerVoz);
 if(reconVoz){try{reconVoz.stop();}catch(e){}reconVoz=null;}
 if(streamVoz)streamVoz.getTracks().forEach(function(t){t.stop();});
-btn.classList.remove('grabando');btn.textContent='🎙️';
-inp.placeholder='Pregúntale a Duckie...';
+btn.classList.remove('grabando');btn.textContent='ðŸŽ™ï¸';
+inp.placeholder='PregÃºntale a Duckie...';
 var blob=new Blob(pedazosAudio,{type:pedazosAudio[0]?pedazosAudio[0].type:'audio/webm'});
 var lector=new FileReader();
 lector.onload=function(){mandarNotaVoz(lector.result,textoVoz.trim());};
 lector.readAsDataURL(blob);
 };
 grabadora.start();
-btn.classList.add('grabando');btn.textContent='⏹️';
-inp.placeholder='🔴 Grabando nota de voz... toca ⏹️ para mandar';
+btn.classList.add('grabando');btn.textContent='â¹ï¸';
+inp.placeholder='ðŸ”´ Grabando nota de voz... toca â¹ï¸ para mandar';
 var Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(Rec){
 reconVoz=new Rec();reconVoz.lang='es-MX';reconVoz.continuous=true;reconVoz.interimResults=false;
@@ -219,41 +219,41 @@ timerVoz=setTimeout(function(){if(grabadora&&grabadora.state==='recording')graba
 function mandarNotaVoz(audioData,texto){
 var box=document.getElementById('chatBox');
 if(!chats[chatActual])chats[chatActual]=[];
-var etiqueta='🎙️ Nota de voz'+(texto?': '+texto:'');
+var etiqueta='ðŸŽ™ï¸ Nota de voz'+(texto?': '+texto:'');
 chats[chatActual].push({de:'yo',texto:etiqueta,audio:audioData});guardarTodo();
 var u=document.createElement('div');u.className='msg user';
 var t=document.createElement('div');t.textContent=etiqueta;
 var a=document.createElement('audio');a.controls=true;a.src=audioData;
 u.append(t,a);box.appendChild(u);box.scrollTop=box.scrollHeight;
-pedirRespuestaDuckie(texto||'Te acabo de mandar una nota de voz, respóndeme como Duckie Guai Faiv.');
+pedirRespuestaDuckie(texto||'Te acabo de mandar una nota de voz, respÃ³ndeme como Duckie Guai Faiv.');
 }
 function abrirModal(tit,txt,extra){document.getElementById('modalTitle').innerText=tit;document.getElementById('modalDesc').innerText=txt||'';document.getElementById('modalExtra').innerHTML=extra||'';document.getElementById('duckieModalBox').style.display='block';document.getElementById('modalOverlay').style.display='block'}
 function cerrarModal(){document.getElementById('duckieModalBox').style.display='none';document.getElementById('modalOverlay').style.display='none'}
-function pintarChat(){var box=document.getElementById('chatBox');var h=chats[chatActual]||[];if(!h.length){box.innerHTML='<div class="msg bot">Hola Amado 🦆 ¿Qué creamos hoy?</div>';return;}box.innerHTML=h.map(function(m){var audio=m.audio?'<audio controls src="'+esc(m.audio)+'"></audio>':'';return '<div class="msg '+(m.de==='yo'?'user':'bot')+'">'+esc(m.texto)+audio+'</div>'}).join('');box.scrollTop=box.scrollHeight;}
+function pintarChat(){var box=document.getElementById('chatBox');var h=chats[chatActual]||[];if(!h.length){box.innerHTML='<div class="msg bot">Hola Amado ðŸ¦† Â¿QuÃ© creamos hoy?</div>';return;}box.innerHTML=h.map(function(m){var audio=m.audio?'<audio controls src="'+esc(m.audio)+'"></audio>':'';return '<div class="msg '+(m.de==='yo'?'user':'bot')+'">'+esc(m.texto)+audio+'</div>'}).join('');box.scrollTop=box.scrollHeight;}
 function newChatVivo(){chatActual='chat-'+Date.now();chats[chatActual]=[];guardarTodo();pintarChat();document.getElementById('userInput').focus();speak('Nuevo chat');}
 // === FUNCIONES REALES - SIN POPUP FALSO ===
 function openFeature(k){
 var box=document.getElementById('chatBox');
 if(k==='chats'){
 var keys=Object.keys(chats);
-box.innerHTML='<h3>💭 Chats</h3>'+(keys.length?keys.map(function(key){var ultimo=(chats[key][chats[key].length-1]||{}).texto||'Chat nuevo';return '<div class="contact-card"><b>'+esc(key)+'</b><small>'+esc(ultimo)+'</small><button class="perm-btn" onclick="abrirChatReal(\''+esc(key)+'\')">Abrir Chat</button></div>'}).join(''):'<div class="contact-card">Sin chats</div>');
+box.innerHTML='<h3>ðŸ’­ Chats</h3>'+(keys.length?keys.map(function(key){var ultimo=(chats[key][chats[key].length-1]||{}).texto||'Chat nuevo';return '<div class="contact-card"><b>'+esc(key)+'</b><small>'+esc(ultimo)+'</small><button class="perm-btn" onclick="abrirChatReal(\''+esc(key)+'\')">Abrir Chat</button></div>'}).join(''):'<div class="contact-card">Sin chats</div>');
 return;}
 if(k==='shedule'){
-box.innerHTML='<h3>📅 Shedule</h3><div class="contact-card"><input id="schTitulo" class="duckie-search-input" placeholder="¿Qué quieres agendar?"><input id="schFecha" type="datetime-local" class="duckie-search-input"><button class="perm-btn" style="width:100%;padding:12px" onclick="guardarScheduleReal()">Guardar</button></div><div id="listaSchedule"></div>';pintarSchedule();return;}
+box.innerHTML='<h3>ðŸ“… Shedule</h3><div class="contact-card"><input id="schTitulo" class="duckie-search-input" placeholder="Â¿QuÃ© quieres agendar?"><input id="schFecha" type="datetime-local" class="duckie-search-input"><button class="perm-btn" style="width:100%;padding:12px" onclick="guardarScheduleReal()">Guardar</button></div><div id="listaSchedule"></div>';pintarSchedule();return;}
 if(k==='library'){
-box.innerHTML='<h3>📚 Library</h3>'+(library.length?library.map(function(l){return '<div class="contact-card"><b>'+esc(l.titulo)+'</b><small>'+esc(l.fecha||'')+'</small></div>'}).join(''):'<div class="contact-card">Sin nada guardado</div>');return;}
+box.innerHTML='<h3>ðŸ“š Library</h3>'+(library.length?library.map(function(l){return '<div class="contact-card"><b>'+esc(l.titulo)+'</b><small>'+esc(l.fecha||'')+'</small></div>'}).join(''):'<div class="contact-card">Sin nada guardado</div>');return;}
 if(k==='projects'){
-box.innerHTML='<h3>📁 Projects</h3><div class="contact-card"><input id="projNombre" class="duckie-search-input" placeholder="Nombre del proyecto"><button class="perm-btn" style="width:100%;padding:12px" onclick="guardarProjectReal()">Guardar Proyecto</button></div><div id="listaProjects"></div>';pintarProjects();return;}
-if(k==='create-image'){box.innerHTML='<h3>🎨 Create an Image</h3><div class="contact-card"><input id="imgPrompt" class="duckie-search-input" placeholder="¿Qué imagen quieres?"><button class="perm-btn" style="width:100%;padding:12px" onclick="pedirImagenReal()">Crear</button></div>';return;}
-if(k==='search-web'){document.getElementById('userInput').value='';document.getElementById('userInput').placeholder='Search web general / mundial...';document.getElementById('userInput').focus();var d=document.createElement('div');d.className='msg bot';d.textContent='🌐 Search web activado - pregúntame de cualquier país o tema.';box.appendChild(d);box.scrollTop=box.scrollHeight;return;}
-if(k==='create-video'){box.innerHTML='<h3>🎬 Create a Video</h3><div class="contact-card"><input id="vidPrompt" class="duckie-search-input" placeholder="¿Qué video quieres?"><button class="perm-btn" style="width:100%;padding:12px" onclick="pedirVideoReal()">Crear</button></div>';return;}
-if(k==='learning'){box.innerHTML='<h3>🎓 Learning</h3>'+(learning.length?learning.slice(-20).reverse().map(function(l){return '<div class="contact-card"><b>Q: '+esc(l.pregunta)+'</b><small>'+esc(l.fecha||'')+'</small><div>'+esc(l.respuesta)+'</div></div>'}).join(''):'<div class="contact-card">Aún no hay Learning - pregúntale algo a Duckie</div>');return;}
+box.innerHTML='<h3>ðŸ“ Projects</h3><div class="contact-card"><input id="projNombre" class="duckie-search-input" placeholder="Nombre del proyecto"><button class="perm-btn" style="width:100%;padding:12px" onclick="guardarProjectReal()">Guardar Proyecto</button></div><div id="listaProjects"></div>';pintarProjects();return;}
+if(k==='create-image'){box.innerHTML='<h3>ðŸŽ¨ Create an Image</h3><div class="contact-card"><input id="imgPrompt" class="duckie-search-input" placeholder="Â¿QuÃ© imagen quieres?"><button class="perm-btn" style="width:100%;padding:12px" onclick="pedirImagenReal()">Crear</button></div>';return;}
+if(k==='search-web'){document.getElementById('userInput').value='';document.getElementById('userInput').placeholder='Search web general / mundial...';document.getElementById('userInput').focus();var d=document.createElement('div');d.className='msg bot';d.textContent='ðŸŒ Search web activado - pregÃºntame de cualquier paÃ­s o tema.';box.appendChild(d);box.scrollTop=box.scrollHeight;return;}
+if(k==='create-video'){box.innerHTML='<h3>ðŸŽ¬ Create a Video</h3><div class="contact-card"><input id="vidPrompt" class="duckie-search-input" placeholder="Â¿QuÃ© video quieres?"><button class="perm-btn" style="width:100%;padding:12px" onclick="pedirVideoReal()">Crear</button></div>';return;}
+if(k==='learning'){box.innerHTML='<h3>ðŸŽ“ Learning</h3>'+(learning.length?learning.slice(-20).reverse().map(function(l){return '<div class="contact-card"><b>Q: '+esc(l.pregunta)+'</b><small>'+esc(l.fecha||'')+'</small><div>'+esc(l.respuesta)+'</div></div>'}).join(''):'<div class="contact-card">AÃºn no hay Learning - pregÃºntale algo a Duckie</div>');return;}
 }
 function abrirChatReal(k){chatActual=k;pintarChat();}
-function pintarSchedule(){var b=document.getElementById('listaSchedule');if(!b)return;b.innerHTML=schedule.length?schedule.map(function(s,i){return '<div class="contact-card"><b>📅 '+esc(s.titulo)+'</b><small>'+esc(s.fecha)+'</small><button class="perm-btn red" onclick="borrarSchedule('+i+')">Borrar</button></div>'}).join(''):'<div class="contact-card">Sin citas</div>';}
+function pintarSchedule(){var b=document.getElementById('listaSchedule');if(!b)return;b.innerHTML=schedule.length?schedule.map(function(s,i){return '<div class="contact-card"><b>ðŸ“… '+esc(s.titulo)+'</b><small>'+esc(s.fecha)+'</small><button class="perm-btn red" onclick="borrarSchedule('+i+')">Borrar</button></div>'}).join(''):'<div class="contact-card">Sin citas</div>';}
 function guardarScheduleReal(){var t=document.getElementById('schTitulo').value.trim();var f=document.getElementById('schFecha').value;if(!t)return;schedule.unshift({titulo:t,fecha:f});guardarTodo();pintarSchedule();}
 function borrarSchedule(i){schedule.splice(i,1);guardarTodo();pintarSchedule();}
-function pintarProjects(){var b=document.getElementById('listaProjects');if(!b)return;b.innerHTML=projects.length?projects.map(function(p,i){return '<div class="contact-card"><b>📁 '+esc(p.nombre)+'</b><small>'+esc(p.fecha)+'</small><button class="perm-btn red" onclick="borrarProject('+i+')">Borrar</button></div>'}).join(''):'<div class="contact-card">Sin proyectos</div>';}
+function pintarProjects(){var b=document.getElementById('listaProjects');if(!b)return;b.innerHTML=projects.length?projects.map(function(p,i){return '<div class="contact-card"><b>ðŸ“ '+esc(p.nombre)+'</b><small>'+esc(p.fecha)+'</small><button class="perm-btn red" onclick="borrarProject('+i+')">Borrar</button></div>'}).join(''):'<div class="contact-card">Sin proyectos</div>';}
 function guardarProjectReal(){var n=document.getElementById('projNombre').value.trim();if(!n)return;projects.unshift({nombre:n,fecha:new Date().toLocaleString()});guardarTodo();pintarProjects();}
 function borrarProject(i){projects.splice(i,1);guardarTodo();pintarProjects();}
 function pedirImagenReal(){var p=document.getElementById('imgPrompt').value.trim();if(!p)return;document.getElementById('userInput').value='Crea una imagen de: '+p;sendTextMessage();}
@@ -261,13 +261,13 @@ function pedirVideoReal(){var p=document.getElementById('vidPrompt').value.trim(
 // === AJUSTES REALES ===
 function cambiarTemaReal(e){if(e)e.preventDefault();var claro=document.body.classList.toggle('modo-claro');document.getElementById('themeSwitch').checked=claro;localStorage.setItem('duckieTema',claro?'claro':'obscuro');}
 function cambiarNotifReal(e){if(e)e.preventDefault();var sw=document.getElementById('notifSwitch');sw.checked=!sw.checked;localStorage.setItem('duckieNotif',sw.checked?'on':'off');}
-function verColorReal(){abrirModal('🎨 Cambiar Color chat','Elige un color.','<div style="display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap"><button class="perm-btn" style="background:#25D366;color:#000" onclick="cambiarColorReal(\'#25D366\')">Verde</button><button class="perm-btn" style="background:#ffd700;color:#000" onclick="cambiarColorReal(\'#ffd700\')">Oro</button><button class="perm-btn" style="background:#2196F3" onclick="cambiarColorReal(\'#2196F3\')">Azul</button><button class="perm-btn" style="background:#E91E63" onclick="cambiarColorReal(\'#E91E63\')">Rosa</button></div>');}
-function cambiarColorReal(c){localStorage.setItem('duckieColorChat',c);cerrarModal();abrirModal('🎨 Listo','Color cambiado.');}
-function verCuentaReal(){abrirModal('👑 Your Account','Nombre: Amado Apolonio\nID: 92105\nPlan: Fundador\nApp: DuckieTalkPro');}
+function verColorReal(){abrirModal('ðŸŽ¨ Cambiar Color chat','Elige un color.','<div style="display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap"><button class="perm-btn" style="background:#25D366;color:#000" onclick="cambiarColorReal(\'#25D366\')">Verde</button><button class="perm-btn" style="background:#ffd700;color:#000" onclick="cambiarColorReal(\'#ffd700\')">Oro</button><button class="perm-btn" style="background:#2196F3" onclick="cambiarColorReal(\'#2196F3\')">Azul</button><button class="perm-btn" style="background:#E91E63" onclick="cambiarColorReal(\'#E91E63\')">Rosa</button></div>');}
+function cambiarColorReal(c){localStorage.setItem('duckieColorChat',c);cerrarModal();abrirModal('ðŸŽ¨ Listo','Color cambiado.');}
+function verCuentaReal(){abrirModal('ðŸ‘‘ Your Account','Nombre: Amado Apolonio\nID: 92105\nPlan: Fundador\nApp: DuckieTalkPro');}
 function esMensajeViejo(t){
 if(!t) return false;
 var low=t.toLowerCase();
-return (low.includes('mucha demanda') && t.includes('3.6-flash')) || low.includes('es el nuevo y todos lo quieren') || (low.includes('dame 3 segundos') && t.includes('3.6-flash')) || t.includes('Tu logo IMG_4685, tu marketplace y tu barra 5 VIVA ya están 100% conectados');
+return (low.includes('mucha demanda') && t.includes('3.6-flash')) || low.includes('es el nuevo y todos lo quieren') || (low.includes('dame 3 segundos') && t.includes('3.6-flash')) || t.includes('Tu logo IMG_4685, tu marketplace y tu barra 5 VIVA ya estÃ¡n 100% conectados');
 }
 function sendTextMessage(){
 var inp=document.getElementById('userInput');
@@ -282,7 +282,7 @@ pedirRespuestaDuckie(txt);
 }
 async function pedirRespuestaDuckie(txt){
 var box=document.getElementById('chatBox');
-var thinking=document.createElement('div');thinking.className='msg bot';thinking.id='thinking';thinking.innerHTML='Pensando... <span style="animation:blink 1s infinite">•••</span>';box.appendChild(thinking);box.scrollTop=box.scrollHeight;
+var thinking=document.createElement('div');thinking.className='msg bot';thinking.id='thinking';thinking.innerHTML='Pensando... <span style="animation:blink 1s infinite">â€¢â€¢â€¢</span>';box.appendChild(thinking);box.scrollTop=box.scrollHeight;
 let intentos=0;
 async function intentar(){
 intentos++;
@@ -292,9 +292,9 @@ let d=await r.json();
 let reply=d.reply||d.text||'';
 if(esMensajeViejo(reply)){
 if(intentos < 8){await new Promise(res=>setTimeout(res,1000));return intentar();}
-else{reply='Hola Soy Duckie, ¿cómo puedo asistirte hoy? 🦆';}
+else{reply='Hola Soy Duckie, Â¿cÃ³mo puedo asistirte hoy? ðŸ¦†';}
 }
-if(!reply || reply.trim().length<2){reply='Hola Soy Duckie, ¿cómo puedo asistirte hoy? 🦆';}
+if(!reply || reply.trim().length<2){reply='Hola Soy Duckie, Â¿cÃ³mo puedo asistirte hoy? ðŸ¦†';}
 let th=document.getElementById('thinking'); if(th) th.remove();
 let m=document.createElement('div');m.className='msg bot';m.textContent=reply;box.appendChild(m);box.scrollTop=box.scrollHeight;
 if(!chats[chatActual])chats[chatActual]=[];
@@ -302,7 +302,7 @@ chats[chatActual].push({de:'ai',texto:reply});learning.push({pregunta:txt,respue
 }catch(e){
 if(intentos < 8){await new Promise(res=>setTimeout(res,900*intentos));return intentar();}
 let th=document.getElementById('thinking'); if(th) th.remove();
-let m=document.createElement('div');m.className='msg bot';m.textContent='Intenta de nuevo en 2 segundos Amado 🦆';box.appendChild(m);box.scrollTop=box.scrollHeight;
+let m=document.createElement('div');m.className='msg bot';m.textContent='Intenta de nuevo en 2 segundos Amado ðŸ¦†';box.appendChild(m);box.scrollTop=box.scrollHeight;
 }
 }
 intentar();
@@ -315,3 +315,4 @@ pintarChat();
 </script>
 </body>
 </html>
+
