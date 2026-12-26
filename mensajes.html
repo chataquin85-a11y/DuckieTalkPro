@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -36,7 +36,7 @@ body,html{width:100%;height:100%;background:#0e2e1f;color:#e8f5eb;overflow:hidde
 <body>
 <div id="toastReal"></div>
 <div id="ventanaFlotante" onmousedown="empezarArrastrarFlotante(event)" ontouchstart="empezarArrastrarFlotante(event)">
-<div style="display:flex;justify-content:space-between"><b id="flotanteTitulo">💬 Mensaje</b><button onclick="cerrarFlotante()" style="background:#333;color:#fff;border:none;width:26px;height:26px;border-radius:50%">✕</button></div>
+<div style="display:flex;justify-content:space-between"><b id="flotanteTitulo">ðŸ’¬ Mensaje</b><button onclick="cerrarFlotante()" style="background:#333;color:#fff;border:none;width:26px;height:26px;border-radius:50%">âœ•</button></div>
 <div id="flotanteTexto" style="font-size:12px;color:#a3c9a8;margin:6px 0">Arrastra esta ventana</div>
 <div style="display:flex;gap:6px"><button class="perm-btn" onclick="abrirFlotanteCompleto()" style="flex:1">Abrir</button><button class="perm-btn red" onclick="cerrarFlotante()" style="flex:1">Cerrar</button></div>
 </div>
@@ -44,42 +44,42 @@ body,html{width:100%;height:100%;background:#0e2e1f;color:#e8f5eb;overflow:hidde
 <div id="app-container">
 <header class="app-header">
 <div style="display:flex;align-items:center;gap:12px">
-<button class="menu-btn" onclick="window.location.href='index.html'">🏠</button>
+<button class="menu-btn" onclick="window.location.href='index.html'">ðŸ </button>
 <img src="./IMG_4685.png" class="brand-logo">
 <div style="font-size:16px;font-weight:700;color:#ffd700">DuckieTalkPro</div>
 </div>
 <div style="display:flex;gap:8px">
-<button class="menu-btn" onclick="saltarVista('chats')">🔍</button>
-<button class="menu-btn" onclick="window.location.href='marketplace.html?v='+Date.now()">🛒</button>
+<button class="menu-btn" onclick="saltarVista('chats')">ðŸ”</button>
+<button class="menu-btn" onclick="window.location.href='marketplace.html?v='+Date.now()">ðŸ›’</button>
 </div>
 </header>
 
 <!-- BOTONES PRESS - MENSAJES / CHATS -->
 <div style="padding:10px 12px 0;background:#0a2015">
 <div class="top-tabs">
-<button id="tab-chats" class="activo" onclick="saltarVista('chats')">💬 Chats</button>
-<button id="tab-nuevo" onclick="saltarVista('nuevo')">✍️ Nuevo Mensaje</button>
-<button id="tab-voicemail" onclick="saltarVista('voicemail')">🎙️ Voicemails</button>
+<button id="tab-chats" class="activo" onclick="saltarVista('chats')">ðŸ’¬ Chats</button>
+<button id="tab-nuevo" onclick="saltarVista('nuevo')">âœï¸ Nuevo Mensaje</button>
+<button id="tab-voicemail" onclick="saltarVista('voicemail')">ðŸŽ™ï¸ Voicemails</button>
 </div>
 </div>
 
 <main class="chat-box" id="chatBox"></main>
 
 <nav class="bottom-nav">
-<button class="nav-item" onclick="window.location.href='index.html'"><span style="font-size:18px">🏠</span><span>Home</span></button>
-<button class="nav-item" onclick="window.location.href='Contactos.html'"><span style="font-size:18px">👥</span><span>Contactos</span></button>
-<button class="nav-item" onclick="window.location.href='Contactos.html'"><span style="font-size:18px">📞</span><span>Llamadas</span></button>
-<button class="nav-item" onclick="window.location.href='Contactos.html'"><span style="font-size:18px">⌨️</span><span>Keypad</span></button>
-<button class="nav-item active" id="nav-chats" onclick="saltarVista('chats')"><span style="font-size:18px">💬</span><span>Mensajes</span></button>
-<button class="nav-item" onclick="window.location.href='ai-chat.html'"><span style="font-size:18px">🦆</span><span>AI Chats</span></button>
-<button class="nav-item" onclick="window.location.href='index.html'"><span style="font-size:18px">📊</span><span>Status</span></button>
+<button class="nav-item" onclick="window.location.href='index.html'"><span style="font-size:18px">ðŸ </span><span>Home</span></button>
+<button class="nav-item" onclick="window.location.href='Contactos.html'"><span style="font-size:18px">ðŸ‘¥</span><span>Contactos</span></button>
+<button class="nav-item" onclick="window.location.href='Contactos.html'"><span style="font-size:18px">ðŸ“ž</span><span>Llamadas</span></button>
+<button class="nav-item" onclick="window.location.href='Contactos.html'"><span style="font-size:18px">âŒ¨ï¸</span><span>Keypad</span></button>
+<button class="nav-item active" id="nav-chats" onclick="saltarVista('chats')"><span style="font-size:18px">ðŸ’¬</span><span>Mensajes</span></button>
+<button class="nav-item" onclick="window.location.href='ai-chat.html'"><span style="font-size:18px">ðŸ¦†</span><span>AI Chats</span></button>
+<button class="nav-item" onclick="window.location.href='index.html'"><span style="font-size:18px">ðŸ“Š</span><span>Status</span></button>
 </nav>
 </div>
 
 <script>
 let duckieChatsGuardados=JSON.parse(localStorage.getItem('duckieChatsReales')||'[]');
 let duckieContactosGuardados=JSON.parse(localStorage.getItem('duckieContactos')||'[]');
-let duckieVoicemailsGuardados=JSON.parse(localStorage.getItem('duckieVoicemails')||'[{"nombre":"Amado Apolonio","numero":"92105","fecha":"hoy 9am","texto":"Hola Amado, te dejé un voicemail 🦆"}]');
+let duckieVoicemailsGuardados=JSON.parse(localStorage.getItem('duckieVoicemails')||'[{"nombre":"Amado Apolonio","numero":"92105","fecha":"hoy 9am","texto":"Hola Amado, te dejÃ© un voicemail ðŸ¦†"}]');
 let filtroChatsActual='todos';
 let chatAbiertoNombre='';
 
@@ -96,12 +96,12 @@ function empezarArrastrarFlotante(e){let el=document.getElementById('ventanaFlot
 function mandarMensajeChatReal(){
   let n=document.getElementById('chatNombreInput')?.value.trim()||chatAbiertoNombre||'Amado';
   let t=document.getElementById('chatTextoInput')?.value.trim();
-  if(!t){toastReal('⚠️ Escribe un mensaje primero');return;}
+  if(!t){toastReal('âš ï¸ Escribe un mensaje primero');return;}
   duckieChatsGuardados.unshift({nombre:n,texto:t,fecha:new Date().toLocaleString(),tipo:'mio'});
   duckieGuardarTodo();
   document.getElementById('chatTextoInput').value='';
   pintarChats();
-  toastReal('✅ Mensaje enviado a '+n);
+  toastReal('âœ… Mensaje enviado a '+n);
   // Sonido de mensaje
   try{let ctx=new (window.AudioContext||window.webkitAudioContext)();let o=ctx.createOscillator();let g=ctx.createGain();o.frequency.value=880;g.gain.value=0.2;o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+0.15);}catch(e){}
 }
@@ -113,7 +113,7 @@ function mandarMensajeRapido(nombre){
 function borrarChat(i){
   let nom=duckieChatsGuardados[i]?.nombre||'';
   duckieChatsGuardados.splice(i,1);duckieGuardarTodo();pintarChats();
-  toastReal('🗑️ Mensaje borrado de '+nom);
+  toastReal('ðŸ—‘ï¸ Mensaje borrado de '+nom);
 }
 function filtrarChats(t,btn){
   filtroChatsActual=t;
@@ -129,12 +129,12 @@ function pintarChats(){
     if(q && !(c.nombre+' '+c.texto).toLowerCase().includes(q)) return false;
     return true;
   });
-  if(!lista.length){box.innerHTML='<div class="contact-card">Sin mensajes - manda el primero abajo 👇<br><small>Tip: pícale a un contacto en Contactos → 💬 Mensaje y te trae aquí con el nombre ya puesto</small></div>';return;}
+  if(!lista.length){box.innerHTML='<div class="contact-card">Sin mensajes - manda el primero abajo ðŸ‘‡<br><small>Tip: pÃ­cale a un contacto en Contactos â†’ ðŸ’¬ Mensaje y te trae aquÃ­ con el nombre ya puesto</small></div>';return;}
   box.innerHTML=lista.map((c)=>{
     let idx=duckieChatsGuardados.indexOf(c);
     let clase=c.tipo==='mio'?'mio':'otro';
-    let quien=c.tipo==='mio'?'Tú':'💬 '+c.nombre;
-    return '<div class="msg '+clase+' chat-bubble" onclick="mostrarFlotante(\'💬 '+c.nombre.replace(/'/g,'')+'\',\''+c.texto.replace(/'/g,'').substring(0,40)+'\')"><b>'+quien+':</b> '+c.texto+'<br><small style="opacity:.7">'+c.fecha+'</small><div style="display:flex;gap:6px;margin-top:8px"><button class="perm-btn" onclick="event.stopPropagation();mandarMensajeRapido(\''+c.nombre.replace(/'/g,'')+'\')">↩️ Responder</button><button class="perm-btn yellow" onclick="event.stopPropagation();window.location.href=\'Contactos.html\'">📞 Llamar</button><button class="perm-btn red" onclick="event.stopPropagation();borrarChat('+idx+')">🗑️</button></div></div>';
+    let quien=c.tipo==='mio'?'TÃº':'ðŸ’¬ '+c.nombre;
+    return '<div class="msg '+clase+' chat-bubble" onclick="mostrarFlotante(\'ðŸ’¬ '+c.nombre.replace(/'/g,'')+'\',\''+c.texto.replace(/'/g,'').substring(0,40)+'\')"><b>'+quien+':</b> '+c.texto+'<br><small style="opacity:.7">'+c.fecha+'</small><div style="display:flex;gap:6px;margin-top:8px"><button class="perm-btn" onclick="event.stopPropagation();mandarMensajeRapido(\''+c.nombre.replace(/'/g,'')+'\')">â†©ï¸ Responder</button><button class="perm-btn yellow" onclick="event.stopPropagation();window.location.href=\'Contactos.html\'">ðŸ“ž Llamar</button><button class="perm-btn red" onclick="event.stopPropagation();borrarChat('+idx+')">ðŸ—‘ï¸</button></div></div>';
   }).join('');
 }
 function buscarChats(){pintarChats();}
@@ -143,17 +143,17 @@ function buscarChats(){pintarChats();}
 function agregarVoicemail(){
   let n=document.getElementById('voicemailNombre')?.value.trim()||'Yo';
   let t=document.getElementById('voicemailTexto')?.value.trim();
-  if(!t){toastReal('⚠️ Escribe tu voicemail primero');return;}
+  if(!t){toastReal('âš ï¸ Escribe tu voicemail primero');return;}
   duckieVoicemailsGuardados.unshift({nombre:n,numero:'',fecha:new Date().toLocaleString(),texto:t});
   duckieGuardarTodo();
   document.getElementById('voicemailTexto').value='';
   pintarVoicemails();
-  toastReal('🎙️ Voicemail guardado');
+  toastReal('ðŸŽ™ï¸ Voicemail guardado');
 }
 function pintarVoicemails(){
   let box=document.getElementById('listaVoicemails');if(!box)return;
   if(!duckieVoicemailsGuardados.length){box.innerHTML='<div class="contact-card">Sin voicemails</div>';return;}
-  box.innerHTML=duckieVoicemailsGuardados.map((v,i)=>'<div class="contact-card"><b>🎙️ Voicemail - '+v.nombre+'</b><small>'+(v.fecha||'')+'</small><div>'+(v.texto||'')+'</div><div style="display:flex;gap:8px"><button class="perm-btn" onclick="toastReal(\'▶️ Reproduciendo voicemail de '+v.nombre.replace(/'/g,'')+'\')">▶️ Escuchar</button><button class="perm-btn" onclick="mandarMensajeRapido(\''+v.nombre.replace(/'/g,'')+'\')">💬 Responder</button></div></div>').join('');
+  box.innerHTML=duckieVoicemailsGuardados.map((v,i)=>'<div class="contact-card"><b>ðŸŽ™ï¸ Voicemail - '+v.nombre+'</b><small>'+(v.fecha||'')+'</small><div>'+(v.texto||'')+'</div><div style="display:flex;gap:8px"><button class="perm-btn" onclick="toastReal(\'â–¶ï¸ Reproduciendo voicemail de '+v.nombre.replace(/'/g,'')+'\')">â–¶ï¸ Escuchar</button><button class="perm-btn" onclick="mandarMensajeRapido(\''+v.nombre.replace(/'/g,'')+'\')">ðŸ’¬ Responder</button></div></div>').join('');
 }
 
 // ===== VISTAS =====
@@ -163,17 +163,17 @@ function saltarVista(vista){
   if(mapa[vista])document.getElementById(mapa[vista])?.classList.add('activo');
   let box=document.getElementById('chatBox');if(!box)return;
   if(vista==='chats'){
-    box.innerHTML='<div style="padding:4px"><h3>💬 Mensajes ('+duckieChatsGuardados.length+')</h3><input id="searchChats" class="duckie-search-input" placeholder="🔍 Buscar mensaje por nombre..." oninput="buscarChats()"><div style="display:flex;gap:8px;overflow-x:auto;padding:6px 0"><button class="filter-btn filter-chat active" onclick="filtrarChats(\'todos\',this)">Todos</button><button class="filter-btn filter-chat" onclick="filtrarChats(\'mio\',this)">📤 Míos</button><button class="filter-btn filter-chat" onclick="filtrarChats(\'otro\',this)">📥 Recibidos</button></div><div id="listaChatsReales" style="display:flex;flex-direction:column;gap:10px"></div><div class="contact-card"><b>✍️ Mandar Mensaje Rápido</b><input id="chatNombreInput" class="duckie-search-input" placeholder="Nombre"><input id="chatTextoInput" class="duckie-search-input" placeholder="Escribe tu mensaje..."><button class="perm-btn" style="width:100%;padding:12px" onclick="mandarMensajeChatReal()">💬 Mandar Mensaje</button></div><button class="perm-btn" style="width:100%;padding:12px" onclick="mostrarFlotante(\'🦆 DuckieTalkPro\',\'Ventana flotante - arrástrame\')">🪟 Probar Ventana Flotante</button><button class="perm-btn gray" style="width:100%;padding:12px" onclick="window.location.href=\'index.html\'">🏠 Home</button></div>';
+    box.innerHTML='<div style="padding:4px"><h3>ðŸ’¬ Mensajes ('+duckieChatsGuardados.length+')</h3><input id="searchChats" class="duckie-search-input" placeholder="ðŸ” Buscar mensaje por nombre..." oninput="buscarChats()"><div style="display:flex;gap:8px;overflow-x:auto;padding:6px 0"><button class="filter-btn filter-chat active" onclick="filtrarChats(\'todos\',this)">Todos</button><button class="filter-btn filter-chat" onclick="filtrarChats(\'mio\',this)">ðŸ“¤ MÃ­os</button><button class="filter-btn filter-chat" onclick="filtrarChats(\'otro\',this)">ðŸ“¥ Recibidos</button></div><div id="listaChatsReales" style="display:flex;flex-direction:column;gap:10px"></div><div class="contact-card"><b>âœï¸ Mandar Mensaje RÃ¡pido</b><input id="chatNombreInput" class="duckie-search-input" placeholder="Nombre"><input id="chatTextoInput" class="duckie-search-input" placeholder="Escribe tu mensaje..."><button class="perm-btn" style="width:100%;padding:12px" onclick="mandarMensajeChatReal()">ðŸ’¬ Mandar Mensaje</button></div><button class="perm-btn" style="width:100%;padding:12px" onclick="mostrarFlotante(\'ðŸ¦† DuckieTalkPro\',\'Ventana flotante - arrÃ¡strame\')">ðŸªŸ Probar Ventana Flotante</button><button class="perm-btn gray" style="width:100%;padding:12px" onclick="window.location.href=\'index.html\'">ðŸ  Home</button></div>';
     pintarChats();
     // Si vienes desde Contactos, trae el nombre ya puesto
     let para=localStorage.getItem('duckieChatPara');
     if(para){let inp=document.getElementById('chatNombreInput');if(inp)inp.value=para;localStorage.removeItem('duckieChatPara');}
   }
   if(vista==='nuevo'){
-    box.innerHTML='<div style="padding:4px"><h3>✍️ Nuevo Mensaje</h3><div class="contact-card"><b>👥 Elige un contacto</b><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">'+(duckieContactosGuardados.length?duckieContactosGuardados.map(c=>'<button class="perm-btn" onclick="document.getElementById(\'chatNombreInput\').value=\''+c.nombre.replace(/'/g,'')+'\'">👤 '+c.nombre+'</button>').join(''):'<small>Sin contactos - agrega uno en Contactos primero</small>')+'</div></div><div class="contact-card"><b>💬 Mandar Mensaje</b><input id="chatNombreInput" class="duckie-search-input" placeholder="Nombre" value="'+(chatAbiertoNombre||'')+'"><input id="chatTextoInput" class="duckie-search-input" placeholder="Escribe tu mensaje..."><button class="perm-btn" style="width:100%;padding:12px" onclick="mandarMensajeChatReal()">💬 Mandar Mensaje</button><button class="perm-btn yellow" style="width:100%;padding:12px;margin-top:8px" onclick="window.location.href=\'Contactos.html\'">👥 Ir a Contactos</button></div><button class="perm-btn gray" style="width:100%;padding:12px" onclick="window.location.href=\'index.html\'">🏠 Home</button></div>';
+    box.innerHTML='<div style="padding:4px"><h3>âœï¸ Nuevo Mensaje</h3><div class="contact-card"><b>ðŸ‘¥ Elige un contacto</b><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">'+(duckieContactosGuardados.length?duckieContactosGuardados.map(c=>'<button class="perm-btn" onclick="document.getElementById(\'chatNombreInput\').value=\''+c.nombre.replace(/'/g,'')+'\'">ðŸ‘¤ '+c.nombre+'</button>').join(''):'<small>Sin contactos - agrega uno en Contactos primero</small>')+'</div></div><div class="contact-card"><b>ðŸ’¬ Mandar Mensaje</b><input id="chatNombreInput" class="duckie-search-input" placeholder="Nombre" value="'+(chatAbiertoNombre||'')+'"><input id="chatTextoInput" class="duckie-search-input" placeholder="Escribe tu mensaje..."><button class="perm-btn" style="width:100%;padding:12px" onclick="mandarMensajeChatReal()">ðŸ’¬ Mandar Mensaje</button><button class="perm-btn yellow" style="width:100%;padding:12px;margin-top:8px" onclick="window.location.href=\'Contactos.html\'">ðŸ‘¥ Ir a Contactos</button></div><button class="perm-btn gray" style="width:100%;padding:12px" onclick="window.location.href=\'index.html\'">ðŸ  Home</button></div>';
   }
   if(vista==='voicemail'){
-    box.innerHTML='<div style="padding:4px"><h3>🎙️ Voicemails</h3><div id="listaVoicemails"></div><div class="contact-card"><b>🎙️ Agregar Voicemail</b><input id="voicemailNombre" class="duckie-search-input" placeholder="Nombre"><input id="voicemailTexto" class="duckie-search-input" placeholder="Mensaje de voicemail..."><button class="perm-btn" style="width:100%;padding:12px" onclick="agregarVoicemail()">🎙️ Guardar Voicemail</button></div><button class="perm-btn gray" style="width:100%;padding:12px" onclick="window.location.href=\'index.html\'">🏠 Home</button></div>';
+    box.innerHTML='<div style="padding:4px"><h3>ðŸŽ™ï¸ Voicemails</h3><div id="listaVoicemails"></div><div class="contact-card"><b>ðŸŽ™ï¸ Agregar Voicemail</b><input id="voicemailNombre" class="duckie-search-input" placeholder="Nombre"><input id="voicemailTexto" class="duckie-search-input" placeholder="Mensaje de voicemail..."><button class="perm-btn" style="width:100%;padding:12px" onclick="agregarVoicemail()">ðŸŽ™ï¸ Guardar Voicemail</button></div><button class="perm-btn gray" style="width:100%;padding:12px" onclick="window.location.href=\'index.html\'">ðŸ  Home</button></div>';
     pintarVoicemails();
   }
 }
