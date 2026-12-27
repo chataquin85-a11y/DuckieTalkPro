@@ -5,624 +5,157 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Contactos - DuckieTalkPro</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
-html,body{width:100%;height:100%;background:#061a10;color:#e8f5eb;overflow:hidden;max-width:100vw}
-#app-container{display:flex;flex-direction:column;width:100%;max-width:560px;margin:0 auto;height:100dvh;background:#0a2015}
-.app-header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#0e2e1f;min-height:65px;border-bottom:1px solid #2a6040;flex-shrink:0}
-.menu-btn{font-size:24px;cursor:pointer;color:#a3c9a8;background:none;border:none;padding:4px}
-.brand-logo{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#1c1c22;border:2px solid #2ecc71;flex-shrink:0}
-img.duckie-img-broken{display:none!important}
-.chat-box{flex:1;padding:12px;overflow-y:auto;background:#0a2015;display:flex;flex-direction:column;gap:10px;min-height:0}
-.contact-card{background:#1c4a33;border:1px solid #2a6040;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;margin:8px 0}
-.example-card{background:#256b4a;border:2px dashed #7fd6a4;border-radius:12px;padding:12px;display:flex;align-items:center;gap:12px;margin:8px 0;opacity:.92}
-.example-badge{background:#ffd700;color:#000;font-size:10px;font-weight:900;padding:3px 8px;border-radius:999px;letter-spacing:1px}
-.example-avatar{width:52px;height:52px;border-radius:50%;background:#ffd700;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;flex-shrink:0}
-.perm-btn{background:#2a7a4b;color:#fff;border:none;padding:8px 12px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer}
-.perm-btn.red{background:#c0392b}.perm-btn.yellow{background:#ffd700;color:#000}.perm-btn.gray{background:#333}
-.duckie-search-input{width:100%;padding:12px;border-radius:12px;border:1px solid #2a6040;background:#0a2015;color:#e8f5eb;margin:6px 0;outline:none;font-size:16px}
-.filter-btn{background:#143524;border:1px solid #2a6040;color:#a3c9a8;padding:7px 14px;border-radius:20px;font-size:12px;cursor:pointer;white-space:nowrap}
-.filter-btn.active{background:#2a7a4b;color:#fff}
-.duckie-green-call{width:100%;padding:16px;border-radius:999px;background:#25D366;color:#000;font-weight:900;font-size:18px;border:none;margin-top:10px;cursor:pointer}
-.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
-.keypad button{background:#1c4a33;border:1px solid #2a6040;color:#fff;padding:14px 6px;border-radius:50%;font-size:22px;font-weight:800;cursor:pointer;line-height:1}
-.keypad button small{display:block;font-size:9px;letter-spacing:2px;color:#a3c9a8}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0b141a;color:#fff;padding-bottom:68px}
+header{display:flex;align-items:center;gap:12px;padding:16px;background:#111b21;position:sticky;top:0;z-index:5}
+header img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#f5c518}
+header h1{font-size:22px}
+header p{color:#25D366;font-size:13px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:#111b21;position:sticky;top:76px;z-index:5}
+.tabs button{background:none;border:0;color:#8696a0;padding:14px;font-size:15px;cursor:pointer;border-bottom:3px solid transparent}
+.tabs button.active{color:#25D366;border-bottom-color:#25D366;font-weight:bold}
+.search{padding:12px 16px}
+.search input{width:100%;background:#202c33;border:0;border-radius:25px;padding:13px 18px;color:#fff;outline:none;font-size:15px}
+.contact{display:flex;align-items:center;gap:14px;padding:12px 16px}
+.contact img{width:54px;height:54px;border-radius:50%;object-fit:cover;background:#202c33}
+.contact .info{flex:1;min-width:0}
+.contact b{display:block}
+.contact small{color:#8696a0;display:block;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.act{background:#202c33;border:0;color:#25D366;width:44px;height:44px;border-radius:50%;font-size:19px;cursor:pointer;flex-shrink:0}
+.act:active{background:#25D366;color:#000}
+#empty{text-align:center;color:#8696a0;padding:40px 20px;display:none}
+.fab{position:fixed;right:18px;bottom:86px;width:58px;height:58px;border-radius:50%;border:0;background:#25D366;font-size:28px;cursor:pointer;z-index:6}
+.panel{display:none}
+.panel.open{display:block}
+#dialNumber{text-align:center;font-size:34px;min-height:52px;padding:26px 16px 8px;letter-spacing:2px;word-break:break-all}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:18px 34px;max-width:380px;margin:auto}
+.keypad button{background:#202c33;color:#fff;border:0;border-radius:50%;width:74px;height:74px;font-size:28px;cursor:pointer;margin:auto}
 .keypad button:active{background:#25D366;color:#000}
-.bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);align-items:center;background:#0e2e1f;border-top:1px solid #1a3d2a;min-height:74px;padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px));flex-shrink:0}
-.nav-item{background:none;border:none;color:#8da89a;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;padding:8px 2px;min-width:0}
-.nav-item.active{color:#ffd700!important;font-weight:800}
-.top-tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 0;scrollbar-width:none}
-.top-tabs button{background:#143524;border:1px solid #2a6040;color:#a3c9a8;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}
-.top-tabs button.activo{background:#FFD700;color:#000;border-color:#FFD700}
-#toastReal{position:fixed;bottom:92px;left:12px;right:12px;max-width:536px;margin:0 auto;background:#25D366;color:#000;padding:12px 14px;border-radius:12px;font-weight:800;font-size:13px;text-align:center;z-index:2000;display:none}
-#ventanaFlotante{position:fixed;right:10px;bottom:90px;width:220px;max-width:calc(100vw - 20px);background:#0e2e1f;border:2px solid #25D366;border-radius:14px;padding:10px;z-index:500;display:none;cursor:grab;box-shadow:0 8px 24px rgba(0,0,0,.5)}
-#llamadaRealPantalla{position:fixed;inset:0;max-width:560px;margin:0 auto;background:#000;z-index:400;display:none;flex-direction:column}
-#llamadaRealPantalla.mostrar{display:flex}
-#remoteVideo{flex:1;width:100%;background:#000;object-fit:cover}
-#localVideo{position:absolute;right:12px;top:12px;width:110px;height:150px;border:2px solid #25D366;border-radius:12px;object-fit:cover;background:#222}
+.keypad small{display:block;font-size:10px;color:#8696a0;letter-spacing:2px}
+.callBtn{display:block;margin:8px auto 24px;width:74px;height:74px;border-radius:50%;border:0;background:#25D366;font-size:32px;cursor:pointer}
+nav{position:fixed;left:0;right:0;bottom:0;height:68px;background:#111b21;display:grid;grid-template-columns:repeat(5,1fr);z-index:10;border-top:1px solid #202c33}
+nav a{color:#8696a0;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;gap:3px}
+nav a span{font-size:22px}
+nav a.active{color:#25D366}
 </style>
 </head>
 <body>
-<div id="toastReal"></div>
 
-<div id="ventanaFlotante" onmousedown="empezarArrastrarFlotante(event)" ontouchstart="empezarArrastrarFlotante(event)">
-  <div style="display:flex;justify-content:space-between;align-items:center">
-    <b id="flotanteTitulo">📞 Llamada</b>
-    <button onclick="event.stopPropagation();cerrarFlotante()" style="background:#333;color:#fff;border:none;width:26px;height:26px;border-radius:50%;cursor:pointer">✕</button>
-  </div>
-  <div id="flotanteTexto" style="font-size:12px;color:#a3c9a8;margin:6px 0">Arrastra esta ventana</div>
-  <div style="display:flex;gap:6px">
-    <button class="perm-btn" onclick="event.stopPropagation();abrirFlotanteCompleto()" style="flex:1">Abrir</button>
-    <button class="perm-btn red" onclick="event.stopPropagation();cerrarFlotante()" style="flex:1">Cerrar</button>
-  </div>
+<header>
+<img src="IMG_4685.png" onerror="this.style.display='none'">
+<div><h1>Contactos</h1><p>Duckie Guai Faiv 🦆</p></div>
+</header>
+
+<div class="tabs">
+<button id="tabContactos" class="active" onclick="showTab('contactos')">Contactos</button>
+<button id="tabLlamadas" onclick="showTab('llamadas')">Llamadas</button>
+<button id="tabKeypad" onclick="showTab('keypad')">Keypad</button>
 </div>
 
-<div id="app-container">
-  <header class="app-header">
-    <button onclick="irA('index.html')" aria-label="Home" style="display:flex;align-items:center;gap:12px;background:none;border:none;cursor:pointer;padding:0;text-align:left">
-      <img src="./IMG_4685.png" class="brand-logo" alt="DuckieTalkPro">
-      <span style="font-size:16px;font-weight:700;color:#ffd700">DuckieTalkPro</span>
-    </button>
-    <div style="display:flex;gap:8px">
-      <button class="menu-btn" onclick="buscarContactos()" aria-label="Buscar">🔍</button>
-      <button class="menu-btn" onclick="irA('marketplace.html')">🛒</button>
-    </div>
-  </header>
-
-  <div style="padding:10px 12px 0;background:#0a2015;flex-shrink:0">
-    <div class="top-tabs">
-      <button id="tab-contactos" class="activo" onclick="saltarVista('contactos')">👥 Contactos</button>
-      <button id="tab-llamadas" onclick="saltarVista('llamadas')">📞 Llamadas</button>
-      <button id="tab-keypad" onclick="saltarVista('keypad')">⌨️ Keypad</button>
-    </div>
-  </div>
-
-  <main class="chat-box" id="chatBox"></main>
-
-  <nav class="bottom-nav" data-owner="nav-bar">
-    <button class="nav-item active" id="nav-contactos" onclick="saltarVista('contactos')"><span style="font-size:18px">👥</span><span>Contactos</span></button>
-    <button class="nav-item" onclick="irA('mensajes.html')"><span style="font-size:18px">💬</span><span>Mensajes</span></button>
-    <button class="nav-item" onclick="irA('index.html')"><span style="font-size:18px">🏠</span><span>Home</span></button>
-    <button class="nav-item" onclick="irA('ai-chat.html')"><span style="font-size:18px">🦆</span><span>AI Chats</span></button>
-    <button class="nav-item" onclick="irA('status.html')"><span style="font-size:18px">📊</span><span>Status</span></button>
-  </nav>
+<div class="panel open" id="panel-contactos">
+<div class="search"><input id="search" placeholder="🔍 Buscar contacto"></div>
+<div id="contactList"></div>
+<div id="empty">No se encontraron contactos.</div>
 </div>
 
-<div id="llamadaRealPantalla">
-  <div style="padding:12px;display:flex;justify-content:space-between;background:#0e2e1f"><b id="llamadaRealTitulo">📞 Llamada</b><span id="llamadaRealTiempo">00:00</span></div>
-  <div style="position:relative;flex:1;background:#000">
-    <video id="remoteVideo" autoplay playsinline></video>
-    <video id="localVideo" autoplay playsinline muted></video>
-    <div id="llamadaRealEstado" style="position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.7);padding:8px 12px;border-radius:999px;font-size:12px">Conectando...</div>
-  </div>
-  <div style="background:#0e2e1f;padding:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-    <button class="perm-btn" onclick="toggleMuteLlamada()" id="btnMute">🔊 Sonido</button>
-    <button class="perm-btn" onclick="toggleCamaraLlamada()" id="btnCamara">📹 Cámara</button>
-    <button class="perm-btn" onclick="minimizarLlamadaFlotante()">🪟 Flotante</button>
-    <button class="perm-btn red" onclick="colgarLlamadaReal()">🔴 Colgar</button>
-  </div>
+<div class="panel" id="panel-llamadas">
+<div id="callList"></div>
+<div id="emptyCalls" style="text-align:center;color:#8696a0;padding:40px 20px">Todavía no hay llamadas.<br>Usa el Keypad o toca 📞 en un contacto.</div>
 </div>
+
+<div class="panel" id="panel-keypad">
+<div id="dialNumber"></div>
+<div class="keypad" id="keypad"></div>
+<button class="callBtn" onclick="callNumber()">📞</button>
+</div>
+
+<button class="fab" id="fab" onclick="addContact()">＋</button>
+
+<nav>
+<a href="contactos.html" class="active"><span>👥</span>Contactos</a>
+<a href="mensajes.html"><span>💬</span>Mensajes</a>
+<a href="index.html"><span>🏠</span>Home</a>
+<a href="ai-chat.html"><span>🤖</span>AI Chat</a>
+<a href="status.html"><span>⭕</span>Status</a>
+</nav>
 
 <script>
-(function(){
-'use strict';
-
-window.__DUCKIE_NAV_MOUNTED__ = true;
-var WS_URL = 'wss://duckietalkpro.onrender.com';
-
-function getSessionScope(){
-  var uid = (window.currentUser && window.currentUser.uid) || localStorage.getItem('duckieActiveUid');
-  if(uid) return 'user_' + uid;
-  var g = sessionStorage.getItem('duckie_guest_session');
-  if(!g){
-    g = 'guest_' + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now() + '_' + Math.random().toString(36).slice(2));
-    sessionStorage.setItem('duckie_guest_session', g);
-  }
-  return g;
+const $=id=>document.getElementById(id);
+const avatar=n=>'data:image/svg+xml,[STRIPPED]'+encodeURIComponent((n[0]||'?').toUpperCase())+'%3C/text%3E%3C/svg%3E';
+let contacts=JSON.parse(localStorage.getItem('duckie_contacts')||'null');
+if(!contacts){
+ contacts=[
+  {id:1,name:'Duckie Guai Faiv',phone:''},
+  {id:2,name:'Familia',phone:''},
+  {id:3,name:'Duckie Marketplace',phone:''}
+ ];saveContacts();
 }
-function scopedKey(n){ return 'duckietalk_' + getSessionScope() + '_' + n; }
-function safeParse(raw, fb){ try{ var v = JSON.parse(raw); return v == null ? fb : v; }catch(e){ return fb; } }
-function limpio(n){ return String(n || '').replace(/[^\d+*#]/g, ''); }
+let calls=JSON.parse(localStorage.getItem('duckie_calls')||'[]');
+function saveContacts(){localStorage.setItem('duckie_contacts',JSON.stringify(contacts))}
+function saveCalls(){localStorage.setItem('duckie_calls',JSON.stringify(calls))}
 
-var contactos = safeParse(localStorage.getItem(scopedKey('Contactos')), []);
-var llamadas  = safeParse(localStorage.getItem(scopedKey('LlamadasReales')), []);
-if(!Array.isArray(contactos)) contactos = [];
-if(!Array.isArray(llamadas)) llamadas = [];
-
-var filtroLlamadas = 'todas';
-var editando = -1;
-var llamadaActiva = false;
-var destino = null;
-var ws = null, reconTimer = null;
-var pc = null, stream = null;
-var candidatosPendientes = [];
-var timer = null, seg = 0, mute = false, cam = true;
-
-function guardar(){
-  try{
-    localStorage.setItem(scopedKey('Contactos'), JSON.stringify(contactos));
-    localStorage.setItem(scopedKey('LlamadasReales'), JSON.stringify(llamadas.slice(0, 200)));
-  }catch(e){}
+function showTab(t){
+ ['contactos','llamadas','keypad'].forEach(x=>{
+  $('panel-'+x).classList.toggle('open',x===t);
+  $('tab'+x[0].toUpperCase()+x.slice(1)).classList.toggle('active',x===t);
+ });
+ $('fab').style.display=t==='contactos'?'block':'none';
+ if(t==='llamadas')renderCalls();
 }
-function miId(){
-  return localStorage.getItem(scopedKey('MiId')) || localStorage.getItem('duckie_mi_id') || '92105';
+function render(){
+ const q=$('search').value.toLowerCase();
+ const list=$('contactList');list.innerHTML='';
+ const f=contacts.filter(c=>c.name.toLowerCase().includes(q)||c.phone.includes(q));
+ $('empty').style.display=f.length?'none':'block';
+ f.forEach(c=>{
+  const div=document.createElement('div');div.className='contact';
+  div.innerHTML=`<img src="${avatar(c.name)}"><div class="info"><b>${c.name.replace(/</g,'&lt;')}</b><small>${c.phone||'DuckieTalkPro'}</small></div>
+  <button class="act" title="Mensaje">💬</button><button class="act" title="Llamar">📞</button><button class="act" title="Borrar" style="color:#ff6b6b">🗑</button>`;
+  const b=div.querySelectorAll('button');
+  b[0].onclick=()=>location.href='mensajes.html';
+  b[1].onclick=()=>startCall(c.name,c.phone);
+  b[2].onclick=()=>{if(confirm('¿Borrar a '+c.name+'?')){contacts=contacts.filter(x=>x.id!==c.id);saveContacts();render()}};
+  list.appendChild(div);
+ });
 }
-function guardarMiId(val){
-  var clean = (val || '').trim() || '92105';
-  localStorage.setItem(scopedKey('MiId'), clean);
-  localStorage.setItem('duckie_mi_id', clean);
-  registrarWS();
+$('search').oninput=render;
+function addContact(){
+ const name=prompt('Nombre del contacto:');if(!name)return;
+ const phone=prompt('Número de teléfono (puedes dejarlo vacío):')||'';
+ contacts.push({id:Date.now(),name,phone});saveContacts();render();
 }
-function toast(m){
-  var t = document.getElementById('toastReal');
-  t.textContent = m;
-  t.style.display = 'block';
-  clearTimeout(t._h);
-  t._h = setTimeout(function(){ t.style.display = 'none'; }, 2500);
+function startCall(name,phone){
+ calls.unshift({name,phone:phone||'',time:Date.now()});saveCalls();
+ if(phone)location.href='tel:'+phone.replace(/[^0-9+]/g,'');
+ else alert('📞 Llamando a '+name+' por DuckieTalkPro 🦆');
 }
-function setEstado(t){ var e = document.getElementById('llamadaRealEstado'); if(e) e.textContent = t; }
-function setTitulo(t){ var e = document.getElementById('llamadaRealTitulo'); if(e) e.textContent = t; }
-function actualizarTituloContactos(){
-  var titulo = document.getElementById('tituloContactos');
-  if(titulo) titulo.textContent = '👥 Contactos (' + contactos.length + ')';
+function renderCalls(){
+ const list=$('callList');list.innerHTML='';
+ $('emptyCalls').style.display=calls.length?'none':'block';
+ calls.forEach(c=>{
+  const div=document.createElement('div');div.className='contact';
+  div.innerHTML=`<img src="${avatar(c.name)}"><div class="info"><b>${c.name.replace(/</g,'&lt;')}</b><small>↗ ${new Date(c.time).toLocaleString('es')}</small></div><button class="act">📞</button>`;
+  div.querySelector('button').onclick=()=>startCall(c.name,c.phone);
+  list.appendChild(div);
+ });
 }
-
-window.irA = function(url){
-  var p = url.split('#');
-  location.href = p[0] + '?v=' + Date.now() + (p[1] ? '#' + p[1] : '');
-};
-window.buscarContactos = function(){
-  saltarVista('contactos');
-  setTimeout(function(){
-    var s = document.getElementById('searchContactos');
-    if(s) s.focus();
-  }, 60);
-};
-
-// === VENTANA FLOTANTE ===
-window.mostrarFlotante = function(tit, txt){
-  document.getElementById('flotanteTitulo').textContent = tit;
-  document.getElementById('flotanteTexto').textContent = txt;
-  document.getElementById('ventanaFlotante').style.display = 'block';
-};
-window.cerrarFlotante = function(){ document.getElementById('ventanaFlotante').style.display = 'none'; };
-window.abrirFlotanteCompleto = function(){
-  cerrarFlotante();
-  if(llamadaActiva) document.getElementById('llamadaRealPantalla').classList.add('mostrar');
-  else saltarVista('llamadas');
-};
-
-var arrastrando = false, dx = 0, dy = 0;
-window.empezarArrastrarFlotante = function(e){
-  if(e.target.closest('button')) return;
-  var el = document.getElementById('ventanaFlotante');
-  var cx = e.touches ? e.touches[0].clientX : e.clientX;
-  var cy = e.touches ? e.touches[0].clientY : e.clientY;
-  dx = cx - el.offsetLeft;
-  dy = cy - el.offsetTop;
-  arrastrando = true;
-  function mover(ev){
-    if(!arrastrando) return;
-    var x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - dx;
-    var y = (ev.touches ? ev.touches[0].clientY : ev.clientY) - dy;
-    el.style.left = x + 'px';
-    el.style.top = y + 'px';
-    el.style.right = 'auto';
-    el.style.bottom = 'auto';
-  }
-  function soltar(){
-    arrastrando = false;
-    document.removeEventListener('mousemove', mover);
-    document.removeEventListener('mouseup', soltar);
-    document.removeEventListener('touchmove', mover);
-    document.removeEventListener('touchend', soltar);
-  }
-  document.addEventListener('mousemove', mover);
-  document.addEventListener('mouseup', soltar);
-  document.addEventListener('touchmove', mover, { passive: false });
-  document.addEventListener('touchend', soltar);
-};
-
-function btn(texto, clase, fn){
-  var b = document.createElement('button');
-  b.className = 'perm-btn ' + (clase || '');
-  b.textContent = texto;
-  b.onclick = fn;
-  return b;
+const keys=[['1',''],['2','ABC'],['3','DEF'],['4','GHI'],['5','JKL'],['6','MNO'],['7','PQRS'],['8','TUV'],['9','WXYZ'],['*',''],['0','+'],['#',''],['⌫','']];
+keys.forEach(([k,s])=>{
+ const b=document.createElement('button');
+ b.innerHTML=k+(s?`<small>${s}</small>`:'');
+ b.onclick=()=>{
+  if(k==='⌫')$('dialNumber').textContent=$('dialNumber').textContent.slice(0,-1);
+  else $('dialNumber').textContent+=k;
+ };
+ if(k==='⌫')b.style.gridColumn='3';
+ $('keypad').appendChild(b);
+});
+function callNumber(){
+ const n=$('dialNumber').textContent.trim();
+ if(!n)return alert('Marca un número primero');
+ startCall(n,n);
 }
-
-// === CONTACTOS ===
-function pintarContactos(){
-  var box = document.getElementById('listaContactosGuardados');
-  if(!box) return;
-  actualizarTituloContactos();
-  box.innerHTML = '';
-  if(!contactos.length){
-    var e = document.createElement('div');
-    e.className = 'contact-card';
-    e.textContent = 'Aún no hay contactos - agrega uno abajo 👇';
-    box.appendChild(e);
-
-    var ex = document.createElement('div');
-    ex.className = 'example-card';
-    ex.innerHTML = '<div class="example-avatar">EJ</div><div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>Nombre de ejemplo</b><span class="example-badge">EJEMPLO</span></div><small style="color:#d8f3e0">Así se verá un contacto real · Sin mensajes todavía</small></div>';
-    box.appendChild(ex);
-    return;
-  }
-  contactos.forEach(function(c, i){
-    var card = document.createElement('div');
-    card.className = 'contact-card';
-    var top = document.createElement('div');
-    top.style.display = 'flex';
-    top.style.justifyContent = 'space-between';
-    top.style.gap = '10px';
-    var b = document.createElement('b');
-    b.textContent = '👤 ' + c.nombre;
-    var sm = document.createElement('small');
-    sm.textContent = c.numero;
-    top.append(b, sm);
-
-    var actions = document.createElement('div');
-    actions.style.display = 'flex';
-    actions.style.gap = '8px';
-    actions.style.flexWrap = 'wrap';
-    actions.append(
-      btn('💬 Mensaje', '', function(){
-        localStorage.setItem(scopedKey('ChatPara'), c.nombre);
-        localStorage.setItem(scopedKey('ChatNumero'), c.numero);
-        irA('mensajes.html');
-      }),
-      btn('📞 Llamar', '', function(){ llamarAContacto(c.numero, c.nombre, false); }),
-      btn('📹 Video', 'yellow', function(){ llamarAContacto(c.numero, c.nombre, true); }),
-      btn('✏️ Editar', '', function(){
-        editando = i;
-        document.getElementById('nuevoNombreContacto').value = c.nombre;
-        document.getElementById('nuevoNumeroContacto').value = c.numero;
-        document.getElementById('btnAgregarContacto').textContent = '💾 Guardar cambios';
-        document.getElementById('nuevoNombreContacto').focus();
-      }),
-      btn('🪟 Flotante', '', function(){ mostrarFlotante('👤 ' + c.nombre, 'Contacto: ' + c.numero); }),
-      btn('🗑️ Borrar', 'red', function(){
-        var nom = c.nombre;
-        contactos.splice(i, 1);
-        guardar();
-        pintarContactos();
-        toast('🗑️ Borrado: ' + nom);
-      })
-    );
-    card.append(top, actions);
-    box.appendChild(card);
-  });
-  filtrarContactos();
-}
-
-window.duckieAgregarNuevoContacto = function(){
-  var n = document.getElementById('nuevoNombreContacto');
-  var num = document.getElementById('nuevoNumeroContacto');
-  var nombre = n.value.trim(), numero = num.value.trim();
-  if(!nombre || !numero){ toast('⚠️ Pon nombre y número'); return; }
-  var duplicado = contactos.some(function(c, i){ return i !== editando && limpio(c.numero) === limpio(numero); });
-  if(duplicado){ toast('⚠️ Ese número ya está guardado'); return; }
-  if(editando >= 0){ contactos[editando] = { nombre: nombre, numero: numero }; toast('✅ Contacto actualizado'); }
-  else{ contactos.push({ nombre: nombre, numero: numero }); toast('✅ Contacto agregado: ' + nombre); }
-  editando = -1;
-  guardar();
-  n.value = '';
-  num.value = '';
-  document.getElementById('btnAgregarContacto').textContent = '➕ Agregar';
-  pintarContactos();
-};
-
-window.filtrarContactos = function(){
-  var input = document.getElementById('searchContactos');
-  var q = (input ? input.value : '').toLowerCase();
-  document.querySelectorAll('#listaContactosGuardados .contact-card').forEach(function(c){
-    c.style.display = c.textContent.toLowerCase().includes(q) ? '' : 'none';
-  });
-};
-
-// === HISTORIAL DE LLAMADAS ===
-function registrarLlamada(nombre, numero, tipo){
-  llamadas.unshift({ nombre: nombre, numero: numero, tipo: tipo, fecha: new Date().toLocaleString() });
-  guardar();
-  pintarLlamadas();
-}
-function pintarLlamadas(){
-  var box = document.getElementById('listaLlamadasReales');
-  if(!box) return;
-  box.innerHTML = '';
-  var items = llamadas.map(function(l, idx){ return { item: l, idx: idx }; })
-    .filter(function(e){ return filtroLlamadas === 'todas' || e.item.tipo === filtroLlamadas; });
-  if(!items.length){
-    var e = document.createElement('div');
-    e.className = 'contact-card';
-    e.textContent = 'Sin llamadas en ' + filtroLlamadas;
-    box.appendChild(e);
-    return;
-  }
-  items.forEach(function(entry){
-    var l = entry.item, card = document.createElement('div');
-    card.className = 'contact-card';
-    var top = document.createElement('div');
-    top.style.display = 'flex';
-    top.style.justifyContent = 'space-between';
-    var b = document.createElement('b');
-    b.textContent = (l.tipo === 'Perdida' ? '❌ ' : l.tipo === 'Entrante' ? '📥 ' : '📤 ') + l.nombre;
-    var sm = document.createElement('small');
-    sm.textContent = l.numero;
-    top.append(b, sm);
-    var meta = document.createElement('small');
-    meta.textContent = l.tipo + ' • ' + l.fecha;
-    var actions = document.createElement('div');
-    actions.style.display = 'flex';
-    actions.style.gap = '8px';
-    actions.style.flexWrap = 'wrap';
-    actions.append(
-      btn('📞 Llamar', '', function(){ llamarAContacto(l.numero, l.nombre, false); }),
-      btn('📹 Video', 'yellow', function(){ llamarAContacto(l.numero, l.nombre, true); }),
-      btn('💬 Mensaje', '', function(){ localStorage.setItem(scopedKey('ChatPara'), l.nombre); irA('mensajes.html'); }),
-      btn('🗑️', 'red', function(){ llamadas.splice(entry.idx, 1); guardar(); pintarLlamadas(); toast('🗑️ Llamada borrada'); })
-    );
-    card.append(top, meta, actions);
-    box.appendChild(card);
-  });
-}
-window.filtrarLlamadas = function(t, el){
-  filtroLlamadas = t;
-  document.querySelectorAll('.filter-llamada').forEach(function(b){ b.classList.remove('active'); });
-  if(el) el.classList.add('active');
-  pintarLlamadas();
-};
-
-// === WEBSOCKET + WEBRTC (UNA SOLA RUTA) ===
-function registrarWS(){
-  if(ws && ws.readyState === WebSocket.OPEN){
-    ws.send(JSON.stringify({ type: 'register', userId: miId() }));
-  }
-}
-function conectarWS(){
-  if(ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) return;
-  ws = new WebSocket(WS_URL);
-  ws.onopen = function(){
-    registrarWS();
-    if(llamadaActiva) setEstado('🟢 Conectado - alcance mundial');
-  };
-  ws.onmessage = function(ev){
-    var d;
-    try{ d = JSON.parse(ev.data); }catch(e){ return; }
-    if(!d || !d.type) return;
-    if(d.type === 'offer') contestarLlamada(d.from, d.payload);
-    else if(d.type === 'answer' && pc){
-      pc.setRemoteDescription(new RTCSessionDescription(d.payload)).then(aplicarCandidatos).catch(function(){});
-    }
-    else if(d.type === 'candidate'){
-      if(pc && pc.remoteDescription) pc.addIceCandidate(new RTCIceCandidate(d.payload)).catch(function(){});
-      else candidatosPendientes.push(d.payload);
-    }
-    else if(d.type === 'end' || d.type === 'hangup'){
-      setEstado('📞 La otra persona colgó');
-      setTimeout(function(){ limpiarLlamada(false); }, 600);
-    }
-  };
-  ws.onclose = function(){
-    clearTimeout(reconTimer);
-    reconTimer = setTimeout(conectarWS, 2500);
-  };
-  ws.onerror = function(){ try{ ws.close(); }catch(e){} };
-}
-function enviarSignal(tipo, payload){
-  if(!destino) return;
-  var paquete = JSON.stringify({ type: tipo, target: String(destino), payload: payload });
-  if(ws && ws.readyState === WebSocket.OPEN) ws.send(paquete);
-  else {
-    conectarWS();
-    setTimeout(function(){ if(ws && ws.readyState === WebSocket.OPEN) ws.send(paquete); }, 700);
-  }
-}
-function aplicarCandidatos(){
-  candidatosPendientes.forEach(function(c){ if(pc) pc.addIceCandidate(new RTCIceCandidate(c)).catch(function(){}); });
-  candidatosPendientes = [];
-}
-function crearPC(conVideo){
-  pc = new RTCPeerConnection({
-    iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }]
-  });
-  pc.onicecandidate = function(e){ if(e.candidate) enviarSignal('candidate', e.candidate); };
-  pc.ontrack = function(e){
-    var rv = document.getElementById('remoteVideo');
-    if(rv && e.streams[0]) rv.srcObject = e.streams[0];
-    setEstado('✅ En llamada real - alcance mundial');
-  };
-  pc.onconnectionstatechange = function(){
-    if(!pc) return;
-    if(pc.connectionState === 'connected') setEstado('✅ Conectado en vivo');
-    else if(pc.connectionState === 'failed' || pc.connectionState === 'disconnected') setEstado('⚠️ Señal débil...');
-  };
-  return navigator.mediaDevices.getUserMedia({ audio: true, video: conVideo === true }).then(function(s){
-    stream = s;
-    var lv = document.getElementById('localVideo');
-    if(lv){ lv.srcObject = s; lv.style.display = conVideo ? 'block' : 'none'; }
-    s.getTracks().forEach(function(t){ pc.addTrack(t, s); });
-  });
-}
-function arrancarTimer(){
-  seg = 0;
-  clearInterval(timer);
-  var el = document.getElementById('llamadaRealTiempo');
-  if(el) el.textContent = '00:00';
-  timer = setInterval(function(){
-    seg++;
-    if(el) el.textContent = String(Math.floor(seg / 60)).padStart(2, '0') + ':' + String(seg % 60).padStart(2, '0');
-  }, 1000);
-}
-function abrirPantallaLlamada(tit, conVideo){
-  mute = false;
-  cam = conVideo === true;
-  llamadaActiva = true;
-  document.getElementById('btnMute').textContent = '🔊 Sonido';
-  document.getElementById('btnCamara').textContent = cam ? '📹 Cámara' : '📷 Cámara apagada';
-  document.getElementById('localVideo').style.display = cam ? 'block' : 'none';
-  setTitulo(tit);
-  document.getElementById('llamadaRealPantalla').classList.add('mostrar');
-  arrancarTimer();
-}
-
-function llamarAContacto(num, nombre, conVideo){
-  saltarVista('keypad');
-  setTimeout(function(){
-    var d = document.getElementById('dialInput');
-    if(d){ d.value = num; actualizarNombreDial(); }
-    llamarBotonVerde(conVideo, nombre || num);
-  }, 120);
-}
-
-window.llamarBotonVerde = function(conVideo, etiqueta){
-  var input = document.getElementById('dialInput');
-  var num = input ? input.value.trim() : '';
-  if(!num){ toast('⚠️ Marca un número primero'); return; }
-  if(String(num) === String(miId())){
-    abrirPantallaLlamada('⚠️ Mismo ID', false);
-    setEstado('⚠️ Ese es tu propio ID, marca el ID del otro teléfono');
-    return;
-  }
-  var encontrado = contactos.find(function(c){ return limpio(c.numero) === limpio(num); });
-  var nombre = etiqueta || (encontrado ? encontrado.nombre : num);
-  destino = num;
-  conectarWS();
-  registrarLlamada(nombre, num, 'Saliente');
-  abrirPantallaLlamada((conVideo ? '📹 ' : '📞 ') + 'Llamando a ' + nombre, conVideo);
-  setEstado('🌎 Buscando en todo el mundo...');
-  crearPC(conVideo).then(function(){
-    return pc.createOffer();
-  }).then(function(offer){
-    return pc.setLocalDescription(offer).then(function(){ return offer; });
-  }).then(function(offer){
-    enviarSignal('offer', offer);
-    setEstado('📞 Timbrando al otro dispositivo...');
-  }).catch(function(){
-    setEstado('⚠️ Permite micrófono y cámara para llamar');
-  });
-};
-
-function contestarLlamada(de, payload){
-  if(llamadaActiva || pc) return;
-  destino = de;
-  var encontrado = contactos.find(function(c){ return limpio(c.numero) === limpio(de); });
-  var nombre = encontrado ? encontrado.nombre : de;
-  var conVideo = !!(payload && payload.sdp && payload.sdp.indexOf('m=video') > -1);
-  registrarLlamada(nombre, de, 'Entrante');
-  abrirPantallaLlamada('📞 Llamada entrante de ' + nombre, conVideo);
-  setEstado('🌎 Conectando llamada entrante...');
-  crearPC(conVideo).then(function(){
-    return pc.setRemoteDescription(new RTCSessionDescription(payload));
-  }).then(function(){
-    aplicarCandidatos();
-    return pc.createAnswer();
-  }).then(function(answer){
-    return pc.setLocalDescription(answer).then(function(){ return answer; });
-  }).then(function(answer){
-    enviarSignal('answer', answer);
-    setEstado('✅ Contestada - en vivo');
-  }).catch(function(){
-    setEstado('⚠️ Permite micrófono y cámara para contestar');
-  });
-}
-
-function limpiarLlamada(avisarRemoto){
-  if(avisarRemoto && destino) enviarSignal('end', {});
-  llamadaActiva = false;
-  clearInterval(timer);
-  if(pc){ try{ pc.close(); }catch(e){} pc = null; }
-  if(stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream = null; }
-  var lv = document.getElementById('localVideo');
-  var rv = document.getElementById('remoteVideo');
-  if(lv) lv.srcObject = null;
-  if(rv) rv.srcObject = null;
-  destino = null;
-  candidatosPendientes = [];
-  document.getElementById('llamadaRealPantalla').classList.remove('mostrar');
-  document.getElementById('llamadaRealTiempo').textContent = '00:00';
-  cerrarFlotante();
-}
-
-window.colgarLlamadaReal = function(){
-  limpiarLlamada(true);
-  toast('📞 Llamada terminada');
-};
-window.toggleMuteLlamada = function(){
-  mute = !mute;
-  if(stream) stream.getAudioTracks().forEach(function(t){ t.enabled = !mute; });
-  document.getElementById('btnMute').textContent = mute ? '🔇 Silenciado' : '🔊 Sonido';
-};
-window.toggleCamaraLlamada = function(){
-  cam = !cam;
-  if(stream) stream.getVideoTracks().forEach(function(t){ t.enabled = cam; });
-  document.getElementById('localVideo').style.display = cam ? 'block' : 'none';
-  document.getElementById('btnCamara').textContent = cam ? '📹 Cámara' : '📷 Cámara apagada';
-};
-window.minimizarLlamadaFlotante = function(){
-  document.getElementById('llamadaRealPantalla').classList.remove('mostrar');
-  mostrarFlotante(document.getElementById('llamadaRealTitulo').textContent, 'Llamada en curso - pícale Abrir');
-};
-
-// === KEYPAD & VISTAS ===
-window.borrarDial = function(){
-  var i = document.getElementById('dialInput');
-  if(i){ i.value = i.value.slice(0, -1); actualizarNombreDial(); }
-};
-window.marcarTecla = function(v){
-  var i = document.getElementById('dialInput');
-  if(i && i.value.length < 20){
-    i.value += v;
-    actualizarNombreDial();
-    if(navigator.vibrate) navigator.vibrate(10);
-  }
-};
-window.actualizarNombreDial = function(){
-  var i = document.getElementById('dialInput'), n = document.getElementById('dialNombre');
-  if(!i || !n) return;
-  var encontrado = contactos.find(function(c){ return limpio(c.numero) === limpio(i.value); });
-  n.textContent = encontrado ? '👤 ' + encontrado.nombre : '';
-};
-
-window.saltarVista = function(vista){
-  document.querySelectorAll('.top-tabs button').forEach(function(b){ b.classList.remove('activo'); });
-  var tab = document.getElementById('tab-' + vista);
-  if(tab) tab.classList.add('activo');
-  document.querySelectorAll('.nav-item').forEach(function(b){ b.classList.remove('active'); });
-  var nav = document.getElementById('nav-contactos');
-  if(nav) nav.classList.add('active');
-  var box = document.getElementById('chatBox');
-  if(!box) return;
-
-  if(vista === 'contactos'){
-    editando = -1;
-    box.innerHTML = '<div style="padding:4px"><h3 id="tituloContactos">👥 Contactos (' + contactos.length + ')</h3><input id="searchContactos" class="duckie-search-input" placeholder="🔍 Buscar contacto por nombre o número..." oninput="filtrarContactos()"><div id="listaContactosGuardados"></div><div class="contact-card"><b>➕ Agregar Nuevo Contacto</b><input id="nuevoNombreContacto" class="duckie-search-input" placeholder="Nombre"><input id="nuevoNumeroContacto" class="duckie-search-input" placeholder="Número / ID" inputmode="tel"><button id="btnAgregarContacto" class="perm-btn" style="width:100%;padding:12px" onclick="duckieAgregarNuevoContacto()">➕ Agregar</button></div><button class="perm-btn gray" style="width:100%;padding:12px" onclick="irA(\'index.html\')">🏠 Home</button></div>';
-    pintarContactos();
-  }
-  if(vista === 'llamadas'){
-    box.innerHTML = '<div style="padding:4px"><h3>📞 Llamadas</h3><small>Tu ID: ' + miId() + '</small><div style="display:flex;gap:8px;overflow-x:auto;padding:6px 0"><button class="filter-btn filter-llamada active" onclick="filtrarLlamadas(\'todas\',this)">Todas</button><button class="filter-btn filter-llamada" onclick="filtrarLlamadas(\'Entrante\',this)">📥 Entrantes</button><button class="filter-btn filter-llamada" onclick="filtrarLlamadas(\'Perdida\',this)">❌ Perdidas</button><button class="filter-btn filter-llamada" onclick="filtrarLlamadas(\'Saliente\',this)">📤 Salientes</button></div><div id="listaLlamadasReales"></div><button class="perm-btn yellow" style="width:100%;padding:12px" onclick="saltarVista(\'keypad\')">⌨️ Ir a Keypad</button><button class="perm-btn gray" style="width:100%;padding:12px" onclick="irA(\'index.html\')">🏠 Home</button></div>';
-    pintarLlamadas();
-  }
-  if(vista === 'keypad'){
-    box.innerHTML = '<div style="padding:4px"><h3>⌨️ Keypad</h3><div class="contact-card"><b>📞 Llamada Real App a App</b><small>Tu ID: ' + miId() + '</small><input id="miIdLlamada" class="duckie-search-input"><button class="perm-btn" style="width:100%;padding:12px" id="btnGuardarId">Guardar mi ID</button></div><div class="contact-card"><input id="dialInput" class="duckie-search-input" placeholder="Marca número..." inputmode="tel" oninput="actualizarNombreDial()" style="text-align:center;font-size:22px;font-weight:800"><div id="dialNombre" style="text-align:center;color:#25D366;min-height:20px;font-weight:700"></div><div class="keypad"><button onclick="marcarTecla(\'1\')">1<small>•</small></button><button onclick="marcarTecla(\'2\')">2<small>ABC</small></button><button onclick="marcarTecla(\'3\')">3<small>DEF</small></button><button onclick="marcarTecla(\'4\')">4<small>GHI</small></button><button onclick="marcarTecla(\'5\')">5<small>JKL</small></button><button onclick="marcarTecla(\'6\')">6<small>MNO</small></button><button onclick="marcarTecla(\'7\')">7<small>PQRS</small></button><button onclick="marcarTecla(\'8\')">8<small>TUV</small></button><button onclick="marcarTecla(\'9\')">9<small>WXYZ</small></button><button onclick="marcarTecla(\'*\')">*</button><button onclick="marcarTecla(\'0\')" oncontextmenu="event.preventDefault();marcarTecla(\'+\')">0<small>+</small></button><button onclick="marcarTecla(\'#\')">#</button></div><div style="display:flex;gap:8px;margin-top:10px"><button class="perm-btn yellow" style="flex:1;padding:14px;font-size:16px" onclick="borrarDial()">C ⌫</button><button class="duckie-green-call" style="flex:2;margin-top:0" onclick="llamarBotonVerde(false)">📞 Voz</button><button class="perm-btn yellow" style="flex:1;padding:14px;font-size:16px" onclick="llamarBotonVerde(true)">📹 Video</button></div></div><button class="perm-btn gray" style="width:100%;padding:12px" onclick="irA(\'index.html\')">🏠 Home</button></div>';
-    var idInp = document.getElementById('miIdLlamada');
-    if(idInp) idInp.value = miId();
-    document.getElementById('btnGuardarId').onclick = function(){
-      guardarMiId(idInp.value);
-      toast('✅ ID guardado');
-    };
-  }
-};
-
-var logo = document.querySelector('.brand-logo');
-if(logo){
-  logo.addEventListener('error', function(){ logo.classList.add('duckie-img-broken'); }, { once: true });
-  if(logo.complete && logo.naturalWidth === 0) logo.classList.add('duckie-img-broken');
-}
-
-conectarWS();
-saltarVista('contactos');
-})();
+render();
 </script>
 </body>
 </html>
