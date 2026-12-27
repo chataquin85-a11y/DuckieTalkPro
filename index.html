@@ -2,776 +2,120 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>DuckieTalkPro</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#146653,#0a3d2e);color:#fff;padding-bottom:90px}
-body.claro{background:#f5f5f5;color:#111}
-a{color:inherit;text-decoration:none}
-button{cursor:pointer;border:none;font-family:inherit}
-.top{position:sticky;top:0;z-index:50;background:#0d4a37;display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #1e7a5c}
-body.claro .top{background:#fff;border-color:#ddd}
-.logo{font-weight:900;font-size:19px}
-.logo span{color:#f5c518}
-.iconBtn{width:38px;height:38px;border-radius:50%;background:#16634b;color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;position:relative}
-body.claro .iconBtn{background:#eee;color:#111}
-.search{flex:1;background:#16634b;border-radius:20px;padding:9px 12px;display:flex;gap:8px;align-items:center}
-body.claro .search{background:#eee}
-.search input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:14px}
-body.claro .search input{color:#111}
-.badge{background:#e11d48;color:#fff;font-size:11px;padding:2px 6px;border-radius:10px;margin-left:4px}
-.hero{padding:16px}
-.hero h1{font-size:24px;line-height:1.2}
-.hero p{color:#c8e6dc;margin-top:6px;font-size:14px}
-body.claro .hero p{color:#555}
-.card{background:#10503c;border:1px solid #1e7a5c;border-radius:16px;padding:14px;margin:12px}
-body.claro .card{background:#fff;border-color:#ddd}
-.grid4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.mini{background:#16634b;border-radius:14px;padding:12px;cursor:pointer}
-body.claro .mini{background:#f0f0f0}
-.mini b{font-size:15px}
-.mini small{color:#c8e6dc;display:block;margin-top:3px}
-body.claro .mini small{color:#666}
-.row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #1e7a5c;cursor:pointer}
-body.claro .row{border-color:#eee}
-.avatar{width:46px;height:46px;border-radius:50%;background:#f5c518;color:#000;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover}
-.rowInfo{flex:1;min-width:0}
-.rowInfo b{font-size:15px}
-.rowInfo p{font-size:13px;color:#b4d8cd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pill{font-size:11px;background:#f5c518;color:#000;padding:3px 8px;border-radius:20px;font-weight:800}
-.tabs{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
-.tab{padding:9px 14px;border-radius:20px;background:#16634b;color:#fff;font-weight:700}
-body.claro .tab{background:#e8e8e8;color:#111}
-.tab.on{background:#f5c518;color:#000}
-.input{width:100%;background:#16634b;border:1px solid #1e7a5c;color:#fff;border-radius:12px;padding:12px;margin-top:8px;outline:none}
-body.claro .input{background:#fff;color:#111;border-color:#ccc}
-.btn{width:100%;background:#f5c518;color:#000;font-weight:900;padding:13px;border-radius:12px;margin-top:10px;font-size:15px}
-.btn2{background:#22c55e;color:#fff}
-.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
-.key{padding:16px 0;background:#16634b;color:#fff;border-radius:14px;font-size:20px;font-weight:800}
-body.claro .key{background:#e8e8e8;color:#111}
-.view{display:none}
-.view.on{display:block}
-.bottom{position:fixed;left:0;right:0;bottom:0;background:#0d4a37;border-top:1px solid #1e7a5c;display:flex;justify-content:space-around;padding:8px 4px calc(10px + env(safe-area-inset-bottom));z-index:60}
-body.claro .bottom{background:#fff;border-color:#ddd}
-.bItem{background:transparent;color:#a8d5c7;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;min-width:62px;padding:6px 2px;border-radius:12px}
-.bItem.on{color:#f5c518}
-.bItem.home{margin-top:-26px;background:#f5c518;color:#000;width:58px;height:58px;border-radius:50%;font-size:22px;justify-content:center;box-shadow:0 8px 20px rgba(245,197,24,.45);border:3px solid #0a3d2e}
-.callScreen{position:fixed;inset:0;background:#000;z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center}
-.callScreen.show{display:flex}
-.callScreen video{width:100%;max-width:380px;border-radius:18px;background:#111;aspect-ratio:3/4;object-fit:cover}
-.callBtns{display:flex;gap:12px;margin-top:10px;flex-wrap:wrap;justify-content:center}
-.cBtn{width:58px;height:58px;border-radius:50%;font-size:22px;color:#fff}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#fff;color:#000;padding:10px 16px;border-radius:20px;font-weight:700;z-index:200;display:none;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:90%;text-align:center}
-.statusRing{width:64px;height:64px;border-radius:50%;padding:3px;background:conic-gradient(#f59e0b,#ec4899,#8b5cf6,#22c55e,#f59e0b);flex-shrink:0;cursor:pointer}
-.statusRing div{width:100%;height:100%;border-radius:50%;background:#111;display:flex;align-items:center;justify-content:center;overflow:hidden;font-weight:900}
-.statusRing img{width:100%;height:100%;object-fit:cover}
-.sidebar{position:fixed;top:0;left:-300px;width:280px;height:100vh;background:#0d4a37;z-index:9999;transition:left .3s ease;padding:20px;box-shadow:4px 0 20px rgba(0,0,0,.7);overflow:auto}
-body.claro .sidebar{background:#fff}
-.sidebar.open{left:0}
-.sidebar a{color:#e8f5eb;display:flex;align-items:center;gap:12px;padding:12px 0;font-size:15px}
-body.claro .sidebar a{color:#111}
-.sidebar a:hover{color:#f5c518}
-.sidebarOverlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9998;display:none}
-.sidebarOverlay.open{display:block}
-.chip{font-size:11px;background:#16634b;padding:5px 10px;border-radius:20px}
-body.claro .chip{background:#eee}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0b141a;color:#fff;padding-bottom:78px}
+header{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#111b21;position:sticky;top:0;z-index:20}
+header img{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#f5c518}
+header h1{font-size:21px;flex:1}
+header p{color:#25D366;font-size:12px}
+.iconBtn{background:#202c33;color:#fff;border:0;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer;position:relative}
+.cartCount{position:absolute;top:-4px;right:-4px;background:#25D366;color:#000;font-size:11px;font-weight:bold;min-width:20px;height:20px;border-radius:50%;display:grid;place-items:center}
+.search{padding:12px 16px;display:none}
+.search.open{display:block}
+.search input{width:100%;background:#202c33;border:0;border-radius:25px;padding:13px 18px;color:#fff;outline:none;font-size:15px}
+.hero{margin:6px 16px 16px;background:linear-gradient(135deg,#075e54,#128c7e);border-radius:20px;padding:22px;text-align:center}
+.hero img{width:92px;height:92px;border-radius:50%;object-fit:cover;background:#f5c518}
+.hero h2{margin:10px 0 5px;font-size:26px}
+.hero p{color:#d9fdd3}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 16px}
+.card{background:#202c33;border:0;color:#fff;border-radius:18px;padding:20px 6px;cursor:pointer;font-size:14px}
+.card span{display:block;font-size:32px;margin-bottom:8px}
+.card:active{background:#25D366;color:#000}
+.section{padding:22px 16px 10px;font-size:18px}
+.store{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 16px}
+.product{background:#111b21;border-radius:16px;overflow:hidden}
+.product .pic{height:120px;display:grid;place-items:center;font-size:56px;background:#202c33}
+.product .info{padding:12px}
+.product small{color:#8696a0;display:block;margin:4px 0}
+.product button{width:100%;background:#25D366;border:0;border-radius:20px;padding:10px;font-weight:bold;cursor:pointer;margin-top:6px}
+.ask{margin:20px 16px 0;background:#202c33;border-radius:25px;padding:6px;display:flex;gap:8px;align-items:center}
+.ask input{flex:1;background:none;border:0;color:#fff;padding:10px 14px;outline:none;font-size:15px}
+.ask button{background:#25D366;border:0;border-radius:50%;width:44px;height:44px;font-size:19px;cursor:pointer;flex-shrink:0}
+#askReply{margin:12px 16px 0;color:#d9fdd3;display:none;background:#111b21;padding:14px;border-radius:14px;line-height:1.5}
+nav{position:fixed;left:0;right:0;bottom:0;height:68px;background:#111b21;display:grid;grid-template-columns:repeat(5,1fr);z-index:30;border-top:1px solid #202c33}
+nav a{color:#8696a0;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;gap:3px}
+nav a span{font-size:22px}
+nav a.active{color:#25D366}
 </style>
 </head>
 <body>
 
-<div class="top">
-  <button class="iconBtn" onclick="toggleSidebar()">☰</button>
-  <div class="logo">🦆 Duckie<span>TalkPro</span></div>
-  <div class="search">🔍 <input id="buscadorTop" placeholder="Buscar contactos, chats..." oninput="buscarGlobal(this.value)"></div>
-  <button class="iconBtn" onclick="irMarketplace()">🛒<span class="badge" id="carritoCount">0</span></button>
+<header>
+<img src="IMG_4685.png" onerror="this.style.display='none'">
+<div style="flex:1"><h1>DuckieTalkPro</h1><p>Duckie Guai Faiv 🦆 Todo en uno</p></div>
+<button class="iconBtn" onclick="toggleSearch()">🔍</button>
+<button class="iconBtn" onclick="openCart()">🛒<span class="cartCount" id="cartCount">0</span></button>
+</header>
+
+<div class="search" id="searchBox"><input id="searchInput" placeholder="🔍 Buscar en Duckie..." oninput="buscar()"></div>
+
+<div class="hero">
+<img src="IMG_4685.png" onerror="this.style.display='none'">
+<h2>🦆 DuckieTheMU's</h2>
+<p>Contactos · Mensajes · Home · AI Chat · Status<br>Todo conectado a la Web</p>
 </div>
 
-<div class="sidebarOverlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
-<div class="sidebar" id="appSidebar">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px">
-    <h3 style="margin:0;color:#f5c518;font-size:18px">🦆 Duckie Pro</h3>
-    <button class="iconBtn" onclick="closeSidebar()">✕</button>
-  </div>
-  <a href="#" onclick="menuClick('New chat',event)">🧠 New chat</a>
-  <a href="#" onclick="menuClick('AI Chat',event)">🧠 AI Chat</a>
-  <a href="#" onclick="menuClick('Chats',event)">💭 Chats</a>
-  <a href="#" onclick="menuClick('Llamada',event)">📞 Llamada VIVO</a>
-  <a href="#" onclick="menuClick('Media',event)">🎬 Media</a>
-  <a href="#" onclick="menuClick('MarketPlace',event)">🛍️ MarketPlace</a>
-  <a href="#" onclick="menuClick('Schedules',event)">📅 Schedules</a>
-  <a href="#" onclick="menuClick('Library',event)">📚 Library</a>
-  <a href="#" onclick="menuClick('Projects',event)">📁 Projects</a>
-  <a href="#" onclick="menuClick('Create an Image',event)">🎨 Create an Image</a>
-  <a href="#" onclick="menuClick('Search web',event)">🌐 Search web</a>
-  <a href="#" onclick="menuClick('Create a Video',event)">🎬 Create a Video</a>
-  <a href="#" onclick="menuClick('Learning',event)">🎓 Learning</a>
-  <hr style="border-color:#1e7a5c;margin:12px 0">
-  <a href="#" onclick="cambiarTema(event)">🌗 Modo claro / obscuro</a>
-  <a href="#" onclick="abrirNotificaciones(event)">🔔 Notificaciones</a>
-  <a href="#" onclick="cambiarColorChat(event)">🎨 Cambiar Color chat ›</a>
-  <a href="#" onclick="miCuenta(event)">👑 Your Account ›</a>
+<div class="grid" id="menuGrid">
+<button class="card" data-name="contactos" onclick="location.href='contactos.html'"><span>👥</span>Contactos</button>
+<button class="card" data-name="mensajes chat" onclick="location.href='mensajes.html'"><span>💬</span>Mensajes</button>
+<button class="card" data-name="ai chat duckie" onclick="location.href='ai-chat.html'"><span>🤖</span>AI Chat</button>
+<button class="card" data-name="status estado" onclick="location.href='status.html'"><span>⭕</span>Status</button>
+<button class="card" data-name="marketplace tienda carrito" onclick="document.getElementById('tienda').scrollIntoView({behavior:'smooth'})"><span>🛒</span>Marketplace</button>
+<button class="card" data-name="llamar llamadas" onclick="location.href='contactos.html'"><span>📞</span>Llamadas</button>
 </div>
 
-<div id="view-home" class="view on">
-  <div class="hero">
-    <div><span class="chip">🦆 Guardado real</span></div>
-    <h1 style="margin-top:10px">Hola, bienvenido de nuevo 👋<br>¿Con quién hablamos hoy?</h1>
-    <p id="resumenHome">Todo lo que escribas queda guardado en este dispositivo.</p>
-  </div>
-  <div class="card">
-    <b>🦆 Accesos rápidos</b>
-    <div class="grid4">
-      <div class="mini" onclick="irArchivo('contactos.html')"><b>👥 Contactos</b><small id="contactosCount">6 personas</small></div>
-      <div class="mini" onclick="irArchivo('mensajes.html')"><b>💬 Mensajes</b><small><span id="noLeidosMini">0</span> sin leer</small></div>
-      <div class="mini" onclick="irArchivo('ai-chat.html')"><b>🦆 AI Chats</b><small>Duckie AI listo</small></div>
-      <div class="mini" onclick="irA('status')"><b>📊 Status</b><small><span id="statusCount">0</span> estados</small></div>
-    </div>
-    <div class="tabs">
-      <button class="tab on" onclick="irArchivo('mensajes.html')">💬 Chats</button>
-      <button class="tab" onclick="irArchivo('contactos.html')">👥 Contactos</button>
-      <button class="tab" onclick="irMarketplace()">🛍️ Marketplace</button>
-      <button class="tab" onclick="irA('status')">📊 Status</button>
-    </div>
-    <div style="display:flex;gap:8px">
-      <input class="input" id="inputRapido" placeholder="Escribe a Duckie AI..." style="margin:0" onkeydown="if(event.key==='Enter')preguntarAI()">
-      <button class="btn" style="width:auto;margin:0;padding:0 16px" onclick="preguntarAI()">➤</button>
-    </div>
-    <p id="respuestaAI" style="font-size:13px;color:#c8e6dc;margin-top:8px"></p>
-  </div>
-  <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center"><b>Conversaciones recientes</b><span class="chip">En vivo</span></div>
-    <div id="listaHome"></div>
-  </div>
+<div class="ask">
+<input id="askInput" placeholder="Ask Duckie Guai Faiv 🦆" onkeydown="if(event.key==='Enter')askDuckie()">
+<button onclick="askDuckie()">➤</button>
 </div>
+<div id="askReply"></div>
 
-<div id="view-contactos" class="view">
-  <div class="card">
-    <b>👥 Contactos</b>
-    <div class="tabs">
-      <button class="tab on" id="tabContactos" onclick="mostrarPestanaContacto('contactos')">👥 Contactos</button>
-      <button class="tab" id="tabLlamadas" onclick="mostrarPestanaContacto('llamadas')">📞 Llamadas</button>
-      <button class="tab" id="tabKeypad" onclick="mostrarPestanaContacto('keypad')">⌨️ Keypad</button>
-    </div>
-    <div id="panel-contactos"><div id="listaContactos"></div></div>
-    <div id="panel-llamadas" style="display:none">
-      <p style="font-size:13px;color:#c8e6dc">Historial real de llamadas. Se guarda en este teléfono.</p>
-      <div id="listaLlamadas"></div>
-      <p id="sinLlamadas" style="font-size:13px;color:#9fc9bc;margin-top:8px">Aún no hay llamadas. Marca en Keypad para hacer la primera.</p>
-    </div>
-    <div id="panel-keypad" style="display:none">
-      <input class="input" id="numeroKeypad" placeholder="Escribe número o ID: 92105" inputmode="numeric">
-      <div class="keypad">
-        <button class="key" onclick="tecla('1')">1</button><button class="key" onclick="tecla('2')">2</button><button class="key" onclick="tecla('3')">3</button>
-        <button class="key" onclick="tecla('4')">4</button><button class="key" onclick="tecla('5')">5</button><button class="key" onclick="tecla('6')">6</button>
-        <button class="key" onclick="tecla('7')">7</button><button class="key" onclick="tecla('8')">8</button><button class="key" onclick="tecla('9')">9</button>
-        <button class="key" onclick="tecla('*')">*</button><button class="key" onclick="tecla('0')">0</button><button class="key" onclick="tecla('#')">#</button>
-      </div>
-      <button class="btn btn2" onclick="llamarDesdeKeypad()">📞 LLAMAR</button>
-      <button class="btn" style="background:#16634b;color:#fff" onclick="borrarTecla()">⌫ Borrar</button>
-    </div>
-  </div>
-</div>
+<h3 class="section" id="tienda">🛒 Duckie Marketplace</h3>
+<div class="store" id="store"></div>
 
-<div id="view-mensajes" class="view">
-  <div class="card">
-    <b>💬 Chats</b>
-    <div class="tabs">
-      <button class="tab on" id="tabChatsMsg" onclick="mostrarMensajes('chats')">💬 Chats</button>
-      <button class="tab" id="tabVoicemailsMsg" onclick="mostrarMensajes('voicemails')">🎙️ Voicemails</button>
-    </div>
-    <div id="panel-chats"><div id="listaChats"></div></div>
-    <div id="panel-voicemails" style="display:none">
-      <p style="font-size:13px;color:#c8e6dc">Tus mensajes de voz guardados en este teléfono.</p>
-      <button class="btn" id="btnGrabarVM" onclick="grabarVoicemail()">🎙️ Grabar Voicemail</button>
-      <div id="listaVoicemails" style="margin-top:10px"></div>
-    </div>
-    <hr style="border-color:#1e7a5c;margin:14px 0">
-    <b>✍️ Nuevo Mensaje</b>
-    <select id="paraMensaje" class="input"></select>
-    <input class="input" id="textoMensaje" placeholder="Escribe tu mensaje real..." onkeydown="if(event.key==='Enter')enviarMensaje()">
-    <button class="btn" onclick="enviarMensaje()">➤ Enviar Mensaje Real</button>
-    <div id="chatAbierto" style="margin-top:12px"></div>
-  </div>
-</div>
-
-<div id="view-ai" class="view">
-  <div class="card">
-    <b>🦆 AI Chats - Duckie AI</b>
-    <p style="font-size:13px;color:#c8e6dc">En tiempo real con tu servidor Render. Todo queda guardado.</p>
-    <div id="chatAI" style="margin-top:10px"></div>
-    <input class="input" id="inputAI" placeholder="Pregunta algo a Duckie..." onkeydown="if(event.key==='Enter')preguntarAI2()">
-    <button class="btn" onclick="preguntarAI2()">🦆 Preguntar a Duckie</button>
-    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
-      <button class="tab" onclick="accionAI('Create an Image')">🎨 Create an Image</button>
-      <button class="tab" onclick="accionAI('Search web')">🌐 Search web</button>
-      <button class="tab" onclick="accionAI('Create a Video')">🎬 Create a Video</button>
-      <button class="tab" onclick="accionAI('Learning')">🎓 Learning</button>
-    </div>
-  </div>
-</div>
-
-<div id="view-status" class="view">
-  <div class="card">
-    <b>📊 Todos los Status</b>
-    <div style="display:flex;gap:12px;overflow:auto;padding:10px 0">
-      <div style="text-align:center;min-width:70px" onclick="document.getElementById('inputStatus').click()">
-        <div class="statusRing"><div>+</div></div><small>Tu Status<br>Agregar</small>
-      </div>
-      <div id="anillosStatus" style="display:flex;gap:12px"></div>
-    </div>
-    <input type="file" id="inputStatus" accept="image/*,video/*" style="display:none" onchange="subirStatus(this)">
-    <div class="tabs">
-      <button class="tab on" onclick="mostrarToast('Cámara lista - permite el permiso en tu celular')">📷 Cámara en vivo</button>
-      <button class="tab" onclick="mostrarToast('Elige video de 15 / 30 / 60 seg')">🎥 Grabar Video Corto</button>
-      <button class="tab" onclick="document.getElementById('inputStatus').click()">🖼️ Subir Foto / Video</button>
-    </div>
-    <input class="input" id="textoStatus" placeholder="✍️ Texto para tu Status...">
-    <select id="musicaStatus" class="input">
-      <option value="">🎵 Sin música</option>
-      <option>🎵 Música suave - libre</option>
-      <option>🎵 Música alegre - libre</option>
-      <option>🎵 Música norteña - libre</option>
-      <option>🎵 Música tranquila - libre</option>
-    </select>
-    <button class="btn" onclick="publicarStatusTexto()">✍️ Publicar Status con Texto</button>
-    <div id="listaStatus" style="margin-top:12px"></div>
-  </div>
-</div>
-
-<nav class="bottom">
-  <button class="bItem" data-v="contactos" onclick="irArchivo('contactos.html')">👥<span>Contactos</span></button>
-  <button class="bItem" data-v="mensajes" onclick="irArchivo('mensajes.html')">💬<span>Mensajes</span></button>
-  <button class="bItem home on" data-v="home" onclick="irA('home')">🏠</button>
-  <button class="bItem" data-v="ai" onclick="irArchivo('ai-chat.html')">🦆<span>AI Chats</span></button>
-  <button class="bItem" data-v="status" onclick="irA('status')">📊<span>Status</span></button>
+<nav>
+<a href="contactos.html"><span>👥</span>Contactos</a>
+<a href="mensajes.html"><span>💬</span>Mensajes</a>
+<a href="index.html" class="active"><span>🏠</span>Home</a>
+<a href="ai-chat.html"><span>🤖</span>AI Chat</a>
+<a href="status.html"><span>⭕</span>Status</a>
 </nav>
 
-<div class="callScreen" id="pantallaLlamada">
-  <div style="font-size:48px">🦆</div>
-  <h2 id="llamadaNombre">Llamando...</h2>
-  <p id="llamadaEstado">Conectando en tiempo real...</p>
-  <video id="videoLocal" autoplay muted playsinline></video>
-  <video id="videoRemoto" autoplay playsinline></video>
-  <div class="callBtns">
-    <button class="cBtn" style="background:#16634b" onclick="toggleMute()">🔊</button>
-    <button class="cBtn" style="background:#16634b" onclick="toggleVideo()">🎥</button>
-    <button class="cBtn" style="background:#ef4444" onclick="colgar()">📞 Colgar</button>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
-
 <script>
-const API_URL = "https://duckietalkpro.onrender.com";
-const SIGNAL_URL = API_URL + "/api/signal";
-const CHAT_URL = API_URL + "/api/chat";
-const WS_URL = API_URL.replace(/^http/i, 'ws');
-const MI_ID = localStorage.getItem('duckie_mi_id') || '92105';
-localStorage.setItem('duckie_mi_id', MI_ID);
-
-function esc(s){
-  return String(s ?? '').replace(/[&<>"']/g, m => ({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  }[m]));
+const $=id=>document.getElementById(id);
+let cart=JSON.parse(localStorage.getItem('duckie_cart')||'[]');
+const products=[
+ {id:1,emoji:'🦆',name:'Duckie Original',price:9.99},
+ {id:2,emoji:'👕',name:'Camiseta Duckie',price:19.99},
+ {id:3,emoji:'🧢',name:'Gorra Duckie',price:14.99},
+ {id:4,emoji:'🎒',name:'Mochila Duckie',price:29.99}
+];
+function renderStore(){
+ $('store').innerHTML=products.map(p=>`
+ <div class="product"><div class="pic">${p.emoji}</div>
+ <div class="info"><b>${p.name}</b><small>Comisión transparente 15%</small><b>$${p.price}</b>
+ <button onclick="addCart(${p.id})">Añadir al carrito</button></div></div>`).join('');
+ $('cartCount').textContent=cart.length;
 }
-function leerJson(k, d){
-  try { return JSON.parse(localStorage.getItem(k) || 'null') ?? d; } catch { return d; }
+function addCart(id){cart.push(id);localStorage.setItem('duckie_cart',JSON.stringify(cart));renderStore();alert('Añadido al carrito 🛒')}
+function openCart(){
+ if(!cart.length)return alert('Tu carrito está vacío 🛒');
+ let total=0,names=cart.map(id=>{const p=products.find(x=>x.id===id);total+=p.price;return p.name+' $'+p.price});
+ if(confirm(names.join('\n')+'\n\nTotal: $'+total.toFixed(2)+'\n\n¿Vaciar carrito?')){cart=[];localStorage.setItem('duckie_cart','[]');renderStore()}
 }
-function archivoADataURL(file, cb){
-  const r = new FileReader();
-  r.onload = () => cb(r.result);
-  r.onerror = () => mostrarToast('No se pudo leer el archivo');
-  r.readAsDataURL(file);
+function toggleSearch(){$('searchBox').classList.toggle('open');if($('searchBox').classList.contains('open'))$('searchInput').focus()}
+function buscar(){
+ const q=$('searchInput').value.toLowerCase();
+ document.querySelectorAll('#menuGrid .card').forEach(c=>c.style.display=c.dataset.name.includes(q)?'block':'none');
 }
-function irArchivo(archivo){
-  location.href = archivo + '?v=' + Date.now();
+function askDuckie(){
+ const q=$('askInput').value.trim();if(!q)return;
+ location.href='ai-chat.html?q='+encodeURIComponent(q);
 }
-
-let contactos = leerJson('duckie_contactos', null);
-if(!Array.isArray(contactos) || !contactos.length){
-  contactos = [
-    {id:'92105',nombre:'Amado - Yo',inicial:'AT',tel:'92105'},
-    {id:'111',nombre:'Lucía Fernández',inicial:'LF',tel:'111'},
-    {id:'222',nombre:'Carlos Mendoza',inicial:'CM',tel:'222'},
-    {id:'333',nombre:'Mariana López',inicial:'ML',tel:'333'},
-    {id:'444',nombre:'Diego Ramírez',inicial:'DR',tel:'444'},
-    {id:'555',nombre:'Sofía Herrera',inicial:'SH',tel:'555'}
-  ];
-  localStorage.setItem('duckie_contactos', JSON.stringify(contactos));
-}
-let mensajes = leerJson('duckie_mensajes', []);
-let llamadas = leerJson('duckie_llamadas', []);
-let statuses = leerJson('duckie_status', []).filter(s => !String(s.url||'').startsWith('blob:'));
-let voicemails = leerJson('duckie_voicemails', []).filter(v => !String(v.url||'').startsWith('blob:'));
-let chatAIHistorial = leerJson('duckie_ai', []);
-let chatActivoId = contactos[0]?.id || '92105';
-let filtroGlobal = '';
-
-function mostrarToast(t){
-  const el = document.getElementById('toast');
-  el.textContent = t;
-  el.style.display = 'block';
-  clearTimeout(window.__toastTimer);
-  window.__toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2800);
-}
-function guardarTodo(){
-  try {
-    localStorage.setItem('duckie_mensajes', JSON.stringify(mensajes));
-    localStorage.setItem('duckie_llamadas', JSON.stringify(llamadas));
-    localStorage.setItem('duckie_status', JSON.stringify(statuses.slice(0,20)));
-    localStorage.setItem('duckie_voicemails', JSON.stringify(voicemails.slice(0,20)));
-    localStorage.setItem('duckie_ai', JSON.stringify(chatAIHistorial.slice(0,50)));
-  } catch { mostrarToast('Memoria llena, borra Status viejos'); }
-  renderTodo();
-}
-function irA(vista){
-  const validas = ['home','contactos','mensajes','ai','status'];
-  if(!validas.includes(vista)) vista = 'home';
-  document.querySelectorAll('.view').forEach(v => v.classList.remove('on'));
-  document.getElementById('view-' + vista).classList.add('on');
-  document.querySelectorAll('.bItem').forEach(b => b.classList.toggle('on', b.dataset.v === vista));
-  localStorage.setItem('lastPestana', vista);
-  if(location.hash !== '#' + vista) history.replaceState(null,'','#' + vista);
-  closeSidebar();
-  renderTodo();
-  window.scrollTo({top:0, behavior:'smooth'});
-}
-function abrirDesdeHash(){
-  const h = (location.hash || '').replace('#','');
-  if(h === 'ai'){ irArchivo('ai-chat.html'); return; }
-  if(h === 'mensajes'){ irArchivo('mensajes.html'); return; }
-  if(h === 'contactos'){ irArchivo('contactos.html'); return; }
-  irA(h || 'home');
-}
-window.addEventListener('hashchange', abrirDesdeHash);
-
-function toggleSidebar(){
-  document.getElementById('appSidebar').classList.add('open');
-  document.getElementById('sidebarOverlay').classList.add('open');
-}
-function closeSidebar(){
-  document.getElementById('appSidebar').classList.remove('open');
-  document.getElementById('sidebarOverlay').classList.remove('open');
-}
-function menuClick(nombre, e){
-  if(e) e.preventDefault();
-  if(nombre === 'MarketPlace'){ irMarketplace(); return; }
-  if(nombre === 'Llamada'){ irArchivo('contactos.html'); return; }
-  if(nombre === 'AI Chat' || nombre === 'New chat'){ irArchivo('ai-chat.html'); return; }
-  if(nombre === 'Chats'){ irArchivo('mensajes.html'); return; }
-  if(['Schedules','Library','Projects','Create an Image','Search web','Create a Video','Learning'].includes(nombre)){
-    irArchivo('ai-chat.html'); return;
-  }
-  if(nombre === 'Media'){ irA('status'); return; }
-  irA('home');
-}
-function irMarketplace(){
-  window.location.href = API_URL + '/marketplace.html?from=' + encodeURIComponent(location.href);
-}
-function cambiarTema(e){
-  if(e) e.preventDefault();
-  document.body.classList.toggle('claro');
-  localStorage.setItem('duckie_tema', document.body.classList.contains('claro') ? 'claro' : 'obscuro');
-  mostrarToast(document.body.classList.contains('claro') ? 'Modo claro activado' : 'Modo obscuro activado');
-}
-if(localStorage.getItem('duckie_tema') === 'claro') document.body.classList.add('claro');
-function abrirNotificaciones(e){
-  if(e) e.preventDefault();
-  closeSidebar(); irArchivo('mensajes.html');
-}
-function cambiarColorChat(e){ if(e) e.preventDefault(); mostrarToast('Tema verde activo'); }
-function miCuenta(e){ if(e) e.preventDefault(); mostrarToast('San Diego 92105 • ID ' + MI_ID); }
-
-function mostrarPestanaContacto(cual){
-  ['contactos','llamadas','keypad'].forEach(k => {
-    document.getElementById('panel-' + k).style.display = (k === cual ? 'block' : 'none');
-    const btn = document.getElementById('tab' + k.charAt(0).toUpperCase() + k.slice(1));
-    if(btn) btn.classList.toggle('on', k === cual);
-  });
-}
-function tecla(n){ document.getElementById('numeroKeypad').value += n; }
-function borrarTecla(){
-  const el = document.getElementById('numeroKeypad');
-  el.value = el.value.slice(0, -1);
-}
-function llamarDesdeKeypad(){
-  const n = document.getElementById('numeroKeypad').value.trim();
-  if(!n){ mostrarToast('Escribe un número primero'); return; }
-  iniciarLlamada(n, 'Contacto ' + n);
-}
-
-let pc = null, streamLocal = null, llamadaActiva = null, mute = false;
-let ws = null;
-let wsReconTimer = null;
-let icePendientes = [];
-let colaWS = [];
-let mensajesVistos = {};
-
-function conectarWS(){
-  if(ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) return;
-  ws = new WebSocket(WS_URL);
-  ws.onopen = () => {
-    ws.send(JSON.stringify({ type: 'register', userId: MI_ID }));
-    colaWS.forEach(p => ws.send(p));
-    colaWS = [];
-    if(icePendientes.length && llamadaActiva){
-      icePendientes.forEach(cand => enviarSignal(llamadaActiva, { type: 'candidate', payload: cand }));
-      icePendientes = [];
-    }
-  };
-  ws.onmessage = async (event) => {
-    let data = null;
-    try { data = JSON.parse(event.data); } catch { return; }
-    if(!data || !data.type) return;
-    if(data.type === 'message' && data.payload){
-      if(data.payload.id){
-        if(mensajesVistos[data.payload.id]) return;
-        mensajesVistos[data.payload.id] = true;
-      }
-      mensajes.unshift({
-        para:String(data.from || ''),
-        texto:data.payload.texto || '',
-        fecha:new Date().toLocaleString(),
-        leido:false,
-        mio:false
-      });
-      guardarTodo();
-      mostrarToast('💬 Mensaje nuevo de ' + (data.payload.nombre || data.from));
-      return;
-    }
-    if(data.type === 'offer'){
-      await contestarLlamada({ type: 'offer', de: data.from, payload: data.payload });
-    } else if(data.type === 'answer' && pc){
-      try { await pc.setRemoteDescription(new RTCSessionDescription(data.payload)); } catch {}
-    } else if(data.type === 'candidate'){
-      if(pc && pc.remoteDescription){
-        try { await pc.addIceCandidate(new RTCIceCandidate(data.payload)); } catch {}
-      } else {
-        icePendientes.push(data.payload);
-      }
-    }
-  };
-  ws.onclose = () => {
-    clearTimeout(wsReconTimer);
-    wsReconTimer = setTimeout(conectarWS, 2500);
-  };
-  ws.onerror = () => { try { ws.close(); } catch {} };
-}
-
-async function enviarSignal(para, datos){
-  const paquete = { type: datos.type, target: String(para), payload: datos.payload };
-  const s = JSON.stringify(paquete);
-  if(ws && ws.readyState === WebSocket.OPEN){ ws.send(s); return; }
-  colaWS.push(s);
-  conectarWS();
-  try {
-    await fetch(SIGNAL_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ para: String(para), de: MI_ID, ...datos })
-    });
-  } catch {}
-}
-
-conectarWS();
-
-async function iniciarLlamada(para, nombre){
-  llamadaActiva = para;
-  document.getElementById('pantallaLlamada').classList.add('show');
-  document.getElementById('llamadaNombre').textContent = 'Llamando a ' + (nombre || para);
-  document.getElementById('llamadaEstado').textContent = 'Conectando en tiempo real...';
-  try{
-    streamLocal = await navigator.mediaDevices.getUserMedia({audio:true, video:true});
-    document.getElementById('videoLocal').srcObject = streamLocal;
-    pc = new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
-    streamLocal.getTracks().forEach(t => pc.addTrack(t, streamLocal));
-    pc.ontrack = e => {
-      document.getElementById('videoRemoto').srcObject = e.streams[0];
-      document.getElementById('llamadaEstado').textContent = 'En llamada - en vivo';
-    };
-    pc.onicecandidate = e => {
-      if(e.candidate) enviarSignal(llamadaActiva, {type:'candidate', payload:e.candidate});
-    };
-    const offer = await pc.createOffer();
-    await pc.setLocalDescription(offer);
-    await enviarSignal(para, {type:'offer', payload:offer});
-    llamadas.unshift({para, nombre:nombre || para, fecha:new Date().toLocaleString(), tipo:'saliente'});
-    guardarTodo();
-  }catch{
-    document.getElementById('llamadaEstado').textContent = 'Permite micrófono y cámara para llamar';
-    mostrarToast('Permite micrófono y cámara');
-  }
-}
-
-async function contestarLlamada(s){
-  if(llamadaActiva) return;
-  llamadaActiva = s.de || 'Desconocido';
-  document.getElementById('pantallaLlamada').classList.add('show');
-  document.getElementById('llamadaNombre').textContent = 'Llamada entrante de ' + llamadaActiva;
-  document.getElementById('llamadaEstado').textContent = 'Conectando...';
-  try{
-    streamLocal = await navigator.mediaDevices.getUserMedia({audio:true, video:true});
-    document.getElementById('videoLocal').srcObject = streamLocal;
-    pc = new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
-    streamLocal.getTracks().forEach(t => pc.addTrack(t, streamLocal));
-    pc.ontrack = e => {
-      document.getElementById('videoRemoto').srcObject = e.streams[0];
-      document.getElementById('llamadaEstado').textContent = 'En llamada - en vivo';
-    };
-    pc.onicecandidate = e => {
-      if(e.candidate) enviarSignal(llamadaActiva, {type:'candidate', payload:e.candidate});
-    };
-    await pc.setRemoteDescription(new RTCSessionDescription(s.payload));
-    if(icePendientes.length){
-      for(const cand of icePendientes){
-        try { await pc.addIceCandidate(new RTCIceCandidate(cand)); } catch {}
-      }
-      icePendientes = [];
-    }
-    const answer = await pc.createAnswer();
-    await pc.setLocalDescription(answer);
-    await enviarSignal(llamadaActiva, {type:'answer', payload:answer});
-    llamadas.unshift({para:llamadaActiva, nombre:'Llamada entrante', fecha:new Date().toLocaleString(), tipo:'entrante'});
-    guardarTodo();
-  }catch{ document.getElementById('llamadaEstado').textContent = 'Permite micrófono y cámara'; }
-}
-
-function colgar(){
-  try{ if(pc) pc.close(); }catch{}
-  try{ if(streamLocal) streamLocal.getTracks().forEach(t => t.stop()); }catch{}
-  pc = null; streamLocal = null; llamadaActiva = null; icePendientes = [];
-  document.getElementById('pantallaLlamada').classList.remove('show');
-  mostrarToast('Llamada terminada');
-}
-function toggleMute(){
-  mute = !mute;
-  if(streamLocal) streamLocal.getAudioTracks().forEach(t => t.enabled = !mute);
-  mostrarToast(mute ? 'Micrófono silenciado' : 'Micrófono activado');
-}
-function toggleVideo(){
-  if(streamLocal) streamLocal.getVideoTracks().forEach(t => t.enabled = !t.enabled);
-  mostrarToast('Cámara cambiada');
-}
-
-function enviarMensaje(){
-  const para = document.getElementById('paraMensaje').value || chatActivoId;
-  const texto = document.getElementById('textoMensaje').value.trim();
-  if(!texto){ mostrarToast('Escribe tu mensaje primero'); return; }
-  mensajes.unshift({para, texto, fecha:new Date().toLocaleString(), leido:true, mio:true});
-  document.getElementById('textoMensaje').value = '';
-  chatActivoId = para;
-  guardarTodo();
-  abrirChat(para);
-  if(String(para) !== String(MI_ID)){
-    enviarSignal(para, {
-      type:'message',
-      payload:{
-        id:Date.now() + '_' + Math.random().toString(36).slice(2),
-        texto:texto,
-        nombre:MI_ID
-      }
-    });
-    mostrarToast('🌎 Mensaje enviado al ID ' + para);
-  }
-}
-function abrirChat(para){
-  chatActivoId = para;
-  const sel = document.getElementById('paraMensaje');
-  if(sel) sel.value = para;
-  const c = contactos.find(x => x.id === para) || {nombre:para};
-  const lista = mensajes.filter(m => m.para === para).slice(0, 20).reverse();
-  let html = '<b>Chat con ' + esc(c.nombre) + '</b><div style="margin-top:8px">';
-  if(!lista.length) html += '<p style="font-size:13px;color:#9fc9bc">Sin mensajes todavía.</p>';
-  lista.forEach(m => {
-    html += '<div style="background:' + (m.mio ? '#f5c518;color:#000' : '#16634b') + ';padding:9px 12px;border-radius:14px;margin:6px 0;font-size:14px">' +
-      esc(m.texto) + '<br><small style="opacity:.65">' + esc(m.fecha) + '</small></div>';
-  });
-  html += '</div>';
-  document.getElementById('chatAbierto').innerHTML = html;
-  let cambio = false;
-  mensajes.forEach(m => { if(m.para === para && !m.leido){ m.leido = true; cambio = true; } });
-  if(cambio){
-    try { localStorage.setItem('duckie_mensajes', JSON.stringify(mensajes)); } catch {}
-    renderTodo();
-  }
-}
-function mostrarMensajes(tipo){
-  document.getElementById('panel-chats').style.display = tipo === 'chats' ? 'block' : 'none';
-  document.getElementById('panel-voicemails').style.display = tipo === 'voicemails' ? 'block' : 'none';
-  document.getElementById('tabChatsMsg').classList.toggle('on', tipo === 'chats');
-  document.getElementById('tabVoicemailsMsg').classList.toggle('on', tipo === 'voicemails');
-}
-let rec = null, chunks = [];
-async function grabarVoicemail(){
-  if(rec && rec.state === 'recording'){ rec.stop(); return; }
-  try{
-    const s = await navigator.mediaDevices.getUserMedia({audio:true});
-    rec = new MediaRecorder(s); chunks = [];
-    rec.ondataavailable = e => chunks.push(e.data);
-    rec.onstop = () => {
-      s.getTracks().forEach(t => t.stop());
-      const blob = new Blob(chunks, {type:'audio/webm'});
-      archivoADataURL(blob, url => {
-        voicemails.unshift({url, fecha:new Date().toLocaleString()});
-        guardarTodo();
-        mostrarToast('Voicemail guardado');
-      });
-      rec = null;
-      document.getElementById('btnGrabarVM').textContent = '🎙️ Grabar Voicemail';
-    };
-    rec.start();
-    document.getElementById('btnGrabarVM').textContent = '⏹️ Detener grabación';
-    mostrarToast('Grabando voicemail...');
-    setTimeout(() => { if(rec && rec.state === 'recording') rec.stop(); }, 15000);
-  }catch{ mostrarToast('Permite el micrófono para grabar'); }
-}
-
-async function preguntarAI(){
-  const v = document.getElementById('inputRapido').value.trim();
-  if(!v){ mostrarToast('Escribe tu pregunta primero'); return; }
-  document.getElementById('inputRapido').value = '';
-  await enviarAI(v);
-}
-async function preguntarAI2(){
-  const v = document.getElementById('inputAI').value.trim();
-  if(!v){ mostrarToast('Escribe tu pregunta primero'); return; }
-  document.getElementById('inputAI').value = '';
-  await enviarAI(v);
-}
-async function enviarAI(texto){
-  document.getElementById('respuestaAI').textContent = 'Duckie está escribiendo...';
-  const item = {q:texto, a:'...', fecha:new Date().toLocaleString()};
-  chatAIHistorial.unshift(item);
-  guardarTodo();
-  try{
-    const r = await fetch(CHAT_URL, {
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({message:texto, language:navigator.language, timezone:Intl.DateTimeFormat().resolvedOptions().timeZone})
-    });
-    const j = await r.json();
-    item.a = j.reply || 'Hola Soy Duckie Guai Faiv 🦆';
-  }catch{
-    item.a = 'Reconectando con Render 🦆 - intenta de nuevo en 2 seg';
-  }
-  document.getElementById('respuestaAI').textContent = item.a;
-  guardarTodo();
-}
-function accionAI(nombre){
-  const mapa = {
-    'Create an Image':'Crea una imagen de un patito en San Diego',
-    'Search web':'Busca en web qué hay hoy en San Diego',
-    'Create a Video':'Crea un video corto',
-    'Learning':'Qué has aprendido hoy',
-    'Schedules':'Muéstrame mi agenda',
-    'Library':'Muéstrame mi biblioteca',
-    'Projects':'Muéstrame mis proyectos'
-  };
-  const texto = mapa[nombre] || nombre;
-  document.getElementById('inputAI').value = texto;
-  enviarAI(texto);
-}
-
-function subirStatus(input){
-  const f = input.files[0]; input.value = ''; if(!f) return;
-  if(f.size > 3 * 1024 * 1024){ mostrarToast('Archivo muy grande, máximo 3 MB'); return; }
-  const texto = document.getElementById('textoStatus').value.trim();
-  const musica = document.getElementById('musicaStatus').value;
-  archivoADataURL(f, url => {
-    statuses.unshift({url, tipo:f.type.startsWith('video') ? 'video' : 'foto', texto, musica, fecha:new Date().toLocaleString(), autor:'Tú'});
-    document.getElementById('textoStatus').value = '';
-    guardarTodo();
-    mostrarToast('Status publicado');
-  });
-}
-function publicarStatusTexto(){
-  const texto = document.getElementById('textoStatus').value.trim();
-  if(!texto){ mostrarToast('Escribe texto para tu Status'); return; }
-  statuses.unshift({url:'', tipo:'texto', texto, musica:document.getElementById('musicaStatus').value, fecha:new Date().toLocaleString(), autor:'Tú'});
-  document.getElementById('textoStatus').value = '';
-  guardarTodo();
-  mostrarToast('Status con texto publicado');
-}
-function verStatus(i){
-  const s = statuses[i]; if(!s) return;
-  mostrarToast('Status: ' + (s.texto || s.tipo) + ' • ' + (s.musica || 'Sin música'));
-  if(s.url){
-    const w = window.open('', '_blank');
-    if(w) w.document.write(s.tipo === 'video'
-      ? '<video controls autoplay style="width:100%" src="' + esc(s.url) + '"></video>'
-      : '<img style="width:100%" src="' + esc(s.url) + '">');
-  }
-}
-function buscarGlobal(q){
-  filtroGlobal = String(q || '').toLowerCase();
-  renderTodo();
-}
-
-function renderTodo(){
-  const f = filtroGlobal;
-  let htmlHome = '', htmlContactos = '', htmlChats = '';
-  contactos.forEach(c => {
-    if(f && !c.nombre.toLowerCase().includes(f)) return;
-    const ult = mensajes.find(m => m.para === c.id);
-    const sinLeer = mensajes.filter(m => m.para === c.id && !m.leido).length;
-    const fila = '<div class="row" onclick="irArchivo(\'mensajes.html\')">' +
-      '<div class="avatar">' + esc(c.inicial) + '</div>' +
-      '<div class="rowInfo"><b>' + esc(c.nombre) + '</b><p>' + esc(ult ? ult.texto : 'Sin mensajes todavía') + '</p></div>' +
-      (sinLeer ? '<span class="pill">' + sinLeer + '</span>' : '') + '<span>›</span></div>';
-    htmlHome += fila;
-    htmlContactos += fila;
-    htmlChats += '<div class="row" onclick="abrirChat(\'' + esc(c.id) + '\')">' +
-      '<div class="avatar">' + esc(c.inicial) + '</div>' +
-      '<div class="rowInfo"><b>' + esc(c.nombre) + '</b><p>' + esc(ult ? ult.texto : 'Sin mensajes todavía') + '</p></div>' +
-      '<button class="tab" style="margin:0" onclick="event.stopPropagation();iniciarLlamada(\'' + esc(c.id) + '\',\'' + esc(c.nombre).replace(/'/g,"\\'") + '\')">📞 Llamar</button></div>';
-  });
-  document.getElementById('listaHome').innerHTML = htmlHome || '<p style="font-size:13px;color:#9fc9bc">Sin resultados</p>';
-  document.getElementById('listaContactos').innerHTML = htmlContactos || '<p style="font-size:13px;color:#9fc9bc">Sin contactos</p>';
-  document.getElementById('listaChats').innerHTML = htmlChats || '<p style="font-size:13px;color:#9fc9bc">Sin chats</p>';
-
-  const sel = document.getElementById('paraMensaje');
-  if(sel){
-    sel.innerHTML = contactos.map(c => '<option value="' + esc(c.id) + '">' + esc(c.nombre) + '</option>').join('');
-    if(chatActivoId) sel.value = chatActivoId;
-  }
-
-  document.getElementById('listaLlamadas').innerHTML = llamadas.map(l =>
-    '<div class="row"><div class="avatar">📞</div><div class="rowInfo"><b>' + esc(l.nombre) + '</b><p>' + esc(l.tipo) + ' • ' + esc(l.fecha) + '</p></div></div>'
-  ).join('');
-  document.getElementById('sinLlamadas').style.display = llamadas.length ? 'none' : 'block';
-
-  document.getElementById('listaVoicemails').innerHTML = voicemails.map(v =>
-    '<div class="row"><div class="avatar">🎙️</div><div class="rowInfo"><b>Voicemail</b><p>' + esc(v.fecha) + '</p><audio controls src="' + esc(v.url) + '" style="width:100%;margin-top:6px"></audio></div></div>'
-  ).join('') || '<p style="font-size:13px;color:#9fc9bc">Sin voicemails todavía.</p>';
-
-  document.getElementById('chatAI').innerHTML = chatAIHistorial.slice(0, 15).reverse().map(item =>
-    '<div style="background:#f5c518;color:#000;padding:9px 12px;border-radius:14px;margin:6px 0;font-size:14px">' + esc(item.q) + '</div>' +
-    '<div style="background:#16634b;color:#fff;padding:9px 12px;border-radius:14px;margin:6px 0;font-size:14px;white-space:pre-wrap">' + esc(item.a) + '</div>'
-  ).join('') || '<p style="font-size:13px;color:#9fc9bc">Pregunta algo para iniciar.</p>';
-
-  document.getElementById('anillosStatus').innerHTML = statuses.map((s, i) =>
-    '<div style="text-align:center;min-width:70px" onclick="verStatus(' + i + ')"><div class="statusRing"><div>' +
-    (s.url && s.tipo === 'foto' ? '<img src="' + esc(s.url) + '" alt="Status">' : '🦆') +
-    '</div></div><small>' + esc(s.autor || 'Tú') + '</small></div>'
-  ).join('');
-  document.getElementById('listaStatus').innerHTML = statuses.map(s =>
-    '<div class="row"><div class="avatar">📊</div><div class="rowInfo"><b>' + esc(s.autor || 'Tú') + '</b><p>' + esc(s.texto || s.tipo) + (s.musica ? ' • ' + esc(s.musica) : '') + '</p><small style="color:#9fc9bc">' + esc(s.fecha) + '</small></div></div>'
-  ).join('') || '<p style="font-size:13px;color:#9fc9bc">Sin estados todavía.</p>';
-
-  const sinLeerTotal = mensajes.filter(m => !m.leido).length;
-  document.getElementById('contactosCount').textContent = contactos.length + ' personas';
-  document.getElementById('noLeidosMini').textContent = String(sinLeerTotal);
-  document.getElementById('statusCount').textContent = String(statuses.length);
-  const carrito = leerJson('duckie_carrito', []);
-  document.getElementById('carritoCount').textContent = String(Array.isArray(carrito) ? carrito.length : 0);
-  document.getElementById('resumenHome').textContent = 'Tienes ' + sinLeerTotal + ' mensajes sin leer y ' + contactos.length + ' contactos. Todo lo que escribas queda guardado.';
-}
-
-renderTodo();
-abrirDesdeHash();
+renderStore();
 </script>
 </body>
 </html>
