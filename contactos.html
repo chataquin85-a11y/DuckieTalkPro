@@ -14,6 +14,9 @@ html,body{width:100%;height:100%;background:#0e2e1f;color:#e8f5eb;overflow:hidde
 img.duckie-img-broken{display:none!important}
 .chat-box{flex:1;padding:12px;overflow-y:auto;background:#0a2015;display:flex;flex-direction:column;gap:10px;min-height:0}
 .contact-card{background:#1c4a33;border:1px solid #2a6040;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.example-card{background:#2e7d5b;border:2px dashed #7fd6a4;border-radius:12px;padding:12px;display:flex;align-items:center;gap:12px;margin:8px 0;opacity:.92}
+.example-badge{background:#ffd700;color:#000;font-size:10px;font-weight:900;padding:3px 8px;border-radius:999px;letter-spacing:1px}
+.example-avatar{width:52px;height:52px;border-radius:50%;background:#ffd700;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;flex-shrink:0}
 .perm-btn{background:#2a7a4b;color:#fff;border:none;padding:8px 12px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer}
 .perm-btn.red{background:#c0392b}.perm-btn.yellow{background:#ffd700;color:#000}.perm-btn.gray{background:#333}
 .duckie-search-input{width:100%;padding:12px;border-radius:12px;border:1px solid #2a6040;background:#0a2015;color:#e8f5eb;margin:6px 0;outline:none;font-size:16px}
@@ -24,9 +27,8 @@ img.duckie-img-broken{display:none!important}
 .keypad button{background:#1c4a33;border:1px solid #2a6040;color:#fff;padding:14px 6px;border-radius:50%;font-size:22px;font-weight:800;cursor:pointer;line-height:1}
 .keypad button small{display:block;font-size:9px;letter-spacing:2px;color:#a3c9a8}
 .keypad button:active{background:#25D366;color:#000}
-.bottom-nav{display:flex;justify-content:flex-start;align-items:center;background:#0e2e1f;border-top:1px solid #1a3d2a;min-height:74px;padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px));overflow-x:auto;scrollbar-width:none;flex-shrink:0}
-.bottom-nav::-webkit-scrollbar{display:none}
-.nav-item{background:none;border:none;color:#8da89a;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;flex-shrink:0;min-width:62px;padding:8px 4px}
+.bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);align-items:center;background:#0e2e1f;border-top:1px solid #1a3d2a;min-height:74px;padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px));flex-shrink:0}
+.nav-item{background:none;border:none;color:#8da89a;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;padding:8px 2px;min-width:0}
 .nav-item.active{color:#ffd700!important;font-weight:800}
 .top-tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 0;scrollbar-width:none}
 .top-tabs button{background:#143524;border:1px solid #2a6040;color:#a3c9a8;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}
@@ -62,7 +64,7 @@ img.duckie-img-broken{display:none!important}
       <div style="font-size:16px;font-weight:700;color:#ffd700">DuckieTalkPro</div>
     </div>
     <div style="display:flex;gap:8px">
-      <button class="menu-btn" onclick="saltarVista('contactos')">🔍</button>
+      <button class="menu-btn" onclick="buscarContactos()" aria-label="Buscar">🔍</button>
       <button class="menu-btn" onclick="irA('marketplace.html')">🛒</button>
     </div>
   </header>
@@ -77,15 +79,12 @@ img.duckie-img-broken{display:none!important}
 
   <main class="chat-box" id="chatBox"></main>
 
-  <nav class="bottom-nav">
-    <button class="nav-item" onclick="irA('index.html')"><span style="font-size:18px">🏠</span><span>Home</span></button>
+  <nav class="bottom-nav" data-owner="nav-bar">
     <button class="nav-item active" id="nav-contactos" onclick="saltarVista('contactos')"><span style="font-size:18px">👥</span><span>Contactos</span></button>
-    <button class="nav-item" id="nav-llamadas" onclick="saltarVista('llamadas')"><span style="font-size:18px">📞</span><span>Llamadas</span></button>
-    <button class="nav-item" id="nav-keypad" onclick="saltarVista('keypad')"><span style="font-size:18px">⌨️</span><span>Keypad</span></button>
-    <button class="nav-item" onclick="irA('index.html#contactos')"><span style="font-size:18px">🔍</span><span>Search</span></button>
-    <button class="nav-item" onclick="irA('index.html#ai')"><span style="font-size:18px">🦆</span><span>AI Chats</span></button>
-    <button class="nav-item" onclick="irA('index.html#mensajes')"><span style="font-size:18px">💬</span><span>Chats</span></button>
-    <button class="nav-item" onclick="irA('index.html#status')"><span style="font-size:18px">📊</span><span>Status</span></button>
+    <button class="nav-item" onclick="irA('mensajes.html')"><span style="font-size:18px">💬</span><span>Mensajes</span></button>
+    <button class="nav-item" onclick="irA('index.html')"><span style="font-size:18px">🏠</span><span>Home</span></button>
+    <button class="nav-item" onclick="irA('ai-chat.html')"><span style="font-size:18px">🦆</span><span>AI Chats</span></button>
+    <button class="nav-item" onclick="irA('status.html')"><span style="font-size:18px">📊</span><span>Status</span></button>
   </nav>
 </div>
 
@@ -108,6 +107,7 @@ img.duckie-img-broken{display:none!important}
 (function(){
 'use strict';
 
+window.__DUCKIE_NAV_MOUNTED__ = true;
 var WS_URL = 'wss://duckietalkpro.onrender.com';
 
 function getSessionScope(){
@@ -162,13 +162,23 @@ function toast(m){
 }
 function setEstado(t){ var e = document.getElementById('llamadaRealEstado'); if(e) e.textContent = t; }
 function setTitulo(t){ var e = document.getElementById('llamadaRealTitulo'); if(e) e.textContent = t; }
+function actualizarTituloContactos(){
+  var titulo = document.getElementById('tituloContactos');
+  if(titulo) titulo.textContent = '👥 Contactos (' + contactos.length + ')';
+}
 
 window.irA = function(url){
   var p = url.split('#');
   location.href = p[0] + '?v=' + Date.now() + (p[1] ? '#' + p[1] : '');
 };
+window.buscarContactos = function(){
+  saltarVista('contactos');
+  setTimeout(function(){
+    var s = document.getElementById('searchContactos');
+    if(s) s.focus();
+  }, 60);
+};
 
-// === VENTANA FLOTANTE ===
 window.mostrarFlotante = function(tit, txt){
   document.getElementById('flotanteTitulo').textContent = tit;
   document.getElementById('flotanteTexto').textContent = txt;
@@ -220,16 +230,21 @@ function btn(texto, clase, fn){
   return b;
 }
 
-// === CONTACTOS ===
 function pintarContactos(){
   var box = document.getElementById('listaContactosGuardados');
   if(!box) return;
+  actualizarTituloContactos();
   box.innerHTML = '';
   if(!contactos.length){
     var e = document.createElement('div');
     e.className = 'contact-card';
     e.textContent = 'Aún no hay contactos - agrega uno abajo 👇';
     box.appendChild(e);
+
+    var ex = document.createElement('div');
+    ex.className = 'example-card';
+    ex.innerHTML = '<div class="example-avatar">EJ</div><div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>Nombre de ejemplo</b><span class="example-badge">EJEMPLO</span></div><small style="color:#d8f3e0">Así se verá un contacto real · Sin mensajes todavía</small></div>';
+    box.appendChild(ex);
     return;
   }
   contactos.forEach(function(c, i){
@@ -253,7 +268,7 @@ function pintarContactos(){
       btn('💬 Mensaje', '', function(){
         localStorage.setItem(scopedKey('ChatPara'), c.nombre);
         localStorage.setItem(scopedKey('ChatNumero'), c.numero);
-        irA('index.html#mensajes');
+        irA('mensajes.html');
       }),
       btn('📞 Llamar', '', function(){ llamarAContacto(c.numero, c.nombre, false); }),
       btn('📹 Video', 'yellow', function(){ llamarAContacto(c.numero, c.nombre, true); }),
@@ -293,8 +308,6 @@ window.duckieAgregarNuevoContacto = function(){
   n.value = '';
   num.value = '';
   document.getElementById('btnAgregarContacto').textContent = '➕ Agregar';
-  var titulo = document.getElementById('tituloContactos');
-  if(titulo) titulo.textContent = '👥 Contactos (' + contactos.length + ')';
   pintarContactos();
 };
 
@@ -306,7 +319,6 @@ window.filtrarContactos = function(){
   });
 };
 
-// === HISTORIAL DE LLAMADAS ===
 function registrarLlamada(nombre, numero, tipo){
   llamadas.unshift({ nombre: nombre, numero: numero, tipo: tipo, fecha: new Date().toLocaleString() });
   guardar();
@@ -345,7 +357,7 @@ function pintarLlamadas(){
     actions.append(
       btn('📞 Llamar', '', function(){ llamarAContacto(l.numero, l.nombre, false); }),
       btn('📹 Video', 'yellow', function(){ llamarAContacto(l.numero, l.nombre, true); }),
-      btn('💬 Mensaje', '', function(){ localStorage.setItem(scopedKey('ChatPara'), l.nombre); irA('index.html#mensajes'); }),
+      btn('💬 Mensaje', '', function(){ localStorage.setItem(scopedKey('ChatPara'), l.nombre); irA('mensajes.html'); }),
       btn('🗑️', 'red', function(){ llamadas.splice(entry.idx, 1); guardar(); pintarLlamadas(); toast('🗑️ Llamada borrada'); })
     );
     card.append(top, meta, actions);
@@ -359,7 +371,6 @@ window.filtrarLlamadas = function(t, el){
   pintarLlamadas();
 };
 
-// === WEBSOCKET + WEBRTC (UNA SOLA RUTA) ===
 function registrarWS(){
   if(ws && ws.readyState === WebSocket.OPEN){
     ws.send(JSON.stringify({ type: 'register', userId: miId() }));
@@ -550,7 +561,6 @@ window.minimizarLlamadaFlotante = function(){
   mostrarFlotante(document.getElementById('llamadaRealTitulo').textContent, 'Llamada en curso - pícale Abrir');
 };
 
-// === KEYPAD & VISTAS ===
 window.borrarDial = function(){
   var i = document.getElementById('dialInput');
   if(i){ i.value = i.value.slice(0, -1); actualizarNombreDial(); }
@@ -572,9 +582,10 @@ window.actualizarNombreDial = function(){
 
 window.saltarVista = function(vista){
   document.querySelectorAll('.top-tabs button').forEach(function(b){ b.classList.remove('activo'); });
-  document.querySelectorAll('.nav-item').forEach(function(b){ b.classList.remove('active'); });
-  var tab = document.getElementById('tab-' + vista), nav = document.getElementById('nav-' + vista);
+  var tab = document.getElementById('tab-' + vista);
   if(tab) tab.classList.add('activo');
+  document.querySelectorAll('.nav-item').forEach(function(b){ b.classList.remove('active'); });
+  var nav = document.getElementById('nav-contactos');
   if(nav) nav.classList.add('active');
   var box = document.getElementById('chatBox');
   if(!box) return;
