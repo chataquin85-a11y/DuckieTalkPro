@@ -72,7 +72,7 @@ function respuestaFunciones(idioma) {
 3. Home: your main screen
 4. AI Chats: ask me worldwide, live weather, web search, in your language
 5. Status: upload your status, shows in under 2 seconds
-6. Marketplace: tap the cart 🛒, buy and sell, PayPal active
+6. Marketplace: tap the cart 🛒, buy and sell, 【entity-PayPal¦canonical_name=PayPal】 active
 7. Learning: I learn frequent questions and answer faster
 
 Tap below: Contactos, Mensajes, Home, AI Chats or Status. What do you want to try first?`;
@@ -163,7 +163,7 @@ function necesitaBusquedaWeb(texto) {
     'gasolina', 'iphone', 'samsung', 'actualizacion', 'update', 'version', 'cuando es', 'salio',
     'lanzamiento', 'oferta', 'quien es', 'who is', 'cuantos años', 'edad de', 'how old', 'murio',
     'fallecio', 'died', 'presidente', 'president', 'que es', 'what is', 'como funciona', 'how does',
-    'por que', 'why', 'vacuna', 'vaccine', 'nasa', 'espacio', 'space'].some(p => t.includes(p));
+    'por que', 'why', 'vacuna', 'vaccine', '【entity-nasa¦canonical_name=NASA】', 'espacio', 'space'].some(p => t.includes(p));
 }
 async function buscarEnWeb(query, ubicacion) {
   try {
