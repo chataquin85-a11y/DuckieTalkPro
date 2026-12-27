@@ -191,21 +191,6 @@ function necesitaBusquedaWeb(texto) {
     'hoy', 'actualmente', 'ahora mismo', 'esta semana', 'este mes', 'este año', '2026', '2025',
     'ultima hora', 'reciente', 'today', 'now', 'noticias', 'news', 'que paso', 'evento', 'concierto',
     'elecciones', 'election', 'guerra', 'war', 'partido', 'marcador', 'resultado', 'quien gano',
-<<<<<<< Updated upstream
-    'mundial', 'world cup', 'movie', 'pelicula', 'serie', 'musica', 'music', 'cancion', 'artista',
-    'famoso', 'precio', 'price', 'cuanto cuesta', 'cuanto vale', 'how much', 'dolar', 'dollar',
-    'euro', 'peso', 'tipo de cambio', 'exchange rate', 'bitcoin', 'crypto', 'bolsa', 'stock',
-    'gasolina', 'iphone', 'samsung', 'actualizacion', 'update', 'version', 'cuando es', 'salio',
-    'lanzamiento', 'oferta', 'quien es', 'who is', 'cuantos años', 'edad de', 'how old', 'murio',
-    'fallecio', 'died', 'presidente', 'president', 'que es', 'what is', 'como funciona', 'how does',
-    'por que', 'why', 'vacuna', 'vaccine', '【entity-nasa¦canonical_name=NASA】', 'espacio', 'space'].some(p => t.includes(p));
-=======
-    'mundial', 'world cup', 'precio', 'price', 'cuanto cuesta', 'cuanto vale', 'how much',
-    'dolar', 'dollar', 'euro', 'peso', 'tipo de cambio', 'exchange rate', 'bitcoin', 'crypto',
-    'bolsa', 'stock', 'gasolina', 'actualizacion', 'update', 'version', 'lanzamiento', 'oferta',
-    'murio', 'fallecio', 'died', 'presidente', 'president', 'nasa', 'espacio', 'space'
-  ].some(p => t.includes(p));
->>>>>>> Stashed changes
 }
 async function buscarEnWeb(query, ubicacion) {
   try {
