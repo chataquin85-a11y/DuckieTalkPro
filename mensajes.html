@@ -5,397 +5,133 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Mensajes - DuckieTalkPro</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
-html,body{width:100%;height:100%;background:#061a10;color:#e8f5eb;overflow:hidden;max-width:100vw}
-img.duckie-img-broken{display:none!important}
-#app-container{display:flex;flex-direction:column;width:100%;max-width:560px;margin:0 auto;height:100dvh;background:#0a2015}
-.app-header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#0e2e1f;min-height:65px;border-bottom:1px solid #2a6040;flex-shrink:0}
-.menu-btn{font-size:24px;cursor:pointer;color:#a3c9a8;background:none;border:none;padding:4px}
-.brand-logo{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#1c1c22;border:2px solid #2ecc71;flex-shrink:0}
-.chat-box{flex:1;padding:12px;overflow-y:auto;background:#0a2015;display:flex;flex-direction:column;gap:10px;min-height:0}
-.msg{max-width:85%;padding:10px 14px;border-radius:12px;font-size:14px;line-height:1.35;word-break:break-word}
-.msg.mio{background:#2a7a4b;color:#fff;align-self:flex-end;border-bottom-right-radius:3px}
-.msg.otro{background:#1c4a33;color:#e8f5eb;align-self:flex-start;border:1px solid #2a6040;border-bottom-left-radius:3px}
-.msg img,.msg video{max-width:100%;border-radius:10px;display:block;margin-top:6px}
-.contact-card{background:#1c4a33;border:1px solid #2a6040;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;margin:8px 0}
-.example-card{background:#256b4a;border:2px dashed #7fd6a4;border-radius:12px;padding:12px;display:flex;align-items:center;gap:12px;margin:8px 0;opacity:.92}
-.example-badge{background:#ffd700;color:#000;font-size:10px;font-weight:900;padding:3px 8px;border-radius:999px;letter-spacing:1px}
-.example-avatar{width:52px;height:52px;border-radius:50%;background:#ffd700;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;flex-shrink:0}
-.perm-btn{background:#2a7a4b;color:#fff;border:none;padding:8px 12px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer}
-.perm-btn.red{background:#c0392b}.perm-btn.yellow{background:#ffd700;color:#000}.perm-btn.gray{background:#333}
-.duckie-search-input{width:100%;padding:12px;border-radius:12px;border:1px solid #2a6040;background:#0a2015;color:#e8f5eb;margin:6px 0;outline:none;font-size:16px}
-.filter-btn{background:#143524;border:1px solid #2a6040;color:#a3c9a8;padding:7px 14px;border-radius:20px;font-size:12px;cursor:pointer;white-space:nowrap}
-.filter-btn.active{background:#2a7a4b;color:#fff}
-.bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);align-items:center;background:#0e2e1f;border-top:1px solid #1a3d2a;min-height:74px;padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px));flex-shrink:0}
-.nav-item{background:none;border:none;color:#8da89a;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;padding:8px 2px;min-width:0}
-.nav-item.active{color:#ffd700!important;font-weight:800}
-.top-tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 0;scrollbar-width:none}
-.top-tabs button{background:#143524;border:1px solid #2a6040;color:#a3c9a8;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}
-.top-tabs button.activo{background:#FFD700;color:#000;border-color:#FFD700}
-#toastReal{position:fixed;bottom:92px;left:12px;right:12px;max-width:536px;margin:0 auto;background:#25D366;color:#000;padding:12px 14px;border-radius:12px;font-weight:800;font-size:13px;text-align:center;z-index:2000;display:none}
-#ventanaFlotante{position:fixed;right:10px;bottom:90px;width:220px;max-width:calc(100vw - 20px);background:#0e2e1f;border:2px solid #25D366;border-radius:14px;padding:10px;z-index:500;display:none;cursor:grab;box-shadow:0 8px 24px rgba(0,0,0,.5)}
-.chat-bubble{cursor:pointer}
-.send-row{display:flex;gap:8px;align-items:center}
-.send-row .duckie-search-input{flex:1}
-.attach-btn{width:48px;height:48px;border-radius:50%;border:1px solid #2a6040;background:#143524;color:#fff;font-size:22px;cursor:pointer;flex-shrink:0}
-.adjunto-chip{display:none;align-items:center;justify-content:space-between;gap:8px;background:#0a2015;border:1px solid #2a6040;border-radius:10px;padding:8px 10px;font-size:12px;color:#ffd700}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0b141a;color:#fff;padding-bottom:68px}
+header{display:flex;align-items:center;gap:12px;padding:16px;background:#111b21;position:sticky;top:0;z-index:5}
+header img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#f5c518}
+header h1{font-size:22px}
+header p{color:#25D366;font-size:13px}
+.search{padding:12px 16px}
+.search input{width:100%;background:#202c33;border:0;border-radius:25px;padding:13px 18px;color:#fff;outline:none;font-size:15px}
+.chat{display:flex;align-items:center;gap:14px;padding:13px 16px;cursor:pointer}
+.chat:active{background:#202c33}
+.chat img{width:54px;height:54px;border-radius:50%;object-fit:cover;background:#202c33}
+.chat .info{flex:1;min-width:0}
+.chat b{display:block;font-size:16px}
+.chat small{color:#8696a0;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.chat time{color:#8696a0;font-size:12px}
+.badge{background:#25D366;color:#000;border-radius:50%;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;font-weight:bold;margin-top:5px}
+#empty{text-align:center;color:#8696a0;padding:40px 20px;display:none}
+.fab{position:fixed;right:18px;bottom:86px;width:58px;height:58px;border-radius:50%;border:0;background:#25D366;font-size:26px;cursor:pointer;z-index:6}
+nav{position:fixed;left:0;right:0;bottom:0;height:68px;background:#111b21;display:grid;grid-template-columns:repeat(5,1fr);z-index:10;border-top:1px solid #202c33}
+nav a{color:#8696a0;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;gap:3px}
+nav a span{font-size:22px}
+nav a.active{color:#25D366}
+#chatView{display:none;position:fixed;inset:0;background:#0b141a;z-index:50;flex-direction:column}
+#chatView.open{display:flex}
+.chatHead{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#111b21}
+.chatHead button{background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
+.chatHead img{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#202c33}
+.chatHead small{color:#25D366;display:block}
+#messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:78%;padding:10px 13px;border-radius:14px;line-height:1.4;word-wrap:break-word}
+.msg.me{align-self:flex-end;background:#005c4b;border-bottom-right-radius:3px}
+.msg.them{align-self:flex-start;background:#202c33;border-bottom-left-radius:3px}
+.msg time{display:block;text-align:right;font-size:11px;color:#aebac1;margin-top:4px}
+.sendBar{display:flex;gap:9px;padding:12px;background:#111b21;align-items:center}
+.sendBar input{flex:1;background:#202c33;border:0;border-radius:25px;padding:14px 17px;color:#fff;outline:none;font-size:15px}
+.sendBar button{width:50px;height:50px;border-radius:50%;border:0;background:#25D366;font-size:21px;cursor:pointer;flex-shrink:0}
 </style>
 </head>
 <body>
-<div id="toastReal"></div>
-<div id="ventanaFlotante" onmousedown="empezarArrastrarFlotante(event)" ontouchstart="empezarArrastrarFlotante(event)">
-  <div style="display:flex;justify-content:space-between;align-items:center">
-    <b id="flotanteTitulo">💬 Mensaje</b>
-    <button onclick="event.stopPropagation();cerrarFlotante()" style="background:#333;color:#fff;border:none;width:26px;height:26px;border-radius:50%;cursor:pointer">✕</button>
-  </div>
-  <div id="flotanteTexto" style="font-size:12px;color:#a3c9a8;margin:6px 0">Arrastra esta ventana</div>
-  <div style="display:flex;gap:6px">
-    <button class="perm-btn" onclick="event.stopPropagation();abrirFlotanteCompleto()" style="flex:1">Abrir</button>
-    <button class="perm-btn red" onclick="event.stopPropagation();cerrarFlotante()" style="flex:1">Cerrar</button>
-  </div>
+
+<header>
+<img src="IMG_4685.png" onerror="this.style.display='none'">
+<div><h1>Mensajes</h1><p>Duckie Guai Faiv 🦆</p></div>
+</header>
+
+<div class="search"><input id="search" placeholder="🔍 Buscar mensajes o contactos"></div>
+<div id="chatList"></div>
+<div id="empty">No se encontraron chats.</div>
+<button class="fab" onclick="newChat()">✏️</button>
+
+<div id="chatView">
+<div class="chatHead">
+<button onclick="closeChat()">←</button>
+<img id="chatAvatar" src="">
+<div><b id="chatName"></b><small>en línea</small></div>
 </div>
-<div id="app-container">
-  <header class="app-header">
-    <button onclick="irA('index.html')" aria-label="Home" style="display:flex;align-items:center;gap:12px;background:none;border:none;cursor:pointer;padding:0;text-align:left">
-      <img src="./IMG_4685.png" class="brand-logo" alt="DuckieTalkPro">
-      <span style="font-size:16px;font-weight:700;color:#ffd700">DuckieTalkPro</span>
-    </button>
-    <div style="display:flex;gap:8px">
-      <button class="menu-btn" onclick="buscarHeader()" aria-label="Buscar">🔍</button>
-      <button class="menu-btn" onclick="irA('marketplace.html')" aria-label="Marketplace">🛒</button>
-    </div>
-  </header>
-  <div style="padding:10px 12px 0;background:#0a2015;flex-shrink:0">
-    <div class="top-tabs">
-      <button id="tab-chats" class="activo" onclick="saltarVista('chats')">💬 Chats</button>
-      <button id="tab-nuevo" onclick="saltarVista('nuevo')">✍️ Nuevo Mensaje</button>
-      <button id="tab-voicemail" onclick="saltarVista('voicemail')">🎙️ Voicemails</button>
-    </div>
-  </div>
-  <main class="chat-box" id="chatBox"></main>
-  <nav class="bottom-nav" data-owner="nav-bar">
-    <button class="nav-item" onclick="irA('contactos.html')"><span style="font-size:18px">👥</span><span>Contactos</span></button>
-    <button class="nav-item active" onclick="saltarVista('chats')"><span style="font-size:18px">💬</span><span>Mensajes</span></button>
-    <button class="nav-item" onclick="irA('index.html')"><span style="font-size:18px">🏠</span><span>Home</span></button>
-    <button class="nav-item" onclick="irA('ai-chat.html')"><span style="font-size:18px">🦆</span><span>AI Chats</span></button>
-    <button class="nav-item" onclick="irA('status.html')"><span style="font-size:18px">📊</span><span>Status</span></button>
-  </nav>
+<div id="messages"></div>
+<div class="sendBar">
+<button onclick="alert('Adjuntar: usa Status para foto/video corto 🦆')" style="background:#202c33;color:#fff">＋</button>
+<input id="msgInput" placeholder="Escribe un mensaje" onkeydown="if(event.key==='Enter')sendMsg()">
+<button onclick="sendMsg()">➤</button>
 </div>
-<input id="fileInput" type="file" accept="image/*,video/*" hidden>
+</div>
+
+<nav>
+<a href="contactos.html"><span>👥</span>Contactos</a>
+<a href="mensajes.html" class="active"><span>💬</span>Mensajes</a>
+<a href="index.html"><span>🏠</span>Home</a>
+<a href="ai-chat.html"><span>🤖</span>AI Chat</a>
+<a href="status.html"><span>⭕</span>Status</a>
+</nav>
+
 <script>
-(function(){
-'use strict';
-window.__DUCKIE_NAV_MOUNTED__=true;
-var WS_URL='wss://duckietalkpro.onrender.com';
-function getSessionScope(){
-  var uid=(window.currentUser&&window.currentUser.uid)||localStorage.getItem('duckieActiveUid');
-  if(uid)return 'user_'+uid;
-  var g=sessionStorage.getItem('duckie_guest_session');
-  if(!g){g='guest_'+(window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now()+'_'+Math.random().toString(36).slice(2));sessionStorage.setItem('duckie_guest_session',g);}
-  return g;
+const $=id=>document.getElementById(id);
+const avatar=n=>'data:image/svg+xml,[STRIPPED]'+encodeURIComponent(n[0].toUpperCase())+'%3C/text%3E%3C/svg%3E';
+let chats=JSON.parse(localStorage.getItem('duckie_chats')||'null');
+if(!chats){
+ chats=[
+  {id:1,name:'Duckie Guai Faiv',msgs:[{from:'them',text:'Hola 🦆 Soy Duckie, escríbeme aquí',time:Date.now()}]},
+  {id:2,name:'Familia',msgs:[{from:'them',text:'Bienvenido a DuckieTalkPro',time:Date.now()}]},
+  {id:3,name:'Duckie Marketplace',msgs:[{from:'them',text:'Tu tienda está lista 🛒',time:Date.now()}]}
+ ];
+ save();
 }
-function scopedKey(k){return 'duckietalk_'+getSessionScope()+'_'+k;}
-function safeParse(raw,fb){try{var v=JSON.parse(raw);return v==null?fb:v;}catch(e){return fb;}}
-
-var chats=safeParse(localStorage.getItem(scopedKey('ChatsReales')),[]);
-var contactos=safeParse(localStorage.getItem(scopedKey('Contactos')),[]);
-var voicemails=safeParse(localStorage.getItem(scopedKey('Voicemails')),[]);
-if(!Array.isArray(chats))chats=[];
-if(!Array.isArray(contactos))contactos=[];
-if(!Array.isArray(voicemails))voicemails=[];
-
-var filtro='todos',chatAbiertoNombre='',archivoPendiente=null;
-var ws=null,recon=null,cola=[],vistos={};
-
-function miIdReal(){
-  return localStorage.getItem(scopedKey('MiId'))||localStorage.getItem('duckie_mi_id')||'92105';
+let currentId=null;
+function save(){localStorage.setItem('duckie_chats',JSON.stringify(chats))}
+function hora(t){return new Date(t).toLocaleTimeString('es',{hour:'numeric',minute:'2-digit'})}
+function render(){
+ const q=$('search').value.toLowerCase();
+ const list=$('chatList');list.innerHTML='';
+ const filtered=chats.filter(c=>c.name.toLowerCase().includes(q));
+ $('empty').style.display=filtered.length?'none':'block';
+ filtered.forEach(c=>{
+  const last=c.msgs[c.msgs.length-1];
+  const div=document.createElement('div');div.className='chat';
+  div.innerHTML=`<img src="${avatar(c.name)}"><div class="info"><b>${c.name}</b><small>${last?(last.from==='me'?'Tú: ':'')+last.text.replace(/</g,'&lt;'):''}</small></div><time>${last?hora(last.time):''}</time>`;
+  div.onclick=()=>openChat(c.id);
+  list.appendChild(div);
+ });
 }
-function destinoDe(nombre){
-  nombre=String(nombre||'').trim();
-  if(/^\d+$/.test(nombre))return nombre;
-  for(var i=0;i<contactos.length;i++){
-    if(String(nombreContacto(contactos[i])).toLowerCase()===nombre.toLowerCase()){
-      return String(contactos[i].numero||contactos[i].tel||contactos[i].id||'').replace(/\D/g,'');
-    }
-  }
-  return '';
+$('search').oninput=render;
+function openChat(id){
+ currentId=id;const c=chats.find(x=>x.id===id);
+ $('chatName').textContent=c.name;$('chatAvatar').src=avatar(c.name);
+ renderMsgs();$('chatView').classList.add('open');$('msgInput').focus();
 }
-function guardar(){
-  try{
-    localStorage.setItem(scopedKey('ChatsReales'),JSON.stringify(chats.slice(0,300)));
-    localStorage.setItem(scopedKey('Voicemails'),JSON.stringify(voicemails.slice(0,100)));
-    return true;
-  }catch(e){toastReal('⚠️ Archivo muy grande para guardar');return false;}
+function closeChat(){$('chatView').classList.remove('open');currentId=null;render()}
+function renderMsgs(){
+ const c=chats.find(x=>x.id===currentId);const box=$('messages');box.innerHTML='';
+ c.msgs.forEach(m=>{
+  const d=document.createElement('div');d.className='msg '+m.from;
+  d.innerHTML=m.text.replace(/</g,'&lt;')+`<time>${hora(m.time)}${m.from==='me'?' ✓✓':''}</time>`;
+  box.appendChild(d);
+ });
+ box.scrollTop=box.scrollHeight;
 }
-window.irA=function(url){var p=url.split('#');location.href=p[0]+'?v='+Date.now()+(p[1]?'#'+p[1]:'');};
-window.buscarHeader=function(){saltarVista('chats');setTimeout(function(){var s=document.getElementById('searchChats');if(s)s.focus();},60);};
-function toastReal(m){var t=document.getElementById('toastReal');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none';},2800);}
-function beep(freq){
-  try{
-    var ctx=new (window.AudioContext||window.webkitAudioContext)();
-    var o=ctx.createOscillator(),g=ctx.createGain();
-    o.frequency.value=freq||880;g.gain.value=0.15;
-    o.connect(g);g.connect(ctx.destination);
-    o.start();o.stop(ctx.currentTime+0.16);
-  }catch(e){}
+function sendMsg(){
+ const text=$('msgInput').value.trim();if(!text||!currentId)return;
+ const c=chats.find(x=>x.id===currentId);
+ c.msgs.push({from:'me',text,time:Date.now()});
+ $('msgInput').value='';save();renderMsgs();
 }
-
-window.mostrarFlotante=function(tit,txt){document.getElementById('flotanteTitulo').textContent=tit;document.getElementById('flotanteTexto').textContent=txt;document.getElementById('ventanaFlotante').style.display='block';};
-window.cerrarFlotante=function(){document.getElementById('ventanaFlotante').style.display='none';};
-window.abrirFlotanteCompleto=function(){cerrarFlotante();saltarVista('chats');};
-
-var dx=0,dy=0,arrastrando=false;
-window.empezarArrastrarFlotante=function(e){
-  if(e.target.closest('button'))return;
-  var el=document.getElementById('ventanaFlotante');
-  var cx=e.touches?e.touches[0].clientX:e.clientX,cy=e.touches?e.touches[0].clientY:e.clientY;
-  dx=cx-el.offsetLeft;dy=cy-el.offsetTop;arrastrando=true;
-  function mover(ev){if(!arrastrando)return;if(ev.cancelable)ev.preventDefault();el.style.left=((ev.touches?ev.touches[0].clientX:ev.clientX)-dx)+'px';el.style.top=((ev.touches?ev.touches[0].clientY:ev.clientY)-dy)+'px';el.style.right='auto';el.style.bottom='auto';}
-  function soltar(){arrastrando=false;document.removeEventListener('mousemove',mover);document.removeEventListener('mouseup',soltar);document.removeEventListener('touchmove',mover);document.removeEventListener('touchend',soltar);}
-  document.addEventListener('mousemove',mover);document.addEventListener('mouseup',soltar);
-  document.addEventListener('touchmove',mover,{passive:false});document.addEventListener('touchend',soltar);
-};
-
-function btn(texto,clase,fn){var b=document.createElement('button');b.className='perm-btn '+(clase||'');b.textContent=texto;b.onclick=function(e){e.stopPropagation();fn();};return b;}
-function nombreContacto(c){return c.nombre||c.name||c.displayName||'Contacto';}
-
-function actualizarChipAdjunto(){
-  var chip=document.getElementById('adjuntoChip');
-  var lbl=document.getElementById('adjuntoNombre');
-  if(!chip||!lbl)return;
-  if(archivoPendiente){lbl.textContent='📎 '+archivoPendiente.nombre;chip.style.display='flex';}
-  else{lbl.textContent='';chip.style.display='none';}
+function newChat(){
+ const name=prompt('Nombre del nuevo chat:');if(!name)return;
+ const c={id:Date.now(),name,msgs:[]};chats.unshift(c);save();render();openChat(c.id);
 }
-window.limpiarAdjuntoMensaje=function(){archivoPendiente=null;actualizarChipAdjunto();};
-window.adjuntarArchivo=function(){document.getElementById('fileInput').click();};
-
-document.getElementById('fileInput').addEventListener('change',function(){
-  var file=this.files&&this.files[0];this.value='';
-  if(!file)return;
-  if(file.size>2500000){toastReal('⚠️ Archivo muy grande, máximo 2.5 MB');return;}
-  var reader=new FileReader();
-  reader.onload=function(){
-    var tipo=(file.type||'').indexOf('video/')===0?'video':'image';
-    archivoPendiente={data:reader.result,tipo:tipo,nombre:file.name||'adjunto'};
-    actualizarChipAdjunto();
-    toastReal('📎 Archivo listo, toca Mandar Mensaje');
-  };
-  reader.onerror=function(){toastReal('⚠️ No se pudo leer el archivo');};
-  reader.readAsDataURL(file);
-});
-
-function conectarWS(){
-  if(ws&&(ws.readyState===WebSocket.OPEN||ws.readyState===WebSocket.CONNECTING))return;
-  ws=new WebSocket(WS_URL);
-  ws.onopen=function(){
-    ws.send(JSON.stringify({type:'register',userId:miIdReal()}));
-    cola.forEach(function(p){ws.send(p);});
-    cola=[];
-  };
-  ws.onmessage=function(ev){
-    var d;try{d=JSON.parse(ev.data);}catch(e){return;}
-    if(!d||d.type!=='message'||!d.payload)return;
-    if(d.payload.id){if(vistos[d.payload.id])return;vistos[d.payload.id]=true;}
-    recibirWS(d.from||'Duckie',d.payload);
-  };
-  ws.onclose=function(){clearTimeout(recon);recon=setTimeout(conectarWS,2500);};
-  ws.onerror=function(){try{ws.close();}catch(e){}};
-}
-function enviarWS(paquete){
-  var s=JSON.stringify(paquete);
-  if(ws&&ws.readyState===WebSocket.OPEN)ws.send(s);
-  else{cola.push(s);conectarWS();}
-}
-function recibirWS(de,payload){
-  var nombre=payload.nombre||String(de);
-  var texto=payload.texto||'';
-  if(!texto&&!payload.archivo)return;
-  var msg={nombre:nombre,texto:texto||'📎 Archivo',fecha:new Date().toLocaleString(),tipo:'otro'};
-  if(payload.archivo&&payload.archivo.length<=2600000){
-    msg.archivo=payload.archivo;
-    msg.archivoTipo=payload.archivoTipo||'image';
-  }
-  chats.unshift(msg);
-  guardar();
-  if(document.getElementById('listaChatsReales'))saltarVista('chats');
-  window.mostrarFlotante('💬 '+nombre,(msg.texto||'').slice(0,80));
-  toastReal('💬 Mensaje nuevo de '+nombre);
-  beep(660);
-}
-
-window.mandarMensajeChatReal=function(){
-  var n=document.getElementById('chatNombreInput');
-  var t=document.getElementById('chatTextoInput');
-  var nombre=(n&&n.value.trim())||chatAbiertoNombre||'Contacto';
-  var texto=t?t.value.trim():'';
-  if(!texto&&!archivoPendiente){toastReal('⚠️ Escribe un mensaje o adjunta 📎');return;}
-
-  var adj=archivoPendiente;
-  var msg={nombre:nombre,texto:texto||'📎 Archivo',fecha:new Date().toLocaleString(),tipo:'mio'};
-  if(adj){msg.archivo=adj.data;msg.archivoTipo=adj.tipo;}
-  chats.unshift(msg);
-  if(!guardar()){chats.shift();return;}
-
-  archivoPendiente=null;
-  if(t)t.value='';
-  saltarVista('chats');
-  beep(880);
-
-  var destino=destinoDe(nombre);
-  if(!destino){toastReal('💾 Guardado aquí - pon el ID del otro teléfono');return;}
-  if(String(destino)===String(miIdReal())){toastReal('⚠️ Ese es tu propio ID, pon el del otro teléfono');return;}
-
-  var payload={id:Date.now()+'_'+Math.random().toString(36).slice(2),texto:texto||'📎 Archivo',nombre:miIdReal()};
-  if(adj&&adj.data.length<=2600000){payload.archivo=adj.data;payload.archivoTipo=adj.tipo;}
-  enviarWS({type:'message',target:String(destino),payload:payload});
-  toastReal('🌎 Mensaje enviado al ID '+destino);
-};
-
-function mandarRapido(nombre){
-  chatAbiertoNombre=nombre;
-  saltarVista('nuevo');
-  setTimeout(function(){var t=document.getElementById('chatTextoInput');if(t)t.focus();},80);
-}
-window.filtrarChats=function(t){filtro=t;saltarVista('chats');};
-window.buscarChats=function(){pintarChats();};
-
-function pintarChats(){
-  var box=document.getElementById('listaChatsReales');if(!box)return;
-  box.innerHTML='';
-  var q=(document.getElementById('searchChats')?document.getElementById('searchChats').value:'').toLowerCase();
-  var items=chats.map(function(c,idx){return{c:c,idx:idx};}).filter(function(e){
-    if(filtro!=='todos'&&e.c.tipo!==filtro)return false;
-    if(q&&((e.c.nombre||'')+' '+(e.c.texto||'')).toLowerCase().indexOf(q)===-1)return false;
-    return true;
-  });
-  if(!items.length){
-    var empty=document.createElement('div');empty.className='contact-card';empty.textContent='Sin mensajes - manda el primero abajo 👇';box.appendChild(empty);
-    if(!chats.length&&!q){
-      var ex=document.createElement('div');ex.className='example-card';
-      ex.innerHTML='<div class="example-avatar">EJ</div><div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>Nombre de ejemplo</b><span class="example-badge">EJEMPLO</span></div><small style="color:#d8f3e0">Así se verá una conversación real · Sin mensajes todavía</small></div>';
-      box.appendChild(ex);
-    }
-    return;
-  }
-  items.forEach(function(e){
-    var c=e.c,idx=e.idx;
-    var bubble=document.createElement('div');bubble.className='msg '+(c.tipo==='mio'?'mio':'otro')+' chat-bubble';
-    bubble.onclick=function(){window.mostrarFlotante('💬 '+c.nombre,(c.texto||'').slice(0,60));};
-    var head=document.createElement('b');head.textContent=(c.tipo==='mio'?'Tú':'💬 '+c.nombre)+': ';
-    var body=document.createElement('span');body.textContent=c.texto||'';
-    bubble.append(head,body);
-    if(c.archivo&&c.archivoTipo==='image'){var img=document.createElement('img');img.src=c.archivo;bubble.appendChild(img);}
-    if(c.archivo&&c.archivoTipo==='video'){var vid=document.createElement('video');vid.src=c.archivo;vid.controls=true;bubble.appendChild(vid);}
-    var meta=document.createElement('small');meta.style.cssText='display:block;opacity:.7';meta.textContent=c.fecha||'';
-    var actions=document.createElement('div');actions.style.cssText='display:flex;gap:6px;margin-top:8px;flex-wrap:wrap';
-    actions.append(
-      btn('↩️ Responder','',function(){mandarRapido(c.nombre);}),
-      btn('📞 Llamar','yellow',function(){localStorage.setItem(scopedKey('ChatPara'),c.nombre);irA('contactos.html');}),
-      btn('🗑️','red',function(){chats.splice(idx,1);guardar();saltarVista('chats');toastReal('🗑️ Mensaje borrado');})
-    );
-    bubble.append(meta,actions);
-    box.appendChild(bubble);
-  });
-}
-
-window.agregarVoicemail=function(){
-  var n=document.getElementById('voicemailNombre'),t=document.getElementById('voicemailTexto');
-  var texto=t?t.value.trim():'';
-  if(!texto){toastReal('⚠️ Escribe tu voicemail primero');return;}
-  voicemails.unshift({nombre:(n&&n.value.trim())||'Yo',fecha:new Date().toLocaleString(),texto:texto});
-  if(!guardar()){voicemails.shift();return;}
-  t.value='';pintarVoicemails();toastReal('🎙️ Voicemail guardado');
-};
-function pintarVoicemails(){
-  var box=document.getElementById('listaVoicemails');if(!box)return;
-  box.innerHTML='';
-  if(!voicemails.length){var e=document.createElement('div');e.className='contact-card';e.textContent='Sin voicemails';box.appendChild(e);return;}
-  voicemails.forEach(function(v,idx){
-    var card=document.createElement('div');card.className='contact-card';
-    var b=document.createElement('b');b.textContent='🎙️ Voicemail - '+v.nombre;
-    var sm=document.createElement('small');sm.textContent=v.fecha||'';
-    var txt=document.createElement('div');txt.textContent=v.texto||'';
-    var actions=document.createElement('div');actions.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
-    actions.append(
-      btn('▶️ Escuchar','',function(){
-        if(!('speechSynthesis' in window)){toastReal('⚠️ Tu navegador no tiene voz');return;}
-        speechSynthesis.cancel();
-        var u=new SpeechSynthesisUtterance(v.texto);u.lang='es-US';speechSynthesis.speak(u);
-      }),
-      btn('💬 Responder','',function(){mandarRapido(v.nombre);}),
-      btn('🗑️','red',function(){voicemails.splice(idx,1);guardar();pintarVoicemails();toastReal('🗑️ Voicemail borrado');})
-    );
-    card.append(b,sm,txt,actions);box.appendChild(card);
-  });
-}
-
-function formMensaje(titulo){
-  return '<div class="contact-card"><b>'+titulo+'</b>'+
-  '<input id="chatNombreInput" class="duckie-search-input" placeholder="Nombre o ID del otro teléfono">'+
-  '<div class="send-row"><button type="button" class="attach-btn" onclick="adjuntarArchivo()">📎</button>'+
-  '<input id="chatTextoInput" class="duckie-search-input" placeholder="Escribe tu mensaje..." onkeydown="if(event.key===\'Enter\')mandarMensajeChatReal()"></div>'+
-  '<div id="adjuntoChip" class="adjunto-chip"><span id="adjuntoNombre"></span><button type="button" class="perm-btn red" onclick="limpiarAdjuntoMensaje()">Quitar</button></div>'+
-  '<button type="button" class="perm-btn" style="width:100%;padding:12px" onclick="mandarMensajeChatReal()">💬 Mandar Mensaje</button></div>';
-}
-
-window.saltarVista=function(vista){
-  document.querySelectorAll('.top-tabs button').forEach(function(b){b.classList.remove('activo');});
-  var mapa={chats:'tab-chats',nuevo:'tab-nuevo',voicemail:'tab-voicemail'};
-  if(mapa[vista]&&document.getElementById(mapa[vista]))document.getElementById(mapa[vista]).classList.add('activo');
-  var box=document.getElementById('chatBox');if(!box)return;
-  if(vista==='chats'){
-    box.innerHTML='<div style="padding:4px"><h3>💬 Mensajes ('+chats.length+')</h3>'+
-    '<input id="searchChats" class="duckie-search-input" placeholder="🔍 Buscar mensaje por nombre..." oninput="buscarChats()">'+
-    '<div style="display:flex;gap:8px;overflow-x:auto;padding:6px 0">'+
-    '<button class="filter-btn '+(filtro==='todos'?'active':'')+'" onclick="filtrarChats(\'todos\')">Todos</button>'+
-    '<button class="filter-btn '+(filtro==='mio'?'active':'')+'" onclick="filtrarChats(\'mio\')">📤 Míos</button>'+
-    '<button class="filter-btn '+(filtro==='otro'?'active':'')+'" onclick="filtrarChats(\'otro\')">📥 Recibidos</button></div>'+
-    '<div id="listaChatsReales" style="display:flex;flex-direction:column;gap:10px"></div>'+
-    formMensaje('✍️ Mandar Mensaje Rápido')+
-    '<button class="perm-btn" style="width:100%;padding:12px" onclick="mostrarFlotante(\'🦆 DuckieTalkPro\',\'Ventana flotante - arrástrame\')">🪟 Probar Ventana Flotante</button>'+
-    '<button class="perm-btn gray" style="width:100%;padding:12px;margin-top:8px" onclick="irA(\'index.html\')">🏠 Home</button></div>';
-    pintarChats();
-    var para=localStorage.getItem(scopedKey('ChatPara'));
-    if(para){document.getElementById('chatNombreInput').value=para;localStorage.removeItem(scopedKey('ChatPara'));}
-    actualizarChipAdjunto();
-  }
-  if(vista==='nuevo'){
-    box.innerHTML='<div style="padding:4px"><h3>✍️ Nuevo Mensaje</h3>'+
-    '<div class="contact-card"><b>👥 Elige un contacto</b><div id="chipsContactos" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"></div></div>'+
-    formMensaje('💬 Mandar Mensaje')+
-    '<button class="perm-btn yellow" style="width:100%;padding:12px" onclick="irA(\'contactos.html\')">👥 Ir a Contactos</button>'+
-    '<button class="perm-btn gray" style="width:100%;padding:12px;margin-top:8px" onclick="irA(\'index.html\')">🏠 Home</button></div>';
-    var chips=document.getElementById('chipsContactos');
-    if(contactos.length){
-      contactos.forEach(function(c){
-        var nombre=nombreContacto(c);
-        chips.appendChild(btn('👤 '+nombre,'',function(){document.getElementById('chatNombreInput').value=nombre;}));
-      });
-    }else{var sm=document.createElement('small');sm.textContent='Sin contactos - agrega uno en Contactos primero';chips.appendChild(sm);}
-    var paraNuevo=localStorage.getItem(scopedKey('ChatPara'));
-    if(paraNuevo&&!chatAbiertoNombre){chatAbiertoNombre=paraNuevo;localStorage.removeItem(scopedKey('ChatPara'));}
-    if(chatAbiertoNombre)document.getElementById('chatNombreInput').value=chatAbiertoNombre;
-    actualizarChipAdjunto();
-  }
-  if(vista==='voicemail'){
-    box.innerHTML='<div style="padding:4px"><h3>🎙️ Voicemails</h3><div id="listaVoicemails"></div>'+
-    '<div class="contact-card"><b>🎙️ Agregar Voicemail</b>'+
-    '<input id="voicemailNombre" class="duckie-search-input" placeholder="Nombre">'+
-    '<input id="voicemailTexto" class="duckie-search-input" placeholder="Mensaje de voicemail..." onkeydown="if(event.key===\'Enter\')agregarVoicemail()">'+
-    '<button class="perm-btn" style="width:100%;padding:12px" onclick="agregarVoicemail()">🎙️ Guardar Voicemail</button></div>'+
-    '<button class="perm-btn gray" style="width:100%;padding:12px" onclick="irA(\'index.html\')">🏠 Home</button></div>';
-    pintarVoicemails();
-  }
-};
-
-var logo=document.querySelector('.brand-logo');
-if(logo){
-  logo.addEventListener('error',function(){logo.classList.add('duckie-img-broken');},{once:true});
-  if(logo.complete&&logo.naturalWidth===0)logo.classList.add('duckie-img-broken');
-}
-conectarWS();
-saltarVista('chats');
-})();
+render();
 </script>
 </body>
 </html>
