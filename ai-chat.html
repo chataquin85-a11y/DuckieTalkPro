@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<<<<<<< HEAD
 <title>AI Chat - DuckieTalkPro</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
@@ -28,10 +29,98 @@ nav{position:fixed;left:0;right:0;bottom:0;height:68px;background:#111b21;displa
 nav a{color:#8696a0;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;gap:3px}
 nav a span{font-size:22px}
 nav a.active{color:#25D366}
+=======
+<title>Duckie Guai Fai'v — DuckieTalkPro</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+:root{
+  --bg:#0b141a;
+  --panel:#111b21;
+  --card:#202c33;
+  --drawer:#0f3a29;
+  --drawer-item:#194d38;
+  --me:#005c4b;
+  --accent:#25D366;
+  --gold:#f5c518;
+  --text:#e9f5ee;
+  --muted:#8696a0;
+  --border:rgba(255,255,255,.12);
+}
+body.light{
+  --bg:#efeae2;
+  --panel:#f0f2f5;
+  --card:#ffffff;
+  --drawer:#f4faf6;
+  --drawer-item:#e4f1e9;
+  --me:#d9fdd3;
+  --accent:#128c7e;
+  --gold:#d4a106;
+  --text:#111b21;
+  --muted:#54656f;
+  --border:rgba(13,38,27,.14);
+}
+body{background:var(--bg);color:var(--text);height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--panel);border-bottom:1px solid var(--border);z-index:25}
+.menuBtn{width:42px;height:42px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:20px;cursor:pointer;flex-shrink:0}
+header img{width:42px;height:42px;border-radius:50%;object-fit:cover;background:var(--gold);flex-shrink:0}
+.brand h1{font-size:18px;line-height:1.15}
+.brand p{font-size:12px;color:var(--accent)}
+
+/* Cajón lateral de comandos y tareas */
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:45;display:none}
+.backdrop.open{display:block}
+.drawer{position:fixed;top:0;left:0;bottom:70px;width:min(315px,88vw);background:var(--drawer);border-right:1px solid var(--border);z-index:50;transform:translateX(-100%);transition:transform .22s ease;display:flex;flex-direction:column;overflow-y:auto;padding:14px 12px;gap:6px}
+.drawer.open{transform:translateX(0)}
+.drawerTop{display:flex;align-items:center;gap:10px;padding:4px 4px 12px;border-bottom:1px solid var(--border);margin-bottom:4px}
+.drawerTop img{width:34px;height:34px;border-radius:50%;object-fit:cover;background:var(--gold)}
+.drawerTop strong{font-size:16px;flex:1;color:#e9f5ee}
+.drawerClose{width:34px;height:34px;border-radius:10px;border:1px solid var(--border);background:var(--drawer-item);color:#e9f5ee;font-size:16px;cursor:pointer}
+.dBtn,.dRow{width:100%;border:0;background:transparent;color:#e9f5ee;border-radius:12px;padding:11px 12px;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;text-align:left;text-decoration:none}
+.dBtn:hover,.dRow:hover{background:var(--drawer-item)}
+.dLeft{display:flex;align-items:center;gap:10px}
+.dSep{height:1px;background:var(--border);margin:6px 4px}
+.switch{position:relative;width:44px;height:24px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;background:rgba(255,255,255,.22);border-radius:999px;transition:.2s}
+.slider:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.switch input:checked + .slider{background:var(--accent)}
+.switch input:checked + .slider:before{transform:translateX(20px)}
+
+/* Área de chat */
+#chat{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:84%;padding:12px 15px;border-radius:16px;line-height:1.5;word-wrap:break-word;white-space:pre-wrap}
+.msg.me{align-self:flex-end;background:var(--me);border-bottom-right-radius:3px}
+.msg.duckie{align-self:flex-start;background:var(--card);border-bottom-left-radius:3px}
+.msg time{display:block;text-align:right;font-size:11px;color:var(--muted);margin-top:5px}
+.attachPreview{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.attachPreview img,.attachPreview video{max-width:220px;border-radius:12px}
+.typing{align-self:flex-start;color:var(--muted);background:var(--card);padding:10px 14px;border-radius:16px;display:none;margin:0 14px 8px;font-size:13px}
+
+/* Menú de adjuntos (+) */
+.attachMenu{position:fixed;left:12px;bottom:148px;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:8px;display:none;flex-direction:column;gap:6px;z-index:40;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.attachMenu.open{display:flex}
+.attachItem{border:0;background:var(--card);color:var(--text);border-radius:12px;padding:10px 14px;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:8px;text-align:left}
+.attachItem:hover{background:var(--accent);color:#062015;font-weight:700}
+
+/* Barra inferior de entrada: + | Ask.. Duckie guai fai'v | bocina | micrófono | enviar */
+.sendBar{display:flex;align-items:center;gap:6px;padding:10px;background:var(--panel);border-top:1px solid var(--border);margin-bottom:70px;z-index:20}
+.barBtn{width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:18px;cursor:pointer;flex-shrink:0;display:grid;place-items:center}
+.barBtn.on{background:var(--accent);color:#062015;font-weight:700;border-color:transparent}
+.barBtn.listening{background:#c0392b;color:#fff;border-color:transparent}
+.sendBar input{flex:1;background:var(--card);border:1px solid var(--border);border-radius:999px;padding:12px 14px;color:var(--text);outline:none;font-size:15px;min-width:0}
+.sendBtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:#062015;font-size:18px;font-weight:700;cursor:pointer;flex-shrink:0}
+
+/* Barra inferior fija de 5 opciones */
+nav{position:fixed;left:0;right:0;bottom:0;height:70px;background:var(--panel);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);z-index:60}
+nav a{color:var(--muted);text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10.5px;gap:3px;padding:0 2px;text-align:center}
+nav a span{font-size:20px}
+nav a.active{color:var(--gold);font-weight:700}
+>>>>>>> 46a690f (Sync UTF-8 index.html y ai-chat.html con www y Capacitor)
 </style>
 </head>
 <body>
 
+<<<<<<< HEAD
 <header>
 <img src="IMG_4685.png" onerror="this.style.display='none'">
 <div><h1>AI Chat</h1><p>Ask Duckie Guai Faiv 🦆 en línea</p></div>
@@ -115,3 +204,313 @@ if(q)send(q);
 </script>
 </body>
 </html>
+=======
+<div class="backdrop" id="backdrop" onclick="closeAll()"></div>
+
+<!-- Cajón lateral de comandos y tareas -->
+<aside class="drawer" id="drawer" aria-label="Comandos y tareas de Duckie Guai Fai'v">
+  <div class="drawerTop">
+    <img src="IMG_4685.png" onerror="this.style.display='none'">
+    <strong>Duckie Guai Fai'v</strong>
+    <button class="drawerClose" type="button" onclick="toggleDrawer(false)">✕</button>
+  </div>
+
+  <button class="dBtn" type="button" onclick="newChatReal()"><span class="dLeft">✨ New Chat Real</span></button>
+  <button class="dBtn" type="button" onclick="runTask('Muéstrame mis chats recientes y resúmenes pendientes.', 'Chats')"><span class="dLeft">💬 Chats</span></button>
+  <button class="dBtn" type="button" onclick="runTask('Organiza mi agenda y recordatorios de hoy.', 'Schedules')"><span class="dLeft">📅 Schedules</span></button>
+  <button class="dBtn" type="button" onclick="runTask('Abre mi biblioteca de notas y archivos guardados.', 'Library')"><span class="dLeft">📚 Library</span></button>
+  <button class="dBtn" type="button" onclick="runTask('Lista mis proyectos activos de DuckieTheMU\'s.', 'Projects')"><span class="dLeft">🗂️ Projects</span></button>
+  <button class="dBtn" type="button" onclick="runTask('Dame un prompt detallado para crear una imagen.', 'Create an Image')"><span class="dLeft">🎨 Create an Image</span></button>
+  <button class="dBtn" type="button" onclick="runTask('Busca en la web información reciente sobre: ', 'Search web', true)"><span class="dLeft">🌐 Search web</span></button>
+  <button class="dBtn" type="button" onclick="runTask('Crea un guion corto y escenas para un video.', 'Create a Video')"><span class="dLeft">🎬 Create a Video</span></button>
+  <button class="dBtn" type="button" onclick="showLearning()"><span class="dLeft">🧠 Learning</span></button>
+
+  <div class="dSep"></div>
+
+  <div class="dRow">
+    <span class="dLeft">🌓 Modo claro / obscuro</span>
+    <label class="switch">
+      <input type="checkbox" id="themeToggle" onchange="toggleTheme(this.checked)">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="dRow">
+    <span class="dLeft">🔔 Notificaciones</span>
+    <label class="switch">
+      <input type="checkbox" id="notifToggle" checked onchange="savePrefs()">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <button class="dBtn" type="button" onclick="cycleChatColor()">
+    <span class="dLeft">🎨 Cambiar Color chat</span>
+    <span>›</span>
+  </button>
+
+  <button class="dBtn" type="button" onclick="showAccount()">
+    <span class="dLeft">👑 Your Account</span>
+    <span>›</span>
+  </button>
+</aside>
+
+<header>
+  <button class="menuBtn" type="button" onclick="toggleDrawer(true)" aria-label="Abrir comandos y tareas">☰</button>
+  <img src="IMG_4685.png" onerror="this.style.display='none'">
+  <div class="brand">
+    <h1>Duckie Guai Fai'v</h1>
+    <p>en línea · DuckieTalkPro</p>
+  </div>
+</header>
+
+<div id="chat"></div>
+<div class="typing" id="typing">Duckie Guai Fai'v está escribiendo...</div>
+
+<!-- Selector de adjuntos -->
+<div class="attachMenu" id="attachMenu">
+  <button class="attachItem" type="button" onclick="pickFile('photoInput')">🖼️ Adjuntar foto</button>
+  <button class="attachItem" type="button" onclick="pickFile('videoInput')">🎬 Adjuntar video</button>
+  <button class="attachItem" type="button" onclick="pickFile('audioInput')">🎵 Adjuntar audio</button>
+</div>
+<input type="file" id="photoInput" accept="image/*" hidden onchange="handleFile(this, 'photo')">
+<input type="file" id="videoInput" accept="video/*" hidden onchange="handleFile(this, 'video')">
+<input type="file" id="audioInput" accept="audio/*" hidden onchange="handleFile(this, 'audio')">
+
+<div class="sendBar">
+  <button class="barBtn" type="button" onclick="toggleAttachMenu()" title="Adjuntar fotos, videos o audios">+</button>
+  <input id="input" placeholder="Ask.. Duckie guai fai'v" onkeydown="if(event.key==='Enter')send()">
+  <button class="barBtn" id="speakerBtn" type="button" onclick="toggleVoice()" title="Bocina / Voz">🔊</button>
+  <button class="barBtn" id="micBtn" type="button" onclick="startMic()" title="Micrófono">🎤</button>
+  <button class="sendBtn" type="button" onclick="send()" title="Enviar">➤</button>
+</div>
+
+<nav>
+  <a href="contactos.html"><span>👥</span>Contactos</a>
+  <a href="mensajes.html"><span>💬</span>Mensajes</a>
+  <a href="index.html"><span>🏠</span>Home</a>
+  <a href="ai-chat.html" class="active"><span>🤖</span>Duckie Guai Fai'v</a>
+  <a href="status.html"><span>⭕</span>Status</a>
+</nav>
+
+<script>
+const $ = id => document.getElementById(id);
+// Si no usas rewrite en Firebase Hosting hacia Render, pon tu URL completa:
+// const API_URL = 'https://tu-servicio.onrender.com/api/chat';
+const API_URL = '/api/chat';
+
+const CHAT_PALETTES = [
+  { me: '#005c4b', card: '#202c33' },
+  { me: '#0f5132', card: '#1b362d' },
+  { me: '#1f4e78', card: '#1e2d3d' },
+  { me: '#5c3a00', card: '#2e2619' }
+];
+let paletteIdx = Number(localStorage.getItem('duckie_chat_palette') || 0);
+let voiceOn = false;
+let pendingAttachment = null;
+let history = [];
+try {
+  history = JSON.parse(localStorage.getItem('duckie_ai_chat') || '[]');
+  if (!Array.isArray(history)) history = [];
+} catch { history = []; }
+
+function applyPalette() {
+  const p = CHAT_PALETTES[paletteIdx % CHAT_PALETTES.length];
+  document.documentElement.style.setProperty('--me', p.me);
+  document.documentElement.style.setProperty('--card', p.card);
+}
+function cycleChatColor() {
+  paletteIdx = (paletteIdx + 1) % CHAT_PALETTES.length;
+  localStorage.setItem('duckie_chat_palette', String(paletteIdx));
+  applyPalette();
+  toggleDrawer(false);
+  addMsg('duckie', 'Color del chat actualizado.');
+}
+function toggleTheme(isLight) {
+  document.body.classList.toggle('light', Boolean(isLight));
+  savePrefs();
+}
+function savePrefs() {
+  localStorage.setItem('duckie_ai_prefs', JSON.stringify({
+    light: $('themeToggle').checked,
+    notif: $('notifToggle').checked
+  }));
+}
+function loadPrefs() {
+  try {
+    const prefs = JSON.parse(localStorage.getItem('duckie_ai_prefs') || '{}');
+    if (prefs.light) {
+      $('themeToggle').checked = true;
+      document.body.classList.add('light');
+    }
+    if (typeof prefs.notif === 'boolean') $('notifToggle').checked = prefs.notif;
+  } catch {}
+}
+function toggleDrawer(open) {
+  $('drawer').classList.toggle('open', open);
+  $('attachMenu').classList.remove('open');
+  $('backdrop').classList.toggle('open', open);
+}
+function toggleAttachMenu() {
+  const willOpen = !$('attachMenu').classList.contains('open');
+  $('drawer').classList.remove('open');
+  $('attachMenu').classList.toggle('open', willOpen);
+  $('backdrop').classList.toggle('open', willOpen);
+}
+function closeAll() {
+  $('drawer').classList.remove('open');
+  $('attachMenu').classList.remove('open');
+  $('backdrop').classList.remove('open');
+}
+function pickFile(inputId) {
+  closeAll();
+  $(inputId).click();
+}
+function handleFile(input, kind) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const url = URL.createObjectURL(file);
+  pendingAttachment = { kind, name: file.name, url };
+  $('input').placeholder = `Adjunto (${file.name}) · Escribe un mensaje o envía`;
+  $('input').focus();
+  input.value = '';
+}
+function hora(t) {
+  return new Date(t).toLocaleTimeString('es', { hour: 'numeric', minute: '2-digit' });
+}
+function addMsg(from, text, time, saveIt = true, attachment = null) {
+  const ts = time || Date.now();
+  const d = document.createElement('div');
+  d.className = 'msg ' + from;
+  d.appendChild(document.createTextNode(text));
+
+  if (attachment && attachment.url) {
+    const box = document.createElement('div');
+    box.className = 'attachPreview';
+    if (attachment.kind === 'photo') {
+      const img = document.createElement('img');
+      img.src = attachment.url;
+      img.alt = attachment.name || 'Foto';
+      box.appendChild(img);
+    } else if (attachment.kind === 'video') {
+      const vid = document.createElement('video');
+      vid.src = attachment.url;
+      vid.controls = true;
+      box.appendChild(vid);
+    } else if (attachment.kind === 'audio') {
+      const aud = document.createElement('audio');
+      aud.src = attachment.url;
+      aud.controls = true;
+      box.appendChild(aud);
+    }
+    d.appendChild(box);
+  }
+
+  const tm = document.createElement('time');
+  tm.textContent = hora(ts);
+  d.appendChild(tm);
+  $('chat').appendChild(d);
+  $('chat').scrollTop = $('chat').scrollHeight;
+
+  if (saveIt) {
+    history.push({ from, text, time: ts });
+    localStorage.setItem('duckie_ai_chat', JSON.stringify(history.slice(-100)));
+  }
+}
+function newChatReal() {
+  history = [];
+  localStorage.removeItem('duckie_ai_chat');
+  $('chat').innerHTML = '';
+  closeAll();
+  addMsg('duckie', 'Nuevo chat listo. Soy Duckie Guai Fai\'v.');
+}
+function runTask(prompt, label, focusOnly = false) {
+  closeAll();
+  if (focusOnly) {
+    $('input').value = prompt;
+    $('input').focus();
+    return;
+  }
+  send(prompt, label);
+}
+function showLearning() {
+  closeAll();
+  addMsg('duckie', `Learning activo · Mensajes guardados en sesión: ${history.length}.`);
+}
+function showAccount() {
+  closeAll();
+  addMsg('duckie', 'Cuenta verificada: Amado Apolonio Simon · DuckieTalkPro.');
+}
+function toggleVoice() {
+  voiceOn = !voiceOn;
+  $('speakerBtn').classList.toggle('on', voiceOn);
+  $('speakerBtn').textContent = voiceOn ? '🔉' : '🔊';
+  if (!voiceOn && 'speechSynthesis' in window) speechSynthesis.cancel();
+}
+function speak(text) {
+  if (!voiceOn || !('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/[🦆🤖💬🛒📞⭕👥🏠✨📅📚🗂️🎨🌐🎬🧠🔔🌓👑]/g, ''));
+  u.lang = 'es-ES';
+  speechSynthesis.speak(u);
+}
+async function send(prefill, taskTag) {
+  const raw = (prefill ?? $('input').value).trim();
+  const att = pendingAttachment;
+  if (!raw && !att) return;
+
+  const text = raw || `Adjunto ${att.kind}: ${att.name}`;
+  if (prefill === undefined) {
+    $('input').value = '';
+    $('input').placeholder = "Ask.. Duckie guai fai'v";
+    pendingAttachment = null;
+  }
+  addMsg('me', taskTag ? `[${taskTag}] ${text}` : text, Date.now(), true, att);
+  $('typing').style.display = 'block';
+  $('chat').scrollTop = $('chat').scrollHeight;
+
+  let reply = '';
+  try {
+    const r = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: text,
+        attachment: att ? { kind: att.kind, name: att.name } : null,
+        history: history.slice(-10),
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
+      })
+    });
+    if (!r.ok) throw new Error(String(r.status));
+    const data = await r.json();
+    reply = data.reply || data.response || data.text || '';
+    if (!reply) throw new Error('sin respuesta');
+  } catch {
+    reply = 'No pude conectar con el servidor de AI. Revisa API_URL (tu URL de Render) o que el servicio esté activo.';
+  }
+  $('typing').style.display = 'none';
+  addMsg('duckie', reply);
+  speak(reply);
+}
+function startMic() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return alert('Tu navegador no soporta micrófono aquí. Escribe tu mensaje.');
+  const rec = new SR();
+  rec.lang = 'es-ES';
+  $('micBtn').classList.add('listening');
+  rec.onresult = e => { $('input').value = e.results[0][0].transcript; send(); };
+  rec.onend = () => $('micBtn').classList.remove('listening');
+  rec.onerror = () => $('micBtn').classList.remove('listening');
+  rec.start();
+}
+
+applyPalette();
+loadPrefs();
+if (history.length) history.forEach(m => addMsg(m.from, m.text, m.time, false));
+else addMsg('duckie', 'Hola. Soy Duckie Guai Fai\'v. ¿Qué creamos hoy?');
+
+const q = new URLSearchParams(location.search).get('q');
+if (q) send(q);
+</script>
+</body>
+</html>
+>>>>>>> 46a690f (Sync UTF-8 index.html y ai-chat.html con www y Capacitor)

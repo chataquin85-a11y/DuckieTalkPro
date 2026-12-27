@@ -1,318 +1,402 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>DuckieTalkPro</title>
+<title>Duckie Guai Fai'v — DuckieTalkPro</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
-body,html{width:100%;height:100%;background:#0e2e1f;color:#e8f5eb;overflow:hidden}
-body.modo-claro{background:#f2f2f2;color:#111}
-body.modo-claro .chat-box{background:#fff}
-body.modo-claro .app-header,body.modo-claro .bottom-nav,body.modo-claro .input-panel{background:#fff;border-color:#ddd}
-body.modo-claro .contact-card{background:#eef7f0;color:#111}
-#app-container{display:flex;flex-direction:column;width:100%;height:100%}
-.app-header{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:#0e2e1f;height:65px;border-bottom:1px solid #2a6040;z-index:10}
-.menu-btn{font-size:24px;cursor:pointer;color:#a3c9a8;background:none;border:none;padding:4px}
-.back-btn{background:#1c4a33;border:1px solid #2a6040;color:#fff;width:36px;height:36px;border-radius:10px;font-size:18px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.brand-zone{display:flex;align-items:center;gap:10px}
-.brand-logo{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid #2ecc71}
-.brand-title{font-size:16px;font-weight:700;line-height:1.2;color:#ffd700}
-.chat-box{flex:1;padding:12px 10px;overflow-y:auto;background:#0a2015;display:flex;flex-direction:column;gap:8px;padding-bottom:12px}
-.msg{max-width:85%;padding:10px 12px;border-radius:14px;font-size:14px;line-height:1.35;word-wrap:break-word;white-space:pre-wrap}
-.msg.user{background:#2a7a4b;color:#fff;align-self:flex-end;margin-left:auto;border-bottom-right-radius:3px}
-.msg.bot{background:#1c4a33;color:#e8f5eb;align-self:flex-start;border:1px solid #2a6040;border-bottom-left-radius:3px;margin-right:auto}
-.msg audio{width:220px;max-width:100%;display:block;margin-top:6px}
-.input-panel{background:#0e2e1f;padding:10px 12px;display:flex;align-items:center;gap:8px;border-top:1px solid #2a6040}
-.plus-btn{width:36px;height:36px;border-radius:50%;background:#1c4a33;border:1px solid #2a6040;color:#fff;font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
-.text-input-field{flex:1;height:42px;background:#143524;border:1px solid #2a6040;border-radius:20px;padding:0 14px;color:#e8f5eb;font-size:15px;outline:none}
-.action-icon{font-size:20px;color:#a3c9a8;background:none;border:none;cursor:pointer;padding:4px;display:flex;align-items:center;justify-content:center;min-width:36px;height:36px;border-radius:50%}
-.action-icon.grabando{background:#c0392b!important;color:#fff!important;animation:pulso 1s infinite}
-@keyframes pulso{0%{transform:scale(1)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
-.send-btn{background:#2ecc71!important;color:#000!important;font-weight:900}
-.bottom-nav{display:flex;justify-content:space-around;align-items:center;background:#0e2e1f;border-top:1px solid #2a6040;height:68px;padding:6px 0;z-index:15}
-.nav-item{background:none;border:none;color:#a3c9a8;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;flex:1;padding:6px 2px}
-.nav-item.active{color:#ffd700;font-weight:700}
-.nav-item.ico{font-size:20px}
-.side-panel{position:fixed;top:0;bottom:0;width:320px;max-width:88vw;background:#0a2015;z-index:100;transition:transform.3s ease;padding:20px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;border-left:1px solid #2a6040;border-right:1px solid #2a6040}
-.side-panel.left{left:0;transform:translateX(-100%)}
-.side-panel.right{right:0;transform:translateX(100%)}
-.side-panel.open{transform:translateX(0)!important}
-.panel-btn{background:#1c4a33;color:#e8f5eb;border:1px solid #2a6040;padding:12px 14px;border-radius:10px;text-align:left;cursor:pointer;width:100%;display:flex;align-items:center;gap:10px;font-size:14px}
-.duckie-modal{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#0e2e1f;border:2px solid #2ecc71;border-radius:12px;padding:20px;z-index:200;width:85%;max-width:340px;text-align:center}
-.overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);z-index:90;display:none}
-.switch{position:relative;display:inline-block;width:46px;height:24px;flex-shrink:0}
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+:root{
+  --bg:#0b141a;
+  --panel:#111b21;
+  --card:#202c33;
+  --drawer:#0f3a29;
+  --drawer-item:#194d38;
+  --me:#005c4b;
+  --accent:#25D366;
+  --gold:#f5c518;
+  --text:#e9f5ee;
+  --muted:#8696a0;
+  --border:rgba(255,255,255,.12);
+}
+body.light{
+  --bg:#efeae2;
+  --panel:#f0f2f5;
+  --card:#ffffff;
+  --drawer:#f4faf6;
+  --drawer-item:#e4f1e9;
+  --me:#d9fdd3;
+  --accent:#128c7e;
+  --gold:#d4a106;
+  --text:#111b21;
+  --muted:#54656f;
+  --border:rgba(13,38,27,.14);
+}
+body{background:var(--bg);color:var(--text);height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--panel);border-bottom:1px solid var(--border);z-index:25}
+.menuBtn{width:42px;height:42px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:20px;cursor:pointer;flex-shrink:0}
+header img{width:42px;height:42px;border-radius:50%;object-fit:cover;background:var(--gold);flex-shrink:0}
+.brand h1{font-size:18px;line-height:1.15}
+.brand p{font-size:12px;color:var(--accent)}
+
+/* Cajón lateral de comandos y tareas */
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:45;display:none}
+.backdrop.open{display:block}
+.drawer{position:fixed;top:0;left:0;bottom:70px;width:min(315px,88vw);background:var(--drawer);border-right:1px solid var(--border);z-index:50;transform:translateX(-100%);transition:transform .22s ease;display:flex;flex-direction:column;overflow-y:auto;padding:14px 12px;gap:6px}
+.drawer.open{transform:translateX(0)}
+.drawerTop{display:flex;align-items:center;gap:10px;padding:4px 4px 12px;border-bottom:1px solid var(--border);margin-bottom:4px}
+.drawerTop img{width:34px;height:34px;border-radius:50%;object-fit:cover;background:var(--gold)}
+.drawerTop strong{font-size:16px;flex:1;color:#e9f5ee}
+.drawerClose{width:34px;height:34px;border-radius:10px;border:1px solid var(--border);background:var(--drawer-item);color:#e9f5ee;font-size:16px;cursor:pointer}
+.dBtn,.dRow{width:100%;border:0;background:transparent;color:#e9f5ee;border-radius:12px;padding:11px 12px;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;text-align:left;text-decoration:none}
+.dBtn:hover,.dRow:hover{background:var(--drawer-item)}
+.dLeft{display:flex;align-items:center;gap:10px}
+.dSep{height:1px;background:var(--border);margin:6px 4px}
+.switch{position:relative;width:44px;height:24px;flex-shrink:0}
 .switch input{opacity:0;width:0;height:0}
-.slider{position:absolute;top:0;left:0;right:0;bottom:0;background:#143524;border-radius:24px;transition:.3s}
-.slider:before{content:"";position:absolute;height:18px;width:18px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.3s}
-input:checked+.slider{background:#2a7a4b}
-input:checked+.slider:before{transform:translateX(22px)}
-#fileInput{display:none}
-.cart-top-btn{position:relative;background:#FFEB3B!important;color:#000!important;border:3px solid #000!important;border-radius:12px!important;width:44px;height:38px;font-size:22px;font-weight:900;box-shadow:2px 2px 0 #000;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.cart-badge{position:absolute;top:-8px;right:-8px;background:#ff1a1a;color:#fff;border:2px solid #000;border-radius:50%;width:18px;height:18px;font-size:10px;display:flex;align-items:center;justify-content:center}
-.attach-menu{display:none;position:fixed;bottom:90px;left:10px;background:#1c4a33;border:1px solid #2a6040;border-radius:12px;padding:10px;z-index:50;flex-direction:column;gap:8px}
-.attach-menu.open{display:flex}
-.attach-option{background:#143524;border:1px solid #2a6040;color:#e8f5eb;padding:10px 14px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:13px}
-.contact-card{background:#1c4a33;border:1px solid #2a6040;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;margin:8px 0}
-.perm-btn{background:#2a7a4b;color:#fff;border:none;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:700;cursor:pointer}
-.perm-btn.red{background:#c0392b}
-.duckie-search-input{width:100%;padding:12px;border-radius:12px;border:1px solid #2a6040;background:#0a2015;color:#e8f5eb;margin:6px 0;outline:none}
-@keyframes blink{0%{opacity:.2}50%{opacity:1}100%{opacity:.2}}
+.slider{position:absolute;inset:0;background:rgba(255,255,255,.22);border-radius:999px;transition:.2s}
+.slider:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.switch input:checked + .slider{background:var(--accent)}
+.switch input:checked + .slider:before{transform:translateX(20px)}
+
+/* Área de chat */
+#chat{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:84%;padding:12px 15px;border-radius:16px;line-height:1.5;word-wrap:break-word;white-space:pre-wrap}
+.msg.me{align-self:flex-end;background:var(--me);border-bottom-right-radius:3px}
+.msg.duckie{align-self:flex-start;background:var(--card);border-bottom-left-radius:3px}
+.msg time{display:block;text-align:right;font-size:11px;color:var(--muted);margin-top:5px}
+.attachPreview{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.attachPreview img,.attachPreview video{max-width:220px;border-radius:12px}
+.typing{align-self:flex-start;color:var(--muted);background:var(--card);padding:10px 14px;border-radius:16px;display:none;margin:0 14px 8px;font-size:13px}
+
+/* Menú de adjuntos (+) */
+.attachMenu{position:fixed;left:12px;bottom:148px;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:8px;display:none;flex-direction:column;gap:6px;z-index:40;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.attachMenu.open{display:flex}
+.attachItem{border:0;background:var(--card);color:var(--text);border-radius:12px;padding:10px 14px;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:8px;text-align:left}
+.attachItem:hover{background:var(--accent);color:#062015;font-weight:700}
+
+/* Barra inferior de entrada: + | Ask.. Duckie guai fai'v | bocina | micrófono | enviar */
+.sendBar{display:flex;align-items:center;gap:6px;padding:10px;background:var(--panel);border-top:1px solid var(--border);margin-bottom:70px;z-index:20}
+.barBtn{width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:18px;cursor:pointer;flex-shrink:0;display:grid;place-items:center}
+.barBtn.on{background:var(--accent);color:#062015;font-weight:700;border-color:transparent}
+.barBtn.listening{background:#c0392b;color:#fff;border-color:transparent}
+.sendBar input{flex:1;background:var(--card);border:1px solid var(--border);border-radius:999px;padding:12px 14px;color:var(--text);outline:none;font-size:15px;min-width:0}
+.sendBtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:#062015;font-size:18px;font-weight:700;cursor:pointer;flex-shrink:0}
+
+/* Barra inferior fija de 5 opciones */
+nav{position:fixed;left:0;right:0;bottom:0;height:70px;background:var(--panel);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);z-index:60}
+nav a{color:var(--muted);text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10.5px;gap:3px;padding:0 2px;text-align:center}
+nav a span{font-size:20px}
+nav a.active{color:var(--gold);font-weight:700}
 </style>
 </head>
 <body>
-<input type="file" id="fileInput" accept="image/*,video/*" onchange="handleFileSelect(event)">
-<div id="app-container">
-<header class="app-header">
-<div style="display:flex;align-items:center;gap:8px">
-<button class="back-btn" onclick="window.location.href='index.html?v='+Date.now()">â†</button>
-<button class="menu-btn" onclick="toggleMenu(true)">â˜°</button>
-<div class="brand-zone">
-<img src="./IMG_4685.png" class="brand-logo" alt="Logo" onerror="this.style.display='none'">
-<div class="brand-info"><span class="brand-title">DuckieTalkPro</span></div>
-</div>
-</div>
-<div style="display:flex;gap:8px;align-items:center">
-<button class="cart-top-btn" onclick="window.location.href='marketplace.html?v='+Date.now()">ðŸ›’<span class="cart-badge" id="cartBadge">0</span></button>
-<button class="menu-btn" onclick="toggleProSuite(true)">â˜°</button>
-</div>
+
+<div class="backdrop" id="backdrop" onclick="closeAll()"></div>
+
+<!-- Cajón lateral de comandos y tareas -->
+<aside class="drawer" id="drawer" aria-label="Comandos y tareas de Duckie Guai Fai'v">
+  <div class="drawerTop">
+    <img src="IMG_4685.png" onerror="this.style.display='none'">
+    <strong>Duckie Guai Fai'v</strong>
+    <button class="drawerClose" type="button" onclick="toggleDrawer(false)">✕</button>
+  </div>
+
+  <button class="dBtn" type="button" onclick="newChatReal()"><span class="dLeft">✨ New Chat Real</span></button>
+  <button class="dBtn" type="button" onclick="runTask('Muéstrame mis chats recientes y resúmenes pendientes.', 'Chats')"><span class="dLeft">💬 Chats</span></button>
+  <button class="dBtn" type="button" onclick="runTask('Organiza mi agenda y recordatorios de hoy.', 'Schedules')"><span class="dLeft">📅 Schedules</span></button>
+  <button class="dBtn" type="button" onclick="runTask('Abre mi biblioteca de notas y archivos guardados.', 'Library')"><span class="dLeft">📚 Library</span></button>
+  <button class="dBtn" type="button" onclick="runTask('Lista mis proyectos activos de DuckieTheMU\'s.', 'Projects')"><span class="dLeft">🗂️ Projects</span></button>
+  <button class="dBtn" type="button" onclick="runTask('Dame un prompt detallado para crear una imagen.', 'Create an Image')"><span class="dLeft">🎨 Create an Image</span></button>
+  <button class="dBtn" type="button" onclick="runTask('Busca en la web información reciente sobre: ', 'Search web', true)"><span class="dLeft">🌐 Search web</span></button>
+  <button class="dBtn" type="button" onclick="runTask('Crea un guion corto y escenas para un video.', 'Create a Video')"><span class="dLeft">🎬 Create a Video</span></button>
+  <button class="dBtn" type="button" onclick="showLearning()"><span class="dLeft">🧠 Learning</span></button>
+
+  <div class="dSep"></div>
+
+  <div class="dRow">
+    <span class="dLeft">🌓 Modo claro / obscuro</span>
+    <label class="switch">
+      <input type="checkbox" id="themeToggle" onchange="toggleTheme(this.checked)">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="dRow">
+    <span class="dLeft">🔔 Notificaciones</span>
+    <label class="switch">
+      <input type="checkbox" id="notifToggle" checked onchange="savePrefs()">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <button class="dBtn" type="button" onclick="cycleChatColor()">
+    <span class="dLeft">🎨 Cambiar Color chat</span>
+    <span>›</span>
+  </button>
+
+  <button class="dBtn" type="button" onclick="showAccount()">
+    <span class="dLeft">👑 Your Account</span>
+    <span>›</span>
+  </button>
+</aside>
+
+<header>
+  <button class="menuBtn" type="button" onclick="toggleDrawer(true)" aria-label="Abrir comandos y tareas">☰</button>
+  <img src="IMG_4685.png" onerror="this.style.display='none'">
+  <div class="brand">
+    <h1>Duckie Guai Fai'v</h1>
+    <p>en línea · DuckieTalkPro</p>
+  </div>
 </header>
-<main class="chat-box" id="chatBox">
-<div class="msg bot">Hola Amado ðŸ¦† Â¿QuÃ© creamos hoy?</div>
-</main>
-<footer class="input-panel">
-<button class="plus-btn" onclick="toggleAttachMenu()">+</button>
-<input type="text" id="userInput" class="text-input-field" placeholder="PregÃºntale a Duckie..." onkeypress="checkEnter(event)">
-<button class="action-icon" onclick="toggleVoice()" id="audioBtn" style="opacity:0.4">ðŸ”Š</button>
-<button class="action-icon" onclick="toggleGrabarVoz()" id="micBtn">ðŸŽ™ï¸</button>
-<button class="action-icon send-btn" onclick="sendTextMessage()">âž¤</button>
-</footer>
-<nav class="bottom-nav">
-<button class="nav-item" onclick="window.location.href='contactos.html?v='+Date.now()"><span class="ico">ðŸ‘¥</span><span>Contactos</span></button>
-<button class="nav-item" onclick="window.location.href='contactos.html?v='+Date.now()"><span class="ico">ðŸ“ž</span><span>Llamadas</span></button>
-<button class="nav-item active" onclick="window.location.href='ai-chat.html?v='+Date.now()"><span class="ico">ðŸ§ </span><span>AI Chat</span></button>
-<button class="nav-item" onclick="window.location.href='mensajes.html?v='+Date.now()"><span class="ico">ðŸ’¬</span><span>Chats</span></button>
-<button class="nav-item" onclick="window.location.href='index.html?v='+Date.now()+'#status'"><span class="ico">ðŸ“Š</span><span>Status</span></button>
+
+<div id="chat"></div>
+<div class="typing" id="typing">Duckie Guai Fai'v está escribiendo...</div>
+
+<!-- Selector de adjuntos -->
+<div class="attachMenu" id="attachMenu">
+  <button class="attachItem" type="button" onclick="pickFile('photoInput')">🖼️ Adjuntar foto</button>
+  <button class="attachItem" type="button" onclick="pickFile('videoInput')">🎬 Adjuntar video</button>
+  <button class="attachItem" type="button" onclick="pickFile('audioInput')">🎵 Adjuntar audio</button>
+</div>
+<input type="file" id="photoInput" accept="image/*" hidden onchange="handleFile(this, 'photo')">
+<input type="file" id="videoInput" accept="video/*" hidden onchange="handleFile(this, 'video')">
+<input type="file" id="audioInput" accept="audio/*" hidden onchange="handleFile(this, 'audio')">
+
+<div class="sendBar">
+  <button class="barBtn" type="button" onclick="toggleAttachMenu()" title="Adjuntar fotos, videos o audios">+</button>
+  <input id="input" placeholder="Ask.. Duckie guai fai'v" onkeydown="if(event.key==='Enter')send()">
+  <button class="barBtn" id="speakerBtn" type="button" onclick="toggleVoice()" title="Bocina / Voz">🔊</button>
+  <button class="barBtn" id="micBtn" type="button" onclick="startMic()" title="Micrófono">🎤</button>
+  <button class="sendBtn" type="button" onclick="send()" title="Enviar">➤</button>
+</div>
+
+<nav>
+  <a href="contactos.html"><span>👥</span>Contactos</a>
+  <a href="mensajes.html"><span>💬</span>Mensajes</a>
+  <a href="index.html"><span>🏠</span>Home</a>
+  <a href="ai-chat.html" class="active"><span>🤖</span>Duckie Guai Fai'v</a>
+  <a href="status.html"><span>⭕</span>Status</a>
 </nav>
-</div>
-<div id="attachMenu" class="attach-menu">
-<div class="attach-option" onclick="openCamera()"><span>ðŸ“·</span> CÃ¡mara</div>
-<div class="attach-option" onclick="openFiles()"><span>ðŸ“</span> Files</div>
-<div class="attach-option" onclick="openPhotoLibrary()"><span>ðŸ–¼ï¸</span> Photo Library</div>
-</div>
-
-<!-- MENÃš IZQUIERDO - REAL -->
-<div id="overlayMenu" class="overlay" onclick="toggleMenu(false)"></div>
-<div id="menuPanel" class="side-panel left">
-<div style="display:flex;justify-content:space-between;align-items:center"><span style="color:#2ecc71;font-weight:800">MenÃº Izquierdo</span><button class="menu-btn" onclick="toggleMenu(false)">âœ•</button></div>
-<button class="panel-btn" onclick="window.location.href='index.html?v='+Date.now()"><span>â†</span> Volver a MenÃº principal</button>
-<button class="panel-btn" onclick="newChatVivo();toggleMenu(false)"><span>ðŸ§ </span> New Chat Real</button>
-<button class="panel-btn" onclick="openFeature('chats');toggleMenu(false)"><span>ðŸ’­</span> Chats</button>
-<button class="panel-btn" onclick="openFeature('shedule');toggleMenu(false)"><span>ðŸ“…</span> Shedule</button>
-<button class="panel-btn" onclick="openFeature('library');toggleMenu(false)"><span>ðŸ“š</span> Library</button>
-<button class="panel-btn" onclick="openFeature('projects');toggleMenu(false)"><span>ðŸ“</span> Projects</button>
-<button class="panel-btn" onclick="openFeature('create-image');toggleMenu(false)"><span>ðŸŽ¨</span> Create an Image</button>
-<button class="panel-btn" onclick="openFeature('search-web');toggleMenu(false)"><span>ðŸŒ</span> Search web</button>
-<button class="panel-btn" onclick="openFeature('create-video');toggleMenu(false)"><span>ðŸŽ¬</span> Create a Video</button>
-<button class="panel-btn" onclick="openFeature('learning');toggleMenu(false)"><span>ðŸŽ“</span> Learning</button>
-</div>
-
-<!-- MENÃš DERECHO - REAL -->
-<div id="overlayPro" class="overlay" onclick="toggleProSuite(false)"></div>
-<div id="proPanel" class="side-panel right">
-<div style="display:flex;justify-content:space-between;align-items:center"><span style="color:#2ecc71;font-weight:800">MenÃº Derecho</span><button class="menu-btn" onclick="toggleProSuite(false)">âœ•</button></div>
-<button class="panel-btn" onclick="newChatVivo();toggleProSuite(false)"><span>ðŸ’¬</span> New Chat Real</button>
-<button class="panel-btn" onclick="openFeature('chats');toggleProSuite(false)"><span>ðŸ’­</span> Chats</button>
-<button class="panel-btn" onclick="openFeature('shedule');toggleProSuite(false)"><span>ðŸ“…</span> Shedule</button>
-<button class="panel-btn" onclick="openFeature('library');toggleProSuite(false)"><span>ðŸ“š</span> Library</button>
-<button class="panel-btn" onclick="openFeature('projects');toggleProSuite(false)"><span>ðŸ“</span> Projects</button>
-<button class="panel-btn" onclick="openFeature('create-image');toggleProSuite(false)"><span>ðŸŽ¨</span> Create an Image</button>
-<button class="panel-btn" onclick="openFeature('search-web');toggleProSuite(false)"><span>ðŸŒ</span> Search web</button>
-<button class="panel-btn" onclick="openFeature('create-video');toggleProSuite(false)"><span>ðŸŽ¬</span> Create a Video</button>
-<button class="panel-btn" onclick="openFeature('learning');toggleProSuite(false)"><span>ðŸŽ“</span> Learning</button>
-<div style="height:1px;background:#2a6040;margin:6px 0"></div>
-<button class="panel-btn" onclick="cambiarTemaReal(event)"><span>ðŸŒ— Modo claro / obscuro</span><label class="switch"><input type="checkbox" id="themeSwitch"><span class="slider"></span></label></button>
-<button class="panel-btn" onclick="cambiarNotifReal(event)"><span>ðŸ”” Notificaciones</span><label class="switch"><input type="checkbox" id="notifSwitch" checked><span class="slider"></span></label></button>
-<button class="panel-btn" onclick="verColorReal()"><span>ðŸŽ¨ Cambiar Color chat</span><span>â€º</span></button>
-<button class="panel-btn" onclick="verCuentaReal()"><span>ðŸ‘‘ Your Account</span><span>â€º</span></button>
-</div>
-
-<div class="overlay" id="modalOverlay" onclick="cerrarModal()"></div>
-<div class="duckie-modal" id="duckieModalBox"><h3 id="modalTitle" style="color:#2ecc71;margin-bottom:8px"></h3><p id="modalDesc" style="color:#a3c9a8;font-size:14px;margin-bottom:12px;white-space:pre-line"></p><div id="modalExtra"></div><button onclick="cerrarModal()" style="background:#2a7a4b;color:#fff;border:none;padding:8px 18px;border-radius:8px;font-weight:700">Aceptar</button></div>
 
 <script>
-var SERVER_URL='https://duckietalkpro.onrender.com/api/chat';
-var voiceOn=localStorage.getItem('duckieVoz')==='on';
-function leerJson(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v;}catch(e){return d;}}
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
-var chatActual='chat-1';
-var chats=leerJson('duckieAIChats',{'chat-1':[]});
-var learning=leerJson('duckieLearning',[]);
-var library=leerJson('duckieLibrary',[]);
-var projects=leerJson('duckieProjects',[]);
-var schedule=leerJson('duckieSchedule',[]);
-if(!chats||typeof chats!=='object')chats={'chat-1':[]};
-if(!Array.isArray(learning))learning=[];
-if(!Array.isArray(library))library=[];
-if(!Array.isArray(projects))projects=[];
-if(!Array.isArray(schedule))schedule=[];
-function guardarTodo(){
-try{
-localStorage.setItem('duckieAIChats',JSON.stringify(chats));
-localStorage.setItem('duckieLearning',JSON.stringify(learning.slice(-100)));
-localStorage.setItem('duckieLibrary',JSON.stringify(library.slice(-100)));
-localStorage.setItem('duckieProjects',JSON.stringify(projects));
-localStorage.setItem('duckieSchedule',JSON.stringify(schedule));
-}catch(e){}
+const $ = id => document.getElementById(id);
+// Si no usas rewrite en Firebase Hosting hacia Render, pon tu URL completa:
+// const API_URL = 'https://tu-servicio.onrender.com/api/chat';
+const API_URL = '/api/chat';
+
+const CHAT_PALETTES = [
+  { me: '#005c4b', card: '#202c33' },
+  { me: '#0f5132', card: '#1b362d' },
+  { me: '#1f4e78', card: '#1e2d3d' },
+  { me: '#5c3a00', card: '#2e2619' }
+];
+let paletteIdx = Number(localStorage.getItem('duckie_chat_palette') || 0);
+let voiceOn = false;
+let pendingAttachment = null;
+let history = [];
+try {
+  history = JSON.parse(localStorage.getItem('duckie_ai_chat') || '[]');
+  if (!Array.isArray(history)) history = [];
+} catch { history = []; }
+
+function applyPalette() {
+  const p = CHAT_PALETTES[paletteIdx % CHAT_PALETTES.length];
+  document.documentElement.style.setProperty('--me', p.me);
+  document.documentElement.style.setProperty('--card', p.card);
 }
-function pintarCarrito(){
-var c=leerJson('duckie_carrito',[]);
-var b=document.getElementById('cartBadge');
-if(b)b.textContent=String(Array.isArray(c)?c.length:0);
+function cycleChatColor() {
+  paletteIdx = (paletteIdx + 1) % CHAT_PALETTES.length;
+  localStorage.setItem('duckie_chat_palette', String(paletteIdx));
+  applyPalette();
+  toggleDrawer(false);
+  addMsg('duckie', 'Color del chat actualizado.');
 }
-function toggleMenu(open){document.getElementById('menuPanel').classList.toggle('open',open);document.getElementById('overlayMenu').style.display=open?'block':'none'}
-function toggleProSuite(open){document.getElementById('proPanel').classList.toggle('open',open);document.getElementById('overlayPro').style.display=open?'block':'none'}
-function toggleAttachMenu(){var m=document.getElementById('attachMenu');m.classList.toggle('open')}
-function openCamera(){toggleAttachMenu();document.getElementById('fileInput').setAttribute('capture','environment');document.getElementById('fileInput').click()}
-function openFiles(){toggleAttachMenu();document.getElementById('fileInput').removeAttribute('capture');document.getElementById('fileInput').click()}
-function openPhotoLibrary(){toggleAttachMenu();document.getElementById('fileInput').removeAttribute('capture');document.getElementById('fileInput').click()}
-function handleFileSelect(e){var f=e.target.files[0];e.target.value='';if(!f)return;var box=document.getElementById('chatBox');var d=document.createElement('div');d.className='msg user';d.textContent='ðŸ“Ž '+f.name;box.appendChild(d);box.scrollTop=box.scrollHeight;library.push({titulo:f.name,fecha:new Date().toLocaleString()});guardarTodo();}
-function checkEnter(e){if(e.key==='Enter')sendTextMessage()}
-function toggleVoice(){voiceOn=!voiceOn;localStorage.setItem('duckieVoz',voiceOn?'on':'off');var b=document.getElementById('audioBtn');if(b)b.style.opacity=voiceOn?'1':'0.4';if(voiceOn)speak('Audio activado');else if('speechSynthesis' in window)speechSynthesis.cancel()}
-function speak(txt){if(!voiceOn)return;if('speechSynthesis' in window){speechSynthesis.cancel();var limpio=String(txt).replace(/<[^>]*>/g,'').replace(/[*#`_]/g,'');var u=new SpeechSynthesisUtterance(limpio);u.lang='es-MX';speechSynthesis.speak(u)}}
-function startListen(){toggleGrabarVoz();}
-// === NOTA DE VOZ PARA DUCKIE ===
-var grabadora=null,pedazosAudio=[],streamVoz=null,reconVoz=null,textoVoz='',timerVoz=null;
-async function toggleGrabarVoz(){
-var btn=document.getElementById('micBtn');
-var inp=document.getElementById('userInput');
-if(grabadora&&grabadora.state==='recording'){grabadora.stop();return;}
-try{
-streamVoz=await navigator.mediaDevices.getUserMedia({audio:true});
-}catch(e){abrirModal('ðŸŽ™ï¸ MicrÃ³fono','Permite el micrÃ³fono para grabar tu nota de voz.');return;}
-pedazosAudio=[];textoVoz='';
-grabadora=new MediaRecorder(streamVoz);
-grabadora.ondataavailable=function(e){if(e.data&&e.data.size)pedazosAudio.push(e.data);};
-grabadora.onstop=function(){
-clearTimeout(timerVoz);
-if(reconVoz){try{reconVoz.stop();}catch(e){}reconVoz=null;}
-if(streamVoz)streamVoz.getTracks().forEach(function(t){t.stop();});
-btn.classList.remove('grabando');btn.textContent='ðŸŽ™ï¸';
-inp.placeholder='PregÃºntale a Duckie...';
-var blob=new Blob(pedazosAudio,{type:pedazosAudio[0]?pedazosAudio[0].type:'audio/webm'});
-var lector=new FileReader();
-lector.onload=function(){mandarNotaVoz(lector.result,textoVoz.trim());};
-lector.readAsDataURL(blob);
-};
-grabadora.start();
-btn.classList.add('grabando');btn.textContent='â¹ï¸';
-inp.placeholder='ðŸ”´ Grabando nota de voz... toca â¹ï¸ para mandar';
-var Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(Rec){
-reconVoz=new Rec();reconVoz.lang='es-MX';reconVoz.continuous=true;reconVoz.interimResults=false;
-reconVoz.onresult=function(e){for(var i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)textoVoz+=' '+e.results[i][0].transcript;}};
-reconVoz.onerror=function(){};
-try{reconVoz.start();}catch(e){}
+function toggleTheme(isLight) {
+  document.body.classList.toggle('light', Boolean(isLight));
+  savePrefs();
 }
-timerVoz=setTimeout(function(){if(grabadora&&grabadora.state==='recording')grabadora.stop();},60000);
+function savePrefs() {
+  localStorage.setItem('duckie_ai_prefs', JSON.stringify({
+    light: $('themeToggle').checked,
+    notif: $('notifToggle').checked
+  }));
 }
-function mandarNotaVoz(audioData,texto){
-var box=document.getElementById('chatBox');
-if(!chats[chatActual])chats[chatActual]=[];
-var etiqueta='ðŸŽ™ï¸ Nota de voz'+(texto?': '+texto:'');
-chats[chatActual].push({de:'yo',texto:etiqueta,audio:audioData});guardarTodo();
-var u=document.createElement('div');u.className='msg user';
-var t=document.createElement('div');t.textContent=etiqueta;
-var a=document.createElement('audio');a.controls=true;a.src=audioData;
-u.append(t,a);box.appendChild(u);box.scrollTop=box.scrollHeight;
-pedirRespuestaDuckie(texto||'Te acabo de mandar una nota de voz, respÃ³ndeme como Duckie Guai Faiv.');
+function loadPrefs() {
+  try {
+    const prefs = JSON.parse(localStorage.getItem('duckie_ai_prefs') || '{}');
+    if (prefs.light) {
+      $('themeToggle').checked = true;
+      document.body.classList.add('light');
+    }
+    if (typeof prefs.notif === 'boolean') $('notifToggle').checked = prefs.notif;
+  } catch {}
 }
-function abrirModal(tit,txt,extra){document.getElementById('modalTitle').innerText=tit;document.getElementById('modalDesc').innerText=txt||'';document.getElementById('modalExtra').innerHTML=extra||'';document.getElementById('duckieModalBox').style.display='block';document.getElementById('modalOverlay').style.display='block'}
-function cerrarModal(){document.getElementById('duckieModalBox').style.display='none';document.getElementById('modalOverlay').style.display='none'}
-function pintarChat(){var box=document.getElementById('chatBox');var h=chats[chatActual]||[];if(!h.length){box.innerHTML='<div class="msg bot">Hola Amado ðŸ¦† Â¿QuÃ© creamos hoy?</div>';return;}box.innerHTML=h.map(function(m){var audio=m.audio?'<audio controls src="'+esc(m.audio)+'"></audio>':'';return '<div class="msg '+(m.de==='yo'?'user':'bot')+'">'+esc(m.texto)+audio+'</div>'}).join('');box.scrollTop=box.scrollHeight;}
-function newChatVivo(){chatActual='chat-'+Date.now();chats[chatActual]=[];guardarTodo();pintarChat();document.getElementById('userInput').focus();speak('Nuevo chat');}
-// === FUNCIONES REALES - SIN POPUP FALSO ===
-function openFeature(k){
-var box=document.getElementById('chatBox');
-if(k==='chats'){
-var keys=Object.keys(chats);
-box.innerHTML='<h3>ðŸ’­ Chats</h3>'+(keys.length?keys.map(function(key){var ultimo=(chats[key][chats[key].length-1]||{}).texto||'Chat nuevo';return '<div class="contact-card"><b>'+esc(key)+'</b><small>'+esc(ultimo)+'</small><button class="perm-btn" onclick="abrirChatReal(\''+esc(key)+'\')">Abrir Chat</button></div>'}).join(''):'<div class="contact-card">Sin chats</div>');
-return;}
-if(k==='shedule'){
-box.innerHTML='<h3>ðŸ“… Shedule</h3><div class="contact-card"><input id="schTitulo" class="duckie-search-input" placeholder="Â¿QuÃ© quieres agendar?"><input id="schFecha" type="datetime-local" class="duckie-search-input"><button class="perm-btn" style="width:100%;padding:12px" onclick="guardarScheduleReal()">Guardar</button></div><div id="listaSchedule"></div>';pintarSchedule();return;}
-if(k==='library'){
-box.innerHTML='<h3>ðŸ“š Library</h3>'+(library.length?library.map(function(l){return '<div class="contact-card"><b>'+esc(l.titulo)+'</b><small>'+esc(l.fecha||'')+'</small></div>'}).join(''):'<div class="contact-card">Sin nada guardado</div>');return;}
-if(k==='projects'){
-box.innerHTML='<h3>ðŸ“ Projects</h3><div class="contact-card"><input id="projNombre" class="duckie-search-input" placeholder="Nombre del proyecto"><button class="perm-btn" style="width:100%;padding:12px" onclick="guardarProjectReal()">Guardar Proyecto</button></div><div id="listaProjects"></div>';pintarProjects();return;}
-if(k==='create-image'){box.innerHTML='<h3>ðŸŽ¨ Create an Image</h3><div class="contact-card"><input id="imgPrompt" class="duckie-search-input" placeholder="Â¿QuÃ© imagen quieres?"><button class="perm-btn" style="width:100%;padding:12px" onclick="pedirImagenReal()">Crear</button></div>';return;}
-if(k==='search-web'){document.getElementById('userInput').value='';document.getElementById('userInput').placeholder='Search web general / mundial...';document.getElementById('userInput').focus();var d=document.createElement('div');d.className='msg bot';d.textContent='ðŸŒ Search web activado - pregÃºntame de cualquier paÃ­s o tema.';box.appendChild(d);box.scrollTop=box.scrollHeight;return;}
-if(k==='create-video'){box.innerHTML='<h3>ðŸŽ¬ Create a Video</h3><div class="contact-card"><input id="vidPrompt" class="duckie-search-input" placeholder="Â¿QuÃ© video quieres?"><button class="perm-btn" style="width:100%;padding:12px" onclick="pedirVideoReal()">Crear</button></div>';return;}
-if(k==='learning'){box.innerHTML='<h3>ðŸŽ“ Learning</h3>'+(learning.length?learning.slice(-20).reverse().map(function(l){return '<div class="contact-card"><b>Q: '+esc(l.pregunta)+'</b><small>'+esc(l.fecha||'')+'</small><div>'+esc(l.respuesta)+'</div></div>'}).join(''):'<div class="contact-card">AÃºn no hay Learning - pregÃºntale algo a Duckie</div>');return;}
+function toggleDrawer(open) {
+  $('drawer').classList.toggle('open', open);
+  $('attachMenu').classList.remove('open');
+  $('backdrop').classList.toggle('open', open);
 }
-function abrirChatReal(k){chatActual=k;pintarChat();}
-function pintarSchedule(){var b=document.getElementById('listaSchedule');if(!b)return;b.innerHTML=schedule.length?schedule.map(function(s,i){return '<div class="contact-card"><b>ðŸ“… '+esc(s.titulo)+'</b><small>'+esc(s.fecha)+'</small><button class="perm-btn red" onclick="borrarSchedule('+i+')">Borrar</button></div>'}).join(''):'<div class="contact-card">Sin citas</div>';}
-function guardarScheduleReal(){var t=document.getElementById('schTitulo').value.trim();var f=document.getElementById('schFecha').value;if(!t)return;schedule.unshift({titulo:t,fecha:f});guardarTodo();pintarSchedule();}
-function borrarSchedule(i){schedule.splice(i,1);guardarTodo();pintarSchedule();}
-function pintarProjects(){var b=document.getElementById('listaProjects');if(!b)return;b.innerHTML=projects.length?projects.map(function(p,i){return '<div class="contact-card"><b>ðŸ“ '+esc(p.nombre)+'</b><small>'+esc(p.fecha)+'</small><button class="perm-btn red" onclick="borrarProject('+i+')">Borrar</button></div>'}).join(''):'<div class="contact-card">Sin proyectos</div>';}
-function guardarProjectReal(){var n=document.getElementById('projNombre').value.trim();if(!n)return;projects.unshift({nombre:n,fecha:new Date().toLocaleString()});guardarTodo();pintarProjects();}
-function borrarProject(i){projects.splice(i,1);guardarTodo();pintarProjects();}
-function pedirImagenReal(){var p=document.getElementById('imgPrompt').value.trim();if(!p)return;document.getElementById('userInput').value='Crea una imagen de: '+p;sendTextMessage();}
-function pedirVideoReal(){var p=document.getElementById('vidPrompt').value.trim();if(!p)return;document.getElementById('userInput').value='Crea un video de: '+p;sendTextMessage();}
-// === AJUSTES REALES ===
-function cambiarTemaReal(e){if(e)e.preventDefault();var claro=document.body.classList.toggle('modo-claro');document.getElementById('themeSwitch').checked=claro;localStorage.setItem('duckieTema',claro?'claro':'obscuro');}
-function cambiarNotifReal(e){if(e)e.preventDefault();var sw=document.getElementById('notifSwitch');sw.checked=!sw.checked;localStorage.setItem('duckieNotif',sw.checked?'on':'off');}
-function verColorReal(){abrirModal('ðŸŽ¨ Cambiar Color chat','Elige un color.','<div style="display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap"><button class="perm-btn" style="background:#25D366;color:#000" onclick="cambiarColorReal(\'#25D366\')">Verde</button><button class="perm-btn" style="background:#ffd700;color:#000" onclick="cambiarColorReal(\'#ffd700\')">Oro</button><button class="perm-btn" style="background:#2196F3" onclick="cambiarColorReal(\'#2196F3\')">Azul</button><button class="perm-btn" style="background:#E91E63" onclick="cambiarColorReal(\'#E91E63\')">Rosa</button></div>');}
-function cambiarColorReal(c){localStorage.setItem('duckieColorChat',c);cerrarModal();abrirModal('ðŸŽ¨ Listo','Color cambiado.');}
-function verCuentaReal(){abrirModal('ðŸ‘‘ Your Account','Nombre: Amado Apolonio\nID: 92105\nPlan: Fundador\nApp: DuckieTalkPro');}
-function esMensajeViejo(t){
-if(!t) return false;
-var low=t.toLowerCase();
-return (low.includes('mucha demanda') && t.includes('3.6-flash')) || low.includes('es el nuevo y todos lo quieren') || (low.includes('dame 3 segundos') && t.includes('3.6-flash')) || t.includes('Tu logo IMG_4685, tu marketplace y tu barra 5 VIVA ya estÃ¡n 100% conectados');
+function toggleAttachMenu() {
+  const willOpen = !$('attachMenu').classList.contains('open');
+  $('drawer').classList.remove('open');
+  $('attachMenu').classList.toggle('open', willOpen);
+  $('backdrop').classList.toggle('open', willOpen);
 }
-function sendTextMessage(){
-var inp=document.getElementById('userInput');
-var txt=inp.value.trim();
-if(!txt) return;
-var box=document.getElementById('chatBox');
-if(!chats[chatActual])chats[chatActual]=[];
-chats[chatActual].push({de:'yo',texto:txt});guardarTodo();
-var u=document.createElement('div');u.className='msg user';u.textContent=txt;box.appendChild(u);
-inp.value='';box.scrollTop=box.scrollHeight;
-pedirRespuestaDuckie(txt);
+function closeAll() {
+  $('drawer').classList.remove('open');
+  $('attachMenu').classList.remove('open');
+  $('backdrop').classList.remove('open');
 }
-async function pedirRespuestaDuckie(txt){
-var box=document.getElementById('chatBox');
-var thinking=document.createElement('div');thinking.className='msg bot';thinking.id='thinking';thinking.innerHTML='Pensando... <span style="animation:blink 1s infinite">â€¢â€¢â€¢</span>';box.appendChild(thinking);box.scrollTop=box.scrollHeight;
-let intentos=0;
-async function intentar(){
-intentos++;
-try{
-const r=await fetch(SERVER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:txt, role:'standard', language:navigator.language, timezone:Intl.DateTimeFormat().resolvedOptions().timeZone})});
-let d=await r.json();
-let reply=d.reply||d.text||'';
-if(esMensajeViejo(reply)){
-if(intentos < 8){await new Promise(res=>setTimeout(res,1000));return intentar();}
-else{reply='Hola Soy Duckie, Â¿cÃ³mo puedo asistirte hoy? ðŸ¦†';}
+function pickFile(inputId) {
+  closeAll();
+  $(inputId).click();
 }
-if(!reply || reply.trim().length<2){reply='Hola Soy Duckie, Â¿cÃ³mo puedo asistirte hoy? ðŸ¦†';}
-let th=document.getElementById('thinking'); if(th) th.remove();
-let m=document.createElement('div');m.className='msg bot';m.textContent=reply;box.appendChild(m);box.scrollTop=box.scrollHeight;
-if(!chats[chatActual])chats[chatActual]=[];
-chats[chatActual].push({de:'ai',texto:reply});learning.push({pregunta:txt,respuesta:reply,fecha:new Date().toLocaleString()});library.push({titulo:txt,fecha:new Date().toLocaleString()});guardarTodo();speak(reply);
-}catch(e){
-if(intentos < 8){await new Promise(res=>setTimeout(res,900*intentos));return intentar();}
-let th=document.getElementById('thinking'); if(th) th.remove();
-let m=document.createElement('div');m.className='msg bot';m.textContent='Intenta de nuevo en 2 segundos Amado ðŸ¦†';box.appendChild(m);box.scrollTop=box.scrollHeight;
+function handleFile(input, kind) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const url = URL.createObjectURL(file);
+  pendingAttachment = { kind, name: file.name, url };
+  $('input').placeholder = `Adjunto (${file.name}) · Escribe un mensaje o envía`;
+  $('input').focus();
+  input.value = '';
 }
+function hora(t) {
+  return new Date(t).toLocaleTimeString('es', { hour: 'numeric', minute: '2-digit' });
 }
-intentar();
+function addMsg(from, text, time, saveIt = true, attachment = null) {
+  const ts = time || Date.now();
+  const d = document.createElement('div');
+  d.className = 'msg ' + from;
+  d.appendChild(document.createTextNode(text));
+
+  if (attachment && attachment.url) {
+    const box = document.createElement('div');
+    box.className = 'attachPreview';
+    if (attachment.kind === 'photo') {
+      const img = document.createElement('img');
+      img.src = attachment.url;
+      img.alt = attachment.name || 'Foto';
+      box.appendChild(img);
+    } else if (attachment.kind === 'video') {
+      const vid = document.createElement('video');
+      vid.src = attachment.url;
+      vid.controls = true;
+      box.appendChild(vid);
+    } else if (attachment.kind === 'audio') {
+      const aud = document.createElement('audio');
+      aud.src = attachment.url;
+      aud.controls = true;
+      box.appendChild(aud);
+    }
+    d.appendChild(box);
+  }
+
+  const tm = document.createElement('time');
+  tm.textContent = hora(ts);
+  d.appendChild(tm);
+  $('chat').appendChild(d);
+  $('chat').scrollTop = $('chat').scrollHeight;
+
+  if (saveIt) {
+    history.push({ from, text, time: ts });
+    localStorage.setItem('duckie_ai_chat', JSON.stringify(history.slice(-100)));
+  }
 }
-if(localStorage.getItem('duckieTema')==='claro'){document.body.classList.add('modo-claro');document.getElementById('themeSwitch').checked=true;}
-if(localStorage.getItem('duckieNotif')==='off'){document.getElementById('notifSwitch').checked=false;}
-document.getElementById('audioBtn').style.opacity=voiceOn?'1':'0.4';
-pintarCarrito();
-pintarChat();
+function newChatReal() {
+  history = [];
+  localStorage.removeItem('duckie_ai_chat');
+  $('chat').innerHTML = '';
+  closeAll();
+  addMsg('duckie', 'Nuevo chat listo. Soy Duckie Guai Fai\'v.');
+}
+function runTask(prompt, label, focusOnly = false) {
+  closeAll();
+  if (focusOnly) {
+    $('input').value = prompt;
+    $('input').focus();
+    return;
+  }
+  send(prompt, label);
+}
+function showLearning() {
+  closeAll();
+  addMsg('duckie', `Learning activo · Mensajes guardados en sesión: ${history.length}.`);
+}
+function showAccount() {
+  closeAll();
+  addMsg('duckie', 'Cuenta verificada: Amado Apolonio Simon · DuckieTalkPro.');
+}
+function toggleVoice() {
+  voiceOn = !voiceOn;
+  $('speakerBtn').classList.toggle('on', voiceOn);
+  $('speakerBtn').textContent = voiceOn ? '🔉' : '🔊';
+  if (!voiceOn && 'speechSynthesis' in window) speechSynthesis.cancel();
+}
+function speak(text) {
+  if (!voiceOn || !('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/[🦆🤖💬🛒📞⭕👥🏠✨📅📚🗂️🎨🌐🎬🧠🔔🌓👑]/g, ''));
+  u.lang = 'es-ES';
+  speechSynthesis.speak(u);
+}
+async function send(prefill, taskTag) {
+  const raw = (prefill ?? $('input').value).trim();
+  const att = pendingAttachment;
+  if (!raw && !att) return;
+
+  const text = raw || `Adjunto ${att.kind}: ${att.name}`;
+  if (prefill === undefined) {
+    $('input').value = '';
+    $('input').placeholder = "Ask.. Duckie guai fai'v";
+    pendingAttachment = null;
+  }
+  addMsg('me', taskTag ? `[${taskTag}] ${text}` : text, Date.now(), true, att);
+  $('typing').style.display = 'block';
+  $('chat').scrollTop = $('chat').scrollHeight;
+
+  let reply = '';
+  try {
+    const r = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: text,
+        attachment: att ? { kind: att.kind, name: att.name } : null,
+        history: history.slice(-10),
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
+      })
+    });
+    if (!r.ok) throw new Error(String(r.status));
+    const data = await r.json();
+    reply = data.reply || data.response || data.text || '';
+    if (!reply) throw new Error('sin respuesta');
+  } catch {
+    reply = 'No pude conectar con el servidor de AI. Revisa API_URL (tu URL de Render) o que el servicio esté activo.';
+  }
+  $('typing').style.display = 'none';
+  addMsg('duckie', reply);
+  speak(reply);
+}
+function startMic() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return alert('Tu navegador no soporta micrófono aquí. Escribe tu mensaje.');
+  const rec = new SR();
+  rec.lang = 'es-ES';
+  $('micBtn').classList.add('listening');
+  rec.onresult = e => { $('input').value = e.results[0][0].transcript; send(); };
+  rec.onend = () => $('micBtn').classList.remove('listening');
+  rec.onerror = () => $('micBtn').classList.remove('listening');
+  rec.start();
+}
+
+applyPalette();
+loadPrefs();
+if (history.length) history.forEach(m => addMsg(m.from, m.text, m.time, false));
+else addMsg('duckie', 'Hola. Soy Duckie Guai Fai\'v. ¿Qué creamos hoy?');
+
+const q = new URLSearchParams(location.search).get('q');
+if (q) send(q);
 </script>
 </body>
 </html>
-
