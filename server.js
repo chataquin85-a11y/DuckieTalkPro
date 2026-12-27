@@ -95,7 +95,7 @@ function respuestaFunciones(idioma) {
 3. Home: your main screen
 4. AI Chats: ask me worldwide, live weather, web search, in your language
 5. Status: upload your status, shows in under 2 seconds
-6. Marketplace: tap the cart 🛒, buy and sell, 【entity-PayPal¦canonical_name=PayPal】 active
+6. Marketplace: tap the cart 🛒, buy and sell, PayPal active
 7. Learning: I learn frequent questions and answer faster
 
 Tap below: Contactos, Mensajes, Home, AI Chats or Status. What do you want to try first?`;
@@ -188,9 +188,21 @@ async function obtenerClimaReal(ciudad, idioma) {
 function necesitaBusquedaWeb(texto) {
   const t = (texto || '').toLowerCase();
   return [
-    'hoy', 'actualmente', 'ahora mismo', 'esta semana', 'este mes', 'este año', '2026', '2025',
-    'ultima hora', 'reciente', 'today', 'now', 'noticias', 'news', 'que paso', 'evento', 'concierto',
+    'hoy', 'actualmente', 'ahora mismo', 'esta semana', 'este mes', 'este año', 'este ano',
+    '2026', '2025', 'ultima hora', 'última hora', 'reciente', 'today', 'now',
+    'noticias', 'news', 'que paso', 'qué pasó', 'evento', 'concierto',
     'elecciones', 'election', 'guerra', 'war', 'partido', 'marcador', 'resultado', 'quien gano',
+    'mundial', 'world cup', 'movie', 'pelicula', 'película', 'serie', 'musica', 'música',
+    'music', 'cancion', 'canción', 'artista', 'famoso', 'precio', 'price',
+    'cuanto cuesta', 'cuánto cuesta', 'cuanto vale', 'cuánto vale', 'how much',
+    'dolar', 'dólar', 'dollar', 'euro', 'peso', 'tipo de cambio', 'exchange rate',
+    'bitcoin', 'crypto', 'bolsa', 'stock', 'gasolina', 'iphone', 'samsung',
+    'actualizacion', 'actualización', 'update', 'version', 'versión', 'cuando es', 'salio', 'salió',
+    'lanzamiento', 'oferta', 'quien es', 'quién es', 'who is', 'cuantos anos', 'cuántos años',
+    'edad de', 'how old', 'murio', 'murió', 'fallecio', 'falleció', 'died',
+    'presidente', 'president', 'que es', 'qué es', 'what is', 'como funciona', 'cómo funciona',
+    'how does', 'por que', 'por qué', 'why', 'vacuna', 'vaccine', 'nasa', 'espacio', 'space'
+  ].some(p => t.includes(p));
 }
 async function buscarEnWeb(query, ubicacion) {
   try {
