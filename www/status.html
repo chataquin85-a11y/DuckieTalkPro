@@ -5,18 +5,18 @@
 <title>Status - DuckieTalkPro</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;background:#0a2015;color:#fff;overflow:hidden}
-#app-container{height:100dvh;display:flex;flex-direction:column;background:#0a2015}
-.app-header{display:flex;justify-content:space-between;align-items:center;padding:12px;background:#0e2e1f;flex-shrink:0}
-.brand-logo{width:40px;height:40px;border-radius:50%;object-fit:cover}
+html,body{height:100%;background:#061a10;color:#fff;overflow:hidden}
+#app-container{height:100dvh;max-width:560px;margin:0 auto;display:flex;flex-direction:column;background:#0a2015}
+.app-header{display:flex;justify-content:space-between;align-items:center;padding:12px;background:#0e2e1f;flex-shrink:0;border-bottom:1px solid #2a6040}
+.brand-logo{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #2ecc71}
 .menu-btn{background:#143524;color:#fff;border:1px solid #2a6040;width:42px;height:42px;border-radius:50%;font-size:19px;cursor:pointer}
 .top-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
 .top-tabs button,.perm-btn{flex-shrink:0;background:#143524;color:#fff;border:1px solid #2a6040;padding:10px 14px;border-radius:999px;font-weight:800;cursor:pointer}
 .top-tabs button.activo{background:#25D366;color:#000;border-color:#25D366}
 .chat-box{flex:1;overflow-y:auto;padding:14px;min-height:0}
-.bottom-nav{display:flex;background:#0e2e1f;padding:8px 4px calc(8px + env(safe-area-inset-bottom));flex-shrink:0}
-.nav-item{flex:1;background:none;border:none;color:#a3c9a8;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;cursor:pointer}
-.nav-item.active{color:#FFD700}.nav-item.home{font-size:26px}
+.bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);background:#0e2e1f;border-top:1px solid #1a3d2a;padding:8px 4px calc(8px + env(safe-area-inset-bottom));flex-shrink:0}
+.nav-item{background:none;border:none;color:#8da89a;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;cursor:pointer;padding:8px 2px;min-width:0}
+.nav-item.active{color:#FFD700;font-weight:800}
 .story-row{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}
 .story-item{text-align:center;flex-shrink:0;width:74px;cursor:pointer}
 .story-ring{width:68px;height:68px;margin:auto;border-radius:50%;padding:3px;background:conic-gradient(#FFD700,#25D366,#FFD700);position:relative}
@@ -27,10 +27,12 @@ html,body{height:100%;background:#0a2015;color:#fff;overflow:hidden}
 .story-time{font-size:10px;color:#a3c9a8}
 .status-add-cards{display:flex;gap:12px;overflow-x:auto;padding:6px 2px;scrollbar-width:none}
 .add-status-card{flex-shrink:0;width:112px;height:172px;border-radius:16px;position:relative;overflow:hidden;cursor:pointer;background:#1c4a33;border:1px solid #2a6040}
+.add-status-card.example{background:#256b4a;border:2px dashed #7fd6a4;cursor:default}
+.example-badge{position:absolute;top:8px;right:8px;background:#ffd700;color:#000;font-size:9px;font-weight:900;padding:3px 7px;border-radius:999px;letter-spacing:1px;z-index:2}
 .add-status-card img.bg,.add-status-card video.bg{width:100%;height:100%;object-fit:cover}
 .add-status-card .add-plus{position:absolute;top:8px;left:8px;width:38px;height:38px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900}
 .add-status-card .add-label{position:absolute;bottom:8px;left:8px;right:8px;color:#fff;font-size:12px;font-weight:700;text-shadow:0 1px 4px #000}
-#visorAnillo,#camaraVivoBox,#editorStatusBox,#selectorMusicaBox{position:fixed;inset:0;background:#000;display:none;flex-direction:column}
+#visorAnillo,#camaraVivoBox,#editorStatusBox,#selectorMusicaBox{position:fixed;inset:0;max-width:560px;margin:0 auto;background:#000;display:none;flex-direction:column}
 #visorAnillo{z-index:999}#editorStatusBox{z-index:1000}#selectorMusicaBox{background:rgba(0,0,0,.95);z-index:1100}#camaraVivoBox{z-index:1200}
 #visorAnillo.mostrar,#camaraVivoBox.mostrar,#editorStatusBox.mostrar,#selectorMusicaBox.mostrar{display:flex}
 #videoCamaraVivo{flex:1;width:100%;height:100%;object-fit:cover;background:#000;transform-origin:center}
@@ -45,6 +47,7 @@ input[type=range]{width:100%;accent-color:#25D366}
 #toastReal{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;background:#143524;color:#fff;border:1px solid #25D366;padding:12px 16px;border-radius:999px;display:none;z-index:2000;font-weight:700;max-width:92%;text-align:center}
 .texto-box{background:#143524;border:1px solid #2a6040;border-radius:16px;padding:14px}
 .texto-box textarea{width:100%;min-height:120px;background:#0a2015;color:#fff;border:1px solid #2a6040;border-radius:12px;padding:12px;font-size:18px;outline:none}
+.music-item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#143524;border:1px solid #2a6040;border-radius:12px;padding:12px}
 </style></head>
 <body>
 <div id="toastReal"></div>
@@ -52,11 +55,10 @@ input[type=range]{width:100%;accent-color:#25D366}
 <input type="file" id="musicaFileInput" accept="audio/*" style="display:none" onchange="subirMusicaStatus(event)">
 <div id="app-container">
 <header class="app-header">
-<div style="display:flex;align-items:center;gap:12px">
-<button class="menu-btn" onclick="irA('index.html')">🏠</button>
+<button onclick="irA('index.html')" aria-label="Home" style="display:flex;align-items:center;gap:12px;background:none;border:none;cursor:pointer;padding:0;text-align:left">
 <img src="./IMG_4685.png" class="brand-logo" alt="DuckieTalkPro" onerror="this.style.display='none'">
-<div style="font-size:16px;font-weight:700;color:#ffd700">DuckieTalkPro</div>
-</div>
+<span style="font-size:16px;font-weight:700;color:#ffd700">DuckieTalkPro</span>
+</button>
 <div style="display:flex;gap:8px">
 <button class="menu-btn" onclick="abrirCamaraVivo()">📸</button>
 <button class="menu-btn" onclick="irA('marketplace.html')">🛒</button>
@@ -71,11 +73,11 @@ input[type=range]{width:100%;accent-color:#25D366}
 <button onclick="abrirSelectorMusica()">🎵 Música</button>
 </div></div>
 <main class="chat-box" id="chatBox"></main>
-<nav class="bottom-nav">
+<nav class="bottom-nav" data-owner="nav-bar">
 <button class="nav-item" onclick="irA('contactos.html')"><span style="font-size:18px">👥</span><span>Contactos</span></button>
 <button class="nav-item" onclick="irA('mensajes.html')"><span style="font-size:18px">💬</span><span>Mensajes</span></button>
-<button class="nav-item home" onclick="irA('index.html')"><span>🏠</span></button>
-<button class="nav-item" onclick="irA('ai-chat.html')"><span style="font-size:18px">🦆</span><span>AI Chats</span></button>
+<button class="nav-item" onclick="irA('index.html')"><span style="font-size:18px">🏠</span><span>Home</span></button>
+<button class="nav-item" onclick="irA('ai-chat.html')"><span style="font-size:18px">🦆</span><span>AI Chat</span></button>
 <button class="nav-item active" onclick="saltarVista('todos')"><span style="font-size:18px">🟩</span><span>Status</span></button>
 </nav></div>
 
@@ -179,6 +181,7 @@ input[type=range]{width:100%;accent-color:#25D366}
 <script>
 (function(){
 'use strict';
+window.__DUCKIE_NAV_MOUNTED__=true;
 function getSessionScope(){
  var uid=(window.currentUser&&window.currentUser.uid)||localStorage.getItem('duckieActiveUid');
  if(uid)return 'user_'+uid;
@@ -203,7 +206,7 @@ function duckieGuardarTodo(){
  try{localStorage.setItem(scopedKey('StatusReales'),JSON.stringify(duckieStatusGuardados.slice(0,50)));return true;}
  catch(e){toastReal('⚠️ Sin espacio suficiente para guardar este archivo (prueba con foto o texto)');return false;}
 }
-window.irA=function(url){location.href=url+'?v='+Date.now();};
+window.irA=function(url){location.href='./'+url.replace(/^\.\//,'');};
 function toastReal(m){var t=document.getElementById('toastReal');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none';},2500);}
 window.toastReal=toastReal;
 var streamCamaraVivo=null,trackCamaraVivo=null,camaraFrontalVivo=true,zoomActualVivo=1,lensActualVivo='none',lensNombreVivo='Normal',luzFrontalOn=false;
@@ -212,6 +215,12 @@ var musicaStatusElegida=null,musicaSeleccionadaNombre='Sin música',statusActual
 var statusPendiente=null,filtroStatusActual='none';
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function hace(t){var s=Math.max(0,(Date.now()-t)/1000);if(s<60)return'ahora';if(s<3600)return Math.floor(s/60)+' min';if(s<86400)return Math.floor(s/3600)+' h';return Math.floor(s/86400)+' d';}
+function resetMusicaPendiente(){
+ musicaStatusElegida=null;
+ musicaSeleccionadaNombre='Sin música';
+ var el1=document.getElementById('musicaElegidaTexto');if(el1)el1.textContent='Sin música';
+ var el2=document.getElementById('musicaElegidaTexto2');if(el2)el2.textContent='Sin música';
+}
 
 window.saltarVista=function(v){
  document.getElementById('tab-todos').classList.toggle('activo',v==='todos');
@@ -224,13 +233,16 @@ function renderTodos(){
  duckieStatusGuardados.forEach(function(s){
   html+='<div class="story-item" onclick="abrirVisorAnillo(\''+esc(s.id)+'\')"><div class="story-ring"><img src="'+(s.tipo==='foto'?esc(s.url):'./IMG_4685.png')+'" onerror="this.style.background=\'#143524\'"></div><div class="story-name">Mi Status</div><div class="story-time">'+hace(s.fecha)+'</div></div>';
  });
- html+='</div><h3 style="color:#FFD700;margin:6px 0 10px">🟩 Todos los Status</h3>';
+ html+='</div><h3 style="color:#FFD700;margin:6px 0 10px">🟩 Todos los Status ('+duckieStatusGuardados.length+')</h3>';
  if(!duckieStatusGuardados.length)html+='<p style="color:#a3c9a8">Todavía no hay Status. Pica 📸 Cámara, 🖼️ Subir o ✍️ Texto.</p>';
  html+='<div class="status-add-cards">';
  duckieStatusGuardados.forEach(function(s){
   var media=s.tipo==='video'?'<video class="bg" src="'+esc(s.url)+'" muted playsinline></video>':(s.tipo==='texto'?'<div style="height:100%;display:flex;align-items:center;justify-content:center;padding:10px;text-align:center;font-weight:900">'+esc(s.texto)+'</div>':'<img class="bg" src="'+esc(s.url)+'" style="filter:'+esc(s.filtro||'none')+'">');
   html+='<div class="add-status-card" onclick="abrirVisorAnillo(\''+esc(s.id)+'\')">'+media+'<div class="add-label">'+esc(s.texto||'Mi Status')+'<br><small>'+hace(s.fecha)+(s.musicaNombre?' • 🎵 '+esc(s.musicaNombre):'')+'</small></div></div>';
  });
+ if(!duckieStatusGuardados.length){
+  html+='<div class="add-status-card example"><span class="example-badge">EJEMPLO</span><div style="height:100%;display:flex;align-items:center;justify-content:center;padding:14px;text-align:center;font-weight:900">Así se verá<br>tu Status 🦆</div><div class="add-label">Ejemplo<br><small>Sin Status todavía</small></div></div>';
+ }
  html+='<div class="add-status-card" onclick="document.getElementById(\'statusFileAdd\').click()"><span class="add-plus">+</span><div class="add-label">Agregar Status</div></div></div>';
  box.innerHTML=html;
 }
@@ -240,7 +252,7 @@ function renderTexto(){
 window.publicarTextoStatus=function(){
  var t=document.getElementById('textoStatusInput').value.trim();if(!t){toastReal('✍️ Escribe algo primero');return;}
  duckieStatusGuardados.unshift({id:'st_'+Date.now(),tipo:'texto',texto:t,url:'',filtro:'none',musica:musicaStatusElegida,musicaNombre:musicaStatusElegida?musicaSeleccionadaNombre:'',fecha:Date.now()});
- if(duckieGuardarTodo()){toastReal('🟩 Status publicado');saltarVista('todos');}
+ if(duckieGuardarTodo()){resetMusicaPendiente();toastReal('🟩 Status publicado');saltarVista('todos');}
  else duckieStatusGuardados.shift();
 };
 window.abrirVisorAnillo=function(id){
@@ -259,7 +271,7 @@ window.abrirVisorAnillo=function(id){
   p+=2;barra.style.width=Math.min(100,p)+'%';if(p>=100)cerrarVisorAnillo();
  },100);
 };
-window.cerrarVisorAnillo=function(){clearInterval(statusAnilloTimer);var v=document.getElementById('visorAnilloVideo'),a=document.getElementById('visorAnilloAudio');v.pause();v.removeAttribute('src');v.load();a.pause();document.getElementById('visorAnillo').classList.remove('mostrar');};
+window.cerrarVisorAnillo=function(){clearInterval(statusAnilloTimer);var v=document.getElementById('visorAnilloVideo'),a=document.getElementById('visorAnilloAudio');v.pause();v.removeAttribute('src');v.load();a.pause();a.removeAttribute('src');document.getElementById('visorAnillo').classList.remove('mostrar');};
 window.borrarStatusActual=function(){duckieStatusGuardados=duckieStatusGuardados.filter(function(s){return s.id!==statusActualId;});duckieGuardarTodo();cerrarVisorAnillo();renderTodos();toastReal('🗑️ Status borrado');};
 
 window.abrirCamaraVivo=async function(){cambiarModoCamara('foto');document.getElementById('camaraVivoBox').classList.add('mostrar');await iniciarStreamCamara();};
@@ -352,7 +364,7 @@ function tomarFotoVivo(){
   ctx.drawImage(v,0,0,canvas.width,canvas.height);
  }
  var url=canvas.toDataURL('image/jpeg',0.85);
- cerrarCamaraVivo();abrirEditorStatus({tipo:'foto',url:url});
+ cerrarCamaraVivo();abrirEditorStatus({tipo:'foto',url:url,filtro:lensActualVivo});
 }
 function iniciarGrabacionVideo(){
  if(!streamCamaraVivo){toastReal('⚠️ Espera a que cargue la cámara');return;}
@@ -367,7 +379,7 @@ function iniciarGrabacionVideo(){
   document.getElementById('btnCapturarVivo').textContent='● Grabar Video Corto';
   if(mediaRecorderVivo._cancelar)return;
   var blob=new Blob(chunksVideoVivo,{type:mediaRecorderVivo.mimeType||'video/webm'});
-  var reader=new FileReader();reader.onload=function(){cerrarCamaraVivo();abrirEditorStatus({tipo:'video',url:reader.result});};reader.readAsDataURL(blob);
+  var reader=new FileReader();reader.onload=function(){cerrarCamaraVivo();abrirEditorStatus({tipo:'video',url:reader.result,filtro:lensActualVivo});};reader.readAsDataURL(blob);
  };
  mediaRecorderVivo.start(250);grabandoVideo=true;
  document.getElementById('btnCapturarVivo').textContent='⏹️ Detener';
@@ -383,48 +395,61 @@ function detenerGrabacionVideo(cancelar){
  if(mediaRecorderVivo&&grabandoVideo){mediaRecorderVivo._cancelar=!!cancelar;try{mediaRecorderVivo.stop();}catch(e){}}
 }
 window.subirStatusAnillo=function(e){
- var f=e.target.files[0];e.target.value='';if(!f)return;
- var reader=new FileReader();reader.onload=function(){abrirEditorStatus({tipo:f.type.startsWith('video')?'video':'foto',url:reader.result});};reader.readAsDataURL(f);
+ var f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+ if(f.size>2500000){toastReal('⚠️ Archivo muy grande para guardar aquí (máx 2.5 MB)');return;}
+ var reader=new FileReader();
+ reader.onload=function(){abrirEditorStatus({tipo:f.type.indexOf('video')===0?'video':'foto',url:reader.result,filtro:'none'});};
+ reader.readAsDataURL(f);
 };
-function abrirEditorStatus(p){
- statusPendiente=p;filtroStatusActual='none';
+function abrirEditorStatus(item){
+ statusPendiente=item;filtroStatusActual=item.filtro||'none';
  var img=document.getElementById('editorStatusImg'),vid=document.getElementById('editorStatusVideo');
- img.style.display='none';vid.style.display='none';img.style.filter='none';vid.style.filter='none';
- document.getElementById('editorStatusTexto').value='';document.getElementById('editorStatusTextoOverlay').textContent='';
+ img.style.display='none';vid.style.display='none';vid.pause();
+ if(item.tipo==='video'){vid.src=item.url;vid.style.filter=filtroStatusActual;vid.style.display='block';}
+ else{img.src=item.url;img.style.filter=filtroStatusActual;img.style.display='block';}
+ document.getElementById('editorStatusTexto').value='';
+ document.getElementById('editorStatusTextoOverlay').textContent='';
  document.getElementById('musicaElegidaTexto').textContent=musicaSeleccionadaNombre;
- if(p.tipo==='video'){vid.src=p.url;vid.style.display='block';}else{img.src=p.url;img.style.display='block';}
  document.getElementById('editorStatusBox').classList.add('mostrar');
 }
-window.cerrarEditorStatus=function(){var v=document.getElementById('editorStatusVideo');v.pause();document.getElementById('editorStatusBox').classList.remove('mostrar');statusPendiente=null;};
-window.aplicarFiltroStatus=function(f){filtroStatusActual=f;document.getElementById('editorStatusImg').style.filter=f;document.getElementById('editorStatusVideo').style.filter=f;};
+window.cerrarEditorStatus=function(){
+ var vid=document.getElementById('editorStatusVideo');vid.pause();vid.removeAttribute('src');
+ statusPendiente=null;resetMusicaPendiente();
+ document.getElementById('editorStatusBox').classList.remove('mostrar');
+};
+window.aplicarFiltroStatus=function(filtro){filtroStatusActual=filtro||'none';var img=document.getElementById('editorStatusImg'),vid=document.getElementById('editorStatusVideo');if(img)img.style.filter=filtroStatusActual;if(vid)vid.style.filter=filtroStatusActual;};
 window.publicarStatusEditado=function(){
  if(!statusPendiente)return;
- duckieStatusGuardados.unshift({id:'st_'+Date.now(),tipo:statusPendiente.tipo,url:statusPendiente.url,texto:document.getElementById('editorStatusTexto').value.trim(),filtro:filtroStatusActual,musica:musicaStatusElegida,musicaNombre:musicaStatusElegida?musicaSeleccionadaNombre:'',fecha:Date.now()});
- if(duckieGuardarTodo()){cerrarEditorStatus();toastReal('🟩 Status publicado en menos de 2 seg');saltarVista('todos');}
+ var texto=document.getElementById('editorStatusTexto').value.trim();
+ var entry={id:'st_'+Date.now(),tipo:statusPendiente.tipo,texto:texto,url:statusPendiente.url,filtro:filtroStatusActual,musica:musicaStatusElegida,musicaNombre:musicaStatusElegida?musicaSeleccionadaNombre:'',fecha:Date.now()};
+ duckieStatusGuardados.unshift(entry);
+ if(duckieGuardarTodo()){cerrarEditorStatus();toastReal('🟩 Status publicado');saltarVista('todos');}
  else duckieStatusGuardados.shift();
 };
-window.abrirSelectorMusica=function(){document.getElementById('selectorMusicaBox').classList.add('mostrar');filtrarMusicaUsuario();};
-window.cerrarSelectorMusica=function(){document.getElementById('selectorMusicaBox').classList.remove('mostrar');};
-window.filtrarMusicaUsuario=function(){
- var q=(document.getElementById('buscarMusicaInput').value||'').toLowerCase();
- var lista=bibliotecaMusica.filter(function(m){return !q||(m.nombre+' '+m.categoria).toLowerCase().includes(q);});
- document.getElementById('listaMusicaUsuario').innerHTML=lista.map(function(m){
-  var idx=bibliotecaMusica.indexOf(m);
-  return '<button onclick="elegirMusicaBiblioteca('+idx+')" style="text-align:left;background:#143524;color:#fff;border:1px solid #2a6040;padding:14px;border-radius:12px;cursor:pointer">🎵 <b>'+esc(m.nombre)+'</b><br><small style="color:#a3c9a8">'+esc(m.categoria)+(m.url?'':' • sube tu MP3 para que suene')+'</small></button>';
- }).join('')||'<p style="color:#a3c9a8">No se encontró. Sube tu MP3 arriba.</p>';
-};
-window.elegirMusicaBiblioteca=function(i){
- var m=bibliotecaMusica[i];if(!m)return;musicaSeleccionadaNombre=m.nombre;musicaStatusElegida=m.url||null;
- actualizarTextoMusica();cerrarSelectorMusica();toastReal('🎵 '+m.nombre);
-};
-window.subirMusicaStatus=function(e){
- var f=e.target.files[0];e.target.value='';if(!f)return;
- var reader=new FileReader();reader.onload=function(){musicaStatusElegida=reader.result;musicaSeleccionadaNombre=f.name;actualizarTextoMusica();cerrarSelectorMusica();toastReal('🎵 Música lista: '+f.name);};reader.readAsDataURL(f);
-};
-function actualizarTextoMusica(){
- var a=document.getElementById('musicaElegidaTexto');if(a)a.textContent=musicaSeleccionadaNombre;
- var b=document.getElementById('musicaElegidaTexto2');if(b)b.textContent=musicaSeleccionadaNombre;
+function pintarListaMusica(q){
+ var box=document.getElementById('listaMusicaUsuario');if(!box)return;
+ var term=String(q||'').toLowerCase().trim();
+ var items=bibliotecaMusica.filter(function(m){return !term||(m.nombre+' '+m.categoria).toLowerCase().indexOf(term)>-1;});
+ box.innerHTML='';
+ items.forEach(function(m){
+  var row=document.createElement('div');row.className='music-item';
+  var info=document.createElement('div');info.innerHTML='<b>'+esc(m.nombre)+'</b><br><small style="color:#a3c9a8">'+esc(m.url?'MP3 local':'Etiqueta de ambiente')+'</small>';
+  var b=document.createElement('button');b.className='perm-btn';b.textContent='Elegir';
+  b.onclick=function(){musicaStatusElegida=m.url||null;musicaSeleccionadaNombre=m.nombre;var el1=document.getElementById('musicaElegidaTexto');if(el1)el1.textContent='🎵 '+m.nombre;var el2=document.getElementById('musicaElegidaTexto2');if(el2)el2.textContent='🎵 '+m.nombre;cerrarSelectorMusica();toastReal('🎵 Música elegida: '+m.nombre);};
+  row.append(info,b);box.appendChild(row);
+ });
 }
+window.abrirSelectorMusica=function(){document.getElementById('buscarMusicaInput').value='';pintarListaMusica('');document.getElementById('selectorMusicaBox').classList.add('mostrar');};
+window.cerrarSelectorMusica=function(){document.getElementById('selectorMusicaBox').classList.remove('mostrar');};
+window.filtrarMusicaUsuario=function(){pintarListaMusica(document.getElementById('buscarMusicaInput').value);};
+window.subirMusicaStatus=function(e){
+ var f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+ if(f.size>2500000){toastReal('⚠️ Audio muy grande (máx 2.5 MB)');return;}
+ var reader=new FileReader();
+ reader.onload=function(){var nombre=f.name.replace(/\.[^.]+$/,'')||'Mi audio';bibliotecaMusica.unshift({nombre:nombre,categoria:'local mp3',url:reader.result});musicaStatusElegida=reader.result;musicaSeleccionadaNombre=nombre;var el1=document.getElementById('musicaElegidaTexto');if(el1)el1.textContent='🎵 '+nombre;var el2=document.getElementById('musicaElegidaTexto2');if(el2)el2.textContent='🎵 '+nombre;pintarListaMusica(document.getElementById('buscarMusicaInput').value);toastReal('🎵 Audio listo: '+nombre);};
+ reader.readAsDataURL(f);
+};
+window.addEventListener('pagehide',function(){cerrarVisorAnillo();cerrarCamaraVivo();});
 renderTodos();
 })();
 </script>
